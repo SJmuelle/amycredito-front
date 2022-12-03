@@ -70,7 +70,7 @@ export class AuthService
         // Throw error, if the user is already logged in
         if ( this._authenticated )
         {
-            return throwError('User is already logged in.');
+            return throwError('El usuario ya ha iniciado sesión.');
         }
 
         return this._httpClient.post('api/auth/sign-in', credentials).pipe(
