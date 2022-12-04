@@ -1,0 +1,4 @@
+<ng-container [ngSwitch]="currentStep">
+    <form-basicos *ngSwitchCase="0"></form-basicos>
+    <form-laboral *ngSwitchCase="1"></form-laboral>
+</ng-container>
