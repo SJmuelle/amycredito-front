@@ -20,13 +20,25 @@ import { FormCreacionCreditoComponent } from './form-creacion-credito/form-creac
 import { FormLaboralComponent } from './form/form-laboral/form-laboral.component';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
+import { FormContactoComponent } from './form/form-contacto/form-contacto.component';
+import { FormReferenciaComponent } from './form/form-referencia/form-referencia.component';
+import { FormDetalleCreditoComponent } from './form/form-detalle-credito/form-detalle-credito.component';
+import { FormDesembolsoComponent } from './form/form-desembolso/form-desembolso.component';
+import { FormFormaPagoComponent } from './form/form-forma-pago/form-forma-pago.component';
+import { FormCargueDocumentosComponent } from './form/form-cargue-documentos/form-cargue-documentos.component';
 
 @NgModule({
   declarations: [
     CreacionCreditoComponent,
     FormBasicosComponent,
     FormCreacionCreditoComponent,
-    FormLaboralComponent
+    FormLaboralComponent,
+    FormContactoComponent,
+    FormReferenciaComponent,
+    FormDetalleCreditoComponent,
+    FormDesembolsoComponent,
+    FormFormaPagoComponent,
+    FormCargueDocumentosComponent
   ],
   imports: [
     CommonModule,

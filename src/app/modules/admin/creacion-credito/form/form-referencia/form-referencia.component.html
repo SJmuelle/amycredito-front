@@ -1,0 +1,81 @@
+<p class="text-2xl font-semibold text-teal-600">Referencia</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <mat-form-field>
+        <mat-label>Primer nombre </mat-label>
+        <input matInput type="text" autocomplete="off">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Segundo nombre </mat-label>
+        <input matInput type="text" autocomplete="off">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Primer apellido </mat-label>
+        <input matInput type="text" autocomplete="off">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Segundo apellido </mat-label>
+        <input matInput type="text" autocomplete="off">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Telefono</mat-label>
+        <input matInput type="text" autocomplete="off">
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Correo</mat-label>
+        <input matInput type="text" autocomplete="off">
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Tipo de referencia</mat-label>
+        <mat-select>
+            <mat-option value="option1">Familiar</mat-option>
+            <mat-option value="option2">Option 2</mat-option>
+            <mat-option value="option3">Option 3</mat-option>
+        </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+        <mat-label>Parentesco</mat-label>
+        <input matInput type="text" autocomplete="off">
+    </mat-form-field>
+
+
+</div>
+
+<table class="table-auto">
+    <thead>
+        <tr>
+            <th>Tipo</th>
+            <th>Nombre Completo</th>
+            <th>Opcion</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <span
+                    class="inline-flex items-center bg-green-200 text-green-800 font-bold text-xs px-2.5 py-0.5 rounded-full tracking-wide uppercase">
+                    <span class="leading-relaxed whitespace-nowrap">Laboral</span>
+                </span>
+            </td>
+            <td>Shirley Muelle</td>
+            <td> <button mat-icon-button color="primary" aria-label="Example icon button with a home icon">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" aria-label="Example icon button with a menu icon">
+                <mat-icon>delete</mat-icon>
+              </button></td>
+        </tr>
+
+    </tbody>
+</table>
+
+<div
+    class="flex items-center gap-3 justify-end  mt-10 -mx-6 sm:-mx-12 py-4 pr-4 pl-1 sm:pr-12 sm:pl-7 border-t bg-gray-50 dark:bg-transparent">
+
+    <button mat-flat-button type="button">
+        Atras
+    </button>
+    <button mat-flat-button [color]="'primary'" type="button">
+        Guardar
+    </button>
+</div>

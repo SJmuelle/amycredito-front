@@ -1,4 +1,10 @@
 <ng-container [ngSwitch]="currentStep">
     <form-basicos *ngSwitchCase="0"></form-basicos>
-    <form-laboral *ngSwitchCase="1"></form-laboral>
+    <form-contacto *ngSwitchCase="1"></form-contacto>
+    <form-laboral *ngSwitchCase="2"></form-laboral>
+    <form-referencia *ngSwitchCase="3"></form-referencia>
+    <form-detalle-credito *ngSwitchCase="4"></form-detalle-credito>
+    <form-desembolso *ngSwitchCase="5"></form-desembolso>
+    <form-forma-pago *ngSwitchCase="6"></form-forma-pago>
+    <form-cargue-documentos *ngSwitchCase="7"></form-cargue-documentos>
 </ng-container>
