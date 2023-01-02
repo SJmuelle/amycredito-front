@@ -1,11 +1,15 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CreacionCreditoComponent } from './creacion-credito.component';
+import { CargueResolver } from './creacion-credito.resolvers';
 
 const routes: Routes = [
   {
     path: '',
-    component: CreacionCreditoComponent
+    component: CreacionCreditoComponent,
+    resolve: {
+      CargueResolver
+    },
   }
 ];
 

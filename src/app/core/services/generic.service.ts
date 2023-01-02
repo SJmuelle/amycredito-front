@@ -14,6 +14,7 @@ export class GenericService {
   ) { }
 
   getCargeInicial() {
+    debugger
     return this._utilityService.getQuery(this._appSettings.generic.url.cargueInicial)
       .pipe(map((res: any) => {
         return res;
