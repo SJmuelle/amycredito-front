@@ -12,7 +12,7 @@ export class CargueEffects {
     private actions$: Actions,
     private _genericService: GenericService,
   ) { 
-    debugger
+     
   }
   cargarParametria$ = createEffect(
     () => this.actions$.pipe(

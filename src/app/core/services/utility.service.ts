@@ -40,7 +40,7 @@ export class UtilityService {
   handleError = (err: any): Observable<HttpEvent<any>> => {
   
     // this.store.dispatch(actions.stopLoading());
-    // debugger;
+    //  ;
     let errorMessage = 'No hay respuesta, favor intente nuevamente';
     // console.log("Algo se daño");
     let res: any = {};

@@ -21,6 +21,7 @@ export class AppSettingsService {
   public generic = {
     url: {
       cargueInicial: EndPoints.urlBase('generic/v1/amy-credito/cargue-inicial'),
+      ciudades: EndPoints.urlBase('ciudad/departamento/'),
     }
   };
 

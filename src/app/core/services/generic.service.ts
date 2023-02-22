@@ -14,8 +14,14 @@ export class GenericService {
   ) { }
 
   getCargeInicial() {
-    debugger
     return this._utilityService.getQuery(this._appSettings.generic.url.cargueInicial)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
+  getMunicipios(departamento) {
+    return this._utilityService.getQuery(`${this._appSettings.generic.url.ciudades}${departamento}`)
       .pipe(map((res: any) => {
         return res;
       }));

@@ -1,6 +1,7 @@
 export interface DatosBasicos {
+    lineaNegocio: "1",
     tipoDocumento: string,
-    documento: string,
+    identificacion: string,
     primerNombre: string,
     SegundoNombre: string,
     primerApellido: string,
@@ -8,20 +9,20 @@ export interface DatosBasicos {
     fechaNacimiento: string,
     fechaExpedicion: string,
     departamentoNacimiento: string,
+    ciudadNacimiento: string,
     departamentoExpedicion: string,
+    ciudadExpedicion: string,
 }
 
 export interface DatosContacto {
-    correo: string,
-    telefono: string,
-    celular: string,
-    departamentoResidencia: string,
-    MunicipioResidencia: string,
-    barrioResidendia: string,
-    tipoVia: string,
-    via: string,
-    nomenclatura: string,
-    complementoDireccion: string,
+    numeroSolicitud : string,
+    correoContacto: string,
+    telefonoContacto: string,
+    celularContacto: string,
+    dptoResidenciaContacto: string,
+    ciudadResidenciaContacto: string,
+    barrioResidenciaContacto: string,
+    direccionResidenciaContacto: string,
 }
 
 export interface DatosLaboral {

@@ -15,7 +15,7 @@ export class CargueResolver implements Resolve<any>{
     ) { }
 
     resolve() {
-        debugger
+         
         this.store.dispatch(actions.cargueInicial({entidad:"holi"}))
 
     }

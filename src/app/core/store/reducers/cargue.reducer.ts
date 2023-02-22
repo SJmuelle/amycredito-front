@@ -3,15 +3,13 @@ import { cargueInicial, cargueInicialError, cargueInicialSuccess } from "../acti
 import { AppState } from "../app.reducer";
 
 export interface CargueState {
-    entidad: string | null,
-    unidadNegocio: number | null,
-    configBasica: any | null,
-    tipoCredito: any[] | null,
-    tipoServicio: any[] | null,
-    tipoCliente: any[] | null,
-    convenios: any[] | null,
-    ocupaciones: any[] | null,
-    departamentos: any[] | null,
+    departamentos: null | any[]
+    tipoActividad: null | any[]
+    tipoContrato: null | any[]
+    tipoCuenta: null | any[]
+    tipoCuota: null | any[]
+    tipoDesembolso: null | any[]
+    tipoReferencia: null | any[]
     loaded: boolean,
     loading: boolean,
     error: any
@@ -19,15 +17,13 @@ export interface CargueState {
 
 
 export const cargueInitialState: CargueState = {
-    entidad: null,
-    unidadNegocio: null,
-    configBasica: null,
-    tipoCredito: null,
-    tipoServicio: null,
-    tipoCliente: null,
-    convenios: null,
-    ocupaciones: null,
     departamentos: null,
+    tipoActividad: null,
+    tipoContrato: null,
+    tipoCuenta: null,
+    tipoCuota: null,
+    tipoDesembolso: null,
+    tipoReferencia: null,
     loaded: false,
     loading: false,
     error: null
@@ -45,18 +41,18 @@ const _cargueReducer = createReducer(cargueInitialState,
         loading: true,
     })),
 
-    on(cargueInicialSuccess, (state, { departamentos,tipoActividad,tipoContrato,tipoCuenta,tipoCuota,tipoDesembolso,tipoReferencia }) => ({
-            ...state,
-            loading: false,
-            loaded: true,
-            departamentos,
-            tipoActividad,
-            tipoContrato,
-            tipoCuenta,
-            tipoCuota,
-            tipoDesembolso,
-            tipoReferencia
-        })),
+    on(cargueInicialSuccess, (state, { departamentos, tipoActividad, tipoContrato, tipoCuenta, tipoCuota, tipoDesembolso, tipoReferencia }) => ({
+        ...state,
+        loading: false,
+        loaded: true,
+        departamentos,
+        tipoActividad,
+        tipoContrato,
+        tipoCuenta,
+        tipoCuota,
+        tipoDesembolso,
+        tipoReferencia
+    })),
 
     on(cargueInicialError, (state, { payload }) => ({
         ...state,
