@@ -1,4 +1,4 @@
 export const environment = {
     production: true,
-    apiUrl:"https://firma.ngrok.io/wikode/"
+    apiUrl:"http://18.213.58.38:8080/wikode/"
 };

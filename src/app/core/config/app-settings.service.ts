@@ -10,8 +10,9 @@ export class AppSettingsService {
     */
   public auth = {
     url: {
-      inicio: EndPoints.urlBase('private/portal/iniciar-sesion'),
-      restorePassword: EndPoints.urlBase('fintracredit/webresources/login/restore_password'),
+      login: EndPoints.urlBase('auth/v1/token'),
+      save: EndPoints.urlBase('usuario/v1/save'),
+      // restorePassword: EndPoints.urlBase('fintracredit/webresources/login/restore_password'),
     }
   };
 
@@ -21,21 +22,41 @@ export class AppSettingsService {
   public generic = {
     url: {
       cargueInicial: EndPoints.urlBase('generic/v1/amy-credito/cargue-inicial'),
-      ciudades: EndPoints.urlBase('ciudad/departamento/'),
+      ciudades: EndPoints.urlBase('ciudad/v1/departamento/'),
+      barrios: EndPoints.urlBase('barrio/v1/ciudad/'),
+    }
+  };
+
+  /**
+  * @description: End-point cargueInicial
+  * //
+  */
+  public creacionCredito = {
+    url: {
+      datosBasicos: EndPoints.urlBase('form/v1/datos-basicos'),
+      datosContacto: EndPoints.urlBase('form/v1/datos-contacto'),
+      datosLaboral: EndPoints.urlBase('form/v1/datos-laboral'),
+      datosDesembolso: EndPoints.urlBase('form/v1/datos-desembolso'),
+      datosReferencia: EndPoints.urlBase('form/v1/datos-referencia'),
     }
   };
 
     /**
-    * @description: End-point cargueInicial
-    */
-    public creacionCredito = {
+  * @description: End-point cargueInicial
+  * //
+  */
+    public getCredito = {
       url: {
-        datosBasicos: EndPoints.urlBase('form/datos-basicos'),
-        datosContacto: EndPoints.urlBase('form/datos-contacto'),
-        datosLaboral: EndPoints.urlBase('form/datos-laboral'),
-        datosDesembolso: EndPoints.urlBase('form/datos-desembolso'),
-        datosReferencia: EndPoints.urlBase('form/datos-referencia'),
+        getStepsInfo: EndPoints.urlBase('form/v1/get-steps-info'),
       }
     };
 
+  /**
+* @description: End-point cargueInicial
+*/
+  public infoCliente = {
+    url: {
+      infoCliente: EndPoints.urlBase('cliente/v1/info-cliente/'),
+    }
+  };
 }

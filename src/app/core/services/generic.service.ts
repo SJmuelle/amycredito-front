@@ -26,4 +26,10 @@ export class GenericService {
         return res;
       }));
   }
+  getBarrio(ciudad) {
+    return this._utilityService.getQuery(`${this._appSettings.generic.url.barrios}${ciudad}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
 }

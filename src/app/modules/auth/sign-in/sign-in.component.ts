@@ -45,9 +45,8 @@ export class AuthSignInComponent implements OnInit
     {
         // Create the form
         this.signInForm = this._formBuilder.group({
-            email     : ['hughes.brian@company.com', [Validators.required, Validators.email]],
-            password  : ['admin', Validators.required],
-            rememberMe: ['']
+            username     : ['lcantillo2@hotmail.com', [Validators.required, Validators.email]],
+            password  : ['AD02022**', Validators.required],
         });
     }
 
@@ -88,7 +87,7 @@ export class AuthSignInComponent implements OnInit
 
                 },
                 (response) => {
-
+                    debugger
                     // Re-enable the form
                     this.signInForm.enable();
 
@@ -98,7 +97,7 @@ export class AuthSignInComponent implements OnInit
                     // Set the alert
                     this.alert = {
                         type   : 'error',
-                        message: 'Wrong email or password'
+                        message: 'Incorrecto usuario y contraseña'
                     };
 
                     // Show the alert

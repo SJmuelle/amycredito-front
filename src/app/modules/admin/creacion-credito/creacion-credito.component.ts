@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit, Inject, ViewChild } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { MatTabGroup } from '@angular/material/tabs';
+import { StepCreacionService } from 'app/core/services/step-creacion.service';
 
 type NewType = MatTabGroup;
 
@@ -21,9 +22,20 @@ export class CreacionCreditoComponent implements OnInit {
   constructor(
     @Inject(DOCUMENT) private _document: Document,
     private _changeDetectorRef: ChangeDetectorRef,
+    private _stepCreacionService: StepCreacionService
   ) { }
 
   ngOnInit(): void {
+    this._stepCreacionService.formularioValido$.subscribe((estado) => {
+      if (estado) {
+        // Go to step
+        this.goToStep(this.currentStep + 1);
+        // Scroll the current step selector from sidenav into view
+        this._scrollCurrentStepElementIntoView();
+      }
+
+    })
+
     this.steps = [
       {
         order: 0,
@@ -109,16 +121,11 @@ export class CreacionCreditoComponent implements OnInit {
    * Go to next step
    */
   goToNextStep(): void {
-    // Return if we already on the last step
-    if (this.currentStep === this.totalsteps) {
+     // Return if we already on the last step
+     if (this.currentStep === this.totalsteps) {
       return;
     }
-
-    // Go to step
-    this.goToStep(this.currentStep + 1);
-
-    // Scroll the current step selector from sidenav into view
-    this._scrollCurrentStepElementIntoView();
+    this._stepCreacionService.siguiente.next();
   }
 
   /**

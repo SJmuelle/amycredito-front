@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { map } from 'rxjs';
+import { Observable, Subject, map } from 'rxjs';
 import { AppSettingsService } from '../config/app-settings.service';
 import { UtilityService } from './utility.service';
 import { DatosBasicos, DatosContacto, DatosLaboral, Referencia, desembolso } from '../models/credito.types';
@@ -9,10 +9,30 @@ import { DatosBasicos, DatosContacto, DatosLaboral, Referencia, desembolso } fro
 })
 export class StepCreacionService {
 
+  siguiente:Subject<void>=new Subject();
+  formularioValido:Subject<boolean>=new Subject();
+  numeroSolitud:Subject<Number>=new Subject();
+
   constructor(
     private _appSettings: AppSettingsService,
     private _utilityService: UtilityService
   ) { }
+
+  
+  public get siguiente$() : Observable<void> {
+    return this.siguiente.asObservable();
+  }
+  public get formularioValido$() : Observable<boolean> {
+    return this.formularioValido.asObservable();
+  }
+  public get numeroSolitud$() : Observable<Number> {
+    return this.numeroSolitud.asObservable();
+  }
+  
+  
+
+
+  //POST
 
   postDatosBasicos(data:DatosBasicos) {
     return this._utilityService.postQuery(this._appSettings.creacionCredito.url.datosBasicos,data)
@@ -48,4 +68,14 @@ export class StepCreacionService {
         return res;
       }));
   }
+
+  //GET
+  getStepsInfo(numeroSolicitud:number) {
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.datosReferencia}/${numeroSolicitud}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
+
 }
