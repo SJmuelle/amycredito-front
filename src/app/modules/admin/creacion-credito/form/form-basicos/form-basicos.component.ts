@@ -19,10 +19,12 @@ import { response } from 'app/core/models/response.types';
 export class FormBasicosComponent implements OnInit {
   cargueInicial: Subscription;
   departamentos
+  tipoDocumentos
   ciudadExpedicion
   ciudadNacimiento
   form: FormGroup;
   dataInicial: any = [];
+  numeroSolicitud;
 
   constructor(
     private store: Store<AppState>,
@@ -30,18 +32,9 @@ export class FormBasicosComponent implements OnInit {
     private _stepCreacionService: StepCreacionService,
     private _genericService: GenericService,
     private _clientesService: ClientesService
-  ) { }
-
-  ngOnInit(): void {
-    this._stepCreacionService.siguiente$.subscribe(() => {
-      this.save()
-    })
-
-    this.cargueInicial = this.cargueInicial = this.store.select('cargue').subscribe(({
-      departamentos, }) => {
-      if (departamentos != null) { this.departamentos = departamentos; }
-    });
-    this.form = this.fb.group({
+  ) {
+    this.form = fb.group({
+      numeroSolicitud: "",
       lineaNegocio: "1",
       tipoDocumento: ['', [Validators.required]],
       identificacion: ['', [Validators.required, Validators.pattern('^[0-9]{5,10}$')]],
@@ -56,7 +49,37 @@ export class FormBasicosComponent implements OnInit {
       departamentoExpedicion: ['', [Validators.required]],
       ciudadExpedicion: ['', [Validators.required]],
     });
+  }
 
+  ngOnInit(): void {
+    this.presave();
+    this.CargueInicial();
+    this.llenarSolicitud();
+
+
+
+  }
+
+  private llenarSolicitud() {
+    this.numeroSolicitud = localStorage.getItem("numeroSolicitud");
+    if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
+      this.numeroSolicitud = ""
+    } else {
+      this._stepCreacionService.getStepsInfo(this.numeroSolicitud).subscribe((resp: response) => {
+        if (resp) {
+          this.putForm(resp.data.stepDatosBasico);
+        }
+      })
+    }
+  }
+
+  private CargueInicial() {
+    this.cargueInicial = this.cargueInicial = this.store.select('cargue').subscribe(({
+      departamentos, tipoDocumento, }) => {
+      if (departamentos != null) { this.departamentos = departamentos; }
+      if (tipoDocumento != null) { this.tipoDocumentos = tipoDocumento; }
+
+    });
     this.form.get('departamentoNacimiento')?.valueChanges.subscribe(id =>
       setTimeout(() => {
         this.form.controls['ciudadNacimiento'].setValue('');
@@ -69,30 +92,29 @@ export class FormBasicosComponent implements OnInit {
         this.getMunicipios(id, 'ciudadExpedicion')
       }, 1000)
     );
+
   }
 
-  save(): void {
+  private presave() {
+    this._stepCreacionService.siguiente$.subscribe(() => {
+      this.save()
+    })
+  }
+
+  private save(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
-    // this.store.dispatch();
     let data: DatosBasicos = this.form.value;
-    // "2008-09-26 00:00:00",
     data.fechaExpedicion = moment(data.fechaExpedicion).format("YYYY-MM-DD HH:MM:SS")
     data.fechaNacimiento = moment(data.fechaNacimiento).format("YYYY-MM-DD HH:MM:SS")
-    //  
     this._stepCreacionService.postDatosBasicos(data).subscribe((resp: response) => {
       if (resp) {
-        debugger
-        this._stepCreacionService.numeroSolitud.next(Number(resp.data.numeroCredito))
+        localStorage.setItem("numeroSolicitud", resp.data.numeroCredito);
         this._stepCreacionService.formularioValido.next(true)
-      } else {
-        this._stepCreacionService.formularioValido.next(false)
       }
-
     })
-
   }
 
   public getInfoCliente() {
@@ -118,6 +140,15 @@ export class FormBasicosComponent implements OnInit {
       setTimeout(() => {
         this.form.controls['ciudadExpedicion'].setValue(data.ciudadExpedicion);
       }, 1000);
+    }
+
+    this.form.controls['tipoDocumento'].setValue('CC');
+
+    if (data.departamentoExpedicion) {
+      this.form.controls['fechaExpedicion'].setValue(moment(data.fechaExpedicion).format("YYYY-MM-DD"));
+    }
+    if (data.departamentoExpedicion) {
+      this.form.controls['fechaNacimiento'].setValue(moment(data.fechaNacimiento).format("YYYY-MM-DD"));
     }
   }
 

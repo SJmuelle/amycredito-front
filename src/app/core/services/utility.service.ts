@@ -9,7 +9,7 @@ import Swal, { SweetAlertIcon } from 'sweetalert2';
 })
 export class UtilityService {
 
-  icono: SweetAlertIcon ="error";
+  icono: SweetAlertIcon = "error";
 
   constructor(
     private _httpClient: HttpClient,
@@ -38,9 +38,8 @@ export class UtilityService {
    * @description: para fallas de errores en las peticiones.
    */
   handleError = (err: any): Observable<HttpEvent<any>> => {
-  
-    // this.store.dispatch(actions.stopLoading());
-    //  ;
+
+    debugger
     let errorMessage = 'No hay respuesta, favor intente nuevamente';
     // console.log("Algo se daño");
     let res: any = {};
@@ -50,13 +49,15 @@ export class UtilityService {
       switch (err.status) {
         case 401:
         case 402:
-          this.icono='warning'
+        case 302:
+        case 0:
+          this.icono = 'warning'
           errorMessage = `Favor coloque los valores del inicio sesión nuevamente`;
           localStorage.clear();
           localStorage.clear();
           setTimeout(() => {
             localStorage.setItem('closeSession', 'true');
-            this.router.navigate(['/login'])
+            this.router.navigate(['/sign-out'])
           }, 100);
           break;
         case 403:
@@ -116,7 +117,7 @@ export class UtilityService {
   };
 
   getRouteForm(step: string): string {
-    let url ='/solicitud/formulario/';
+    let url = '/solicitud/formulario/';
     switch (step) {
       case '1':
         return url + "step-personal";

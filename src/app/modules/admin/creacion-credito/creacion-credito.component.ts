@@ -26,6 +26,10 @@ export class CreacionCreditoComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this._stepCreacionService.currentStep$.subscribe((currentStep) => {
+      this.currentStep=currentStep;
+      this.goToStep(this.currentStep);
+    })
     this._stepCreacionService.formularioValido$.subscribe((estado) => {
       if (estado) {
         // Go to step
@@ -33,7 +37,6 @@ export class CreacionCreditoComponent implements OnInit {
         // Scroll the current step selector from sidenav into view
         this._scrollCurrentStepElementIntoView();
       }
-
     })
 
     this.steps = [

@@ -22,7 +22,6 @@ export class FormContactoComponent implements OnInit {
   barrios
   form: FormGroup;
   numeroSolicitud;
-  // barrio/v1/ciuadad/08001
   constructor(
     private store: Store<AppState>,
     private fb: FormBuilder,
@@ -31,17 +30,18 @@ export class FormContactoComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this._stepCreacionService.numeroSolitud$.subscribe((numeroSolicitud) => {
-      debugger
-      this.numeroSolicitud = numeroSolicitud;
-      this.getStepsInfo()
-    })
+    this.numeroSolicitud = localStorage.getItem("numeroSolicitud");
+    if ( (this.numeroSolicitud == null)||(this.numeroSolicitud == undefined)) {
+      this._stepCreacionService.currentStep.next(1)
+    }else{
+      
+    }
     this.cargueInicial = this.cargueInicial = this.store.select('cargue').subscribe(({
       departamentos, }) => {
       if (departamentos != null) { this.departamentos = departamentos; }
     });
     this.form = this.fb.group({
-      numeroSolicitud:  this.numeroSolicitud,
+      numeroSolicitud: this.numeroSolicitud,
       correoContacto: ['', [Validators.required]],
       telefonoContacto: ['', [Validators.required]],
       celularContacto: ['', [Validators.required]],
@@ -62,8 +62,21 @@ export class FormContactoComponent implements OnInit {
         this.getBarrios(id)
       }, 1000)
     );
-
   }
+
+  private llenarSolicitud() {
+    this.numeroSolicitud = localStorage.getItem("numeroSolicitud");
+    if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
+      this.numeroSolicitud = ""
+    } else {
+      this._stepCreacionService.getStepsInfo(this.numeroSolicitud).subscribe((resp: response) => {
+        if (resp) {
+          this.putForm(resp.data.stepDatosBasico);
+        }
+      })
+    }
+  }
+
 
   save(): void {
     if (this.form.invalid) {

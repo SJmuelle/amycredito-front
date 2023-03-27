@@ -3,6 +3,7 @@ import { cargueInicial, cargueInicialError, cargueInicialSuccess } from "../acti
 import { AppState } from "../app.reducer";
 
 export interface CargueState {
+    tipoDocumento: null | any[]
     departamentos: null | any[]
     tipoActividad: null | any[]
     tipoContrato: null | any[]
@@ -17,6 +18,7 @@ export interface CargueState {
 
 
 export const cargueInitialState: CargueState = {
+    tipoDocumento: null,
     departamentos: null,
     tipoActividad: null,
     tipoContrato: null,
@@ -41,10 +43,11 @@ const _cargueReducer = createReducer(cargueInitialState,
         loading: true,
     })),
 
-    on(cargueInicialSuccess, (state, { departamentos, tipoActividad, tipoContrato, tipoCuenta, tipoCuota, tipoDesembolso, tipoReferencia }) => ({
+    on(cargueInicialSuccess, (state, { tipoDocumento,departamentos, tipoActividad, tipoContrato, tipoCuenta, tipoCuota, tipoDesembolso, tipoReferencia }) => ({
         ...state,
         loading: false,
         loaded: true,
+        tipoDocumento,
         departamentos,
         tipoActividad,
         tipoContrato,

@@ -22,6 +22,7 @@ export class CargueEffects {
           .pipe(
             map(({ data }) => actions.cargueInicialSuccess({
               departamentos:data.departamentos,
+              tipoDocumento:data.tipoDocumento,
               tipoActividad:data.tipoActividad,
               tipoContrato:data.tipoContrato,
               tipoCuenta:data.tipoCuenta,

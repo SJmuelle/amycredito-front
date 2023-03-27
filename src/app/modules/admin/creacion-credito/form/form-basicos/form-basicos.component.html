@@ -4,7 +4,8 @@
         <mat-form-field>
             <mat-label>Tipo de documento</mat-label>
             <mat-select formControlName="tipoDocumento">
-                <mat-option value="CC">Cédula</mat-option>
+                <mat-option *ngFor="let tipoDocumeto of tipoDocumentos" [value]="tipoDocumeto.id">{{tipoDocumeto.nombre}}
+                </mat-option>
             </mat-select>
         </mat-form-field>
         <mat-form-field>

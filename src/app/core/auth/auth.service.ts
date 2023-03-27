@@ -77,13 +77,22 @@ export class AuthService {
                 // Set the authenticated flag to true
                 this._authenticated = true;
 
-                // Store the user on the user service
-                this._userService.user = 
-                {
-                    id: '9',
-                    name: 'Shirley',
-                    email: 'ingshirleyjohanna@gmail.com'
+                 // Store the user on the user service
+                 this._userService.user = {
+                    id: response.data.user.email,
+                    name: response.data.user.name,
+                    email: response.data.user.email,
+                    status: 'online'
                 };
+                let user = JSON.stringify({
+                    id: response.data.user.email,
+                    name: response.data.user.name,
+                    email: response.data.user.email,
+                    status: 'online',
+                    user: response.data.user.idusuario,
+                    rol:1
+                });
+                localStorage.setItem("usuario", user);
 
                 // Return a new observable with the response
                 return of(response);

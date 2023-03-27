@@ -11,6 +11,7 @@ export const cargueInicialSuccess = createAction(
     '[solicitud de credito componente] cargue Inicial Success',
     props<{
         departamentos: any[],
+        tipoDocumento: any[],
         tipoActividad:any[],
         tipoContrato: any[],
         tipoCuenta: any[],

@@ -11,8 +11,7 @@ export class StepCreacionService {
 
   siguiente:Subject<void>=new Subject();
   formularioValido:Subject<boolean>=new Subject();
-  numeroSolitud:Subject<Number>=new Subject();
-
+  currentStep:Subject<number>=new Subject();
   constructor(
     private _appSettings: AppSettingsService,
     private _utilityService: UtilityService
@@ -25,9 +24,11 @@ export class StepCreacionService {
   public get formularioValido$() : Observable<boolean> {
     return this.formularioValido.asObservable();
   }
-  public get numeroSolitud$() : Observable<Number> {
-    return this.numeroSolitud.asObservable();
+  public get currentStep$() : Observable<number> {
+    return this.currentStep.asObservable();
   }
+  
+
   
   
 
@@ -71,7 +72,7 @@ export class StepCreacionService {
 
   //GET
   getStepsInfo(numeroSolicitud:number) {
-    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.datosReferencia}/${numeroSolicitud}`)
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.getStepsInfo}/${numeroSolicitud}`)
       .pipe(map((res: any) => {
         return res;
       }));

@@ -1,4 +1,5 @@
 export interface DatosBasicos {
+    numeroSolicitud:String;
     lineaNegocio: "1",
     tipoDocumento: string,
     identificacion: string,
