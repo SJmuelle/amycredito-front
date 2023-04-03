@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { DatosContacto } from 'app/core/models/credito.types';
+import { listado } from 'app/core/models/generic.type';
 import { response } from 'app/core/models/response.types';
 import { GenericService } from 'app/core/services/generic.service';
 import { StepCreacionService } from 'app/core/services/step-creacion.service';
@@ -17,38 +18,56 @@ import { Subscription } from 'rxjs';
 })
 export class FormContactoComponent implements OnInit {
   cargueInicial: Subscription;
-  departamentos
-  ciudades
-  barrios
+  departamentos: listado[] = [];
+  ciudades: listado[] = [];
+  barrios: listado[] = [];
   form: FormGroup;
   numeroSolicitud;
+
   constructor(
     private store: Store<AppState>,
     private fb: FormBuilder,
     private _stepCreacionService: StepCreacionService,
     private _genericService: GenericService,
-  ) { }
-
-  ngOnInit(): void {
-    this.numeroSolicitud = localStorage.getItem("numeroSolicitud");
-    if ( (this.numeroSolicitud == null)||(this.numeroSolicitud == undefined)) {
-      this._stepCreacionService.currentStep.next(1)
-    }else{
-      
-    }
-    this.cargueInicial = this.cargueInicial = this.store.select('cargue').subscribe(({
-      departamentos, }) => {
-      if (departamentos != null) { this.departamentos = departamentos; }
-    });
+  ) {
     this.form = this.fb.group({
-      numeroSolicitud: this.numeroSolicitud,
-      correoContacto: ['', [Validators.required]],
-      telefonoContacto: ['', [Validators.required]],
-      celularContacto: ['', [Validators.required]],
+      numeroSolicitud: "",
+      correoContacto: ['', [Validators.required, Validators.pattern(
+        new RegExp(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,3}))$/))]],
+      telefonoContacto: [''],
+      celularContacto: ['', [Validators.required, Validators.pattern('^[3][0-9]{9}$')]],
       dptoResidenciaContacto: ['', [Validators.required]],
       ciudadResidenciaContacto: ['', [Validators.required]],
       barrioResidenciaContacto: ['', [Validators.required]],
       direccionResidenciaContacto: ['', [Validators.required]],
+    });
+  }
+
+  ngOnInit(): void {
+    this.presave()
+    this.validacionNumeroSolicitud()
+    this.CargueInicial();
+  }
+
+  private presave() {
+    this._stepCreacionService.saveDatosContacto$.subscribe(() => {
+      this.save()
+    })
+  }
+
+  private validacionNumeroSolicitud() {
+    debugger
+    this.numeroSolicitud = localStorage.getItem("numeroSolicitud");
+    if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
+      this._stepCreacionService.currentStep.next(1)
+    } else {
+      this.llenarSolicitud()
+    }
+  }
+  private CargueInicial() {
+    this.cargueInicial = this.cargueInicial = this.store.select('cargue').subscribe(({
+      departamentos, }) => {
+      if (departamentos != null) { this.departamentos = departamentos; }
     });
     this.form.get('dptoResidenciaContacto')?.valueChanges.subscribe(id =>
       setTimeout(() => {
@@ -63,22 +82,21 @@ export class FormContactoComponent implements OnInit {
       }, 1000)
     );
   }
-
   private llenarSolicitud() {
-    this.numeroSolicitud = localStorage.getItem("numeroSolicitud");
+    debugger
     if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
       this.numeroSolicitud = ""
     } else {
       this._stepCreacionService.getStepsInfo(this.numeroSolicitud).subscribe((resp: response) => {
         if (resp) {
-          this.putForm(resp.data.stepDatosBasico);
+          this.putForm(resp.data.stepDatosContacto);
+          this.form.controls['numeroSolicitud'].setValue(this.numeroSolicitud);
         }
       })
     }
   }
-
-
-  save(): void {
+  private save(): void {
+    debugger
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -88,13 +106,12 @@ export class FormContactoComponent implements OnInit {
 
     this._stepCreacionService.postDatosContacto(data).subscribe((resp: Response) => {
       if (resp) {
-
+        this._stepCreacionService.formularioValido.next(true)
       }
 
     })
 
   }
-
   private getMunicipios(departamento: any) {
     if (departamento) {
       this._genericService.getMunicipios(departamento).subscribe(resp => {
@@ -109,28 +126,21 @@ export class FormContactoComponent implements OnInit {
       })
     }
   }
-
-  private getStepsInfo() {
-    this._stepCreacionService.getStepsInfo(this.numeroSolicitud).subscribe((resp: response) => {
-      if (resp) {
-        this.putForm(resp.data);
-      }
-    })
-  }
-
   private putForm(data: DatosContacto) {
     this.form.patchValue(data);
     if (data.dptoResidenciaContacto) {
       this.getMunicipios(data.dptoResidenciaContacto)
       setTimeout(() => {
-        this.form.controls['ciudadNacimiento'].setValue(data.dptoResidenciaContacto);
+        this.form.controls['ciudadResidenciaContacto'].setValue(data.ciudadResidenciaContacto);
       }, 1000);
     }
     if (data.ciudadResidenciaContacto) {
       this.getBarrios(data.ciudadResidenciaContacto)
       setTimeout(() => {
-        this.form.controls['ciudadExpedicion'].setValue(data.ciudadResidenciaContacto);
+        debugger
+        this.form.controls['barrioResidenciaContacto'].setValue(data.barrioResidenciaContacto);
       }, 1000);
     }
   }
+
 }

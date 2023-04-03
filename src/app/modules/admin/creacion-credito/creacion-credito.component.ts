@@ -27,7 +27,7 @@ export class CreacionCreditoComponent implements OnInit {
 
   ngOnInit(): void {
     this._stepCreacionService.currentStep$.subscribe((currentStep) => {
-      this.currentStep=currentStep;
+      this.currentStep = currentStep;
       this.goToStep(this.currentStep);
     })
     this._stepCreacionService.formularioValido$.subscribe((estado) => {
@@ -124,11 +124,27 @@ export class CreacionCreditoComponent implements OnInit {
    * Go to next step
    */
   goToNextStep(): void {
-     // Return if we already on the last step
-     if (this.currentStep === this.totalsteps) {
+    // Return if we already on the last step
+    if (this.currentStep === this.totalsteps) {
       return;
     }
-    this._stepCreacionService.siguiente.next();
+    debugger
+    switch (this.currentStep) {
+      case 0:
+        this._stepCreacionService.saveDatosBasicos.next();
+        break;
+      case 1:
+        this._stepCreacionService.saveDatosContacto.next();
+        break;
+      case 2:
+        debugger
+        this._stepCreacionService.saveDatosLaboral.next();
+        break;
+
+      default:
+        break;
+    }
+
   }
 
   /**

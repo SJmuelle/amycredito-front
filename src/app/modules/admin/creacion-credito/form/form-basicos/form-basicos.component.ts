@@ -10,6 +10,7 @@ import moment from 'moment';
 import { GenericService } from 'app/core/services/generic.service';
 import { ClientesService } from 'app/core/services/clientes.service';
 import { response } from 'app/core/models/response.types';
+import { listado } from 'app/core/models/generic.type';
 
 @Component({
   selector: 'form-basicos',
@@ -18,13 +19,13 @@ import { response } from 'app/core/models/response.types';
 })
 export class FormBasicosComponent implements OnInit {
   cargueInicial: Subscription;
-  departamentos
-  tipoDocumentos
-  ciudadExpedicion
-  ciudadNacimiento
+  ciudadExpedicion :listado[] = [];
+  ciudadNacimiento:listado[] = [];
   form: FormGroup;
-  dataInicial: any = [];
+  departamentos: listado[] = [];
+  tipoDocumentos: listado[] = [];
   numeroSolicitud;
+  currentStep: number;
 
   constructor(
     private store: Store<AppState>,
@@ -52,12 +53,12 @@ export class FormBasicosComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this._stepCreacionService.currentStep$.subscribe((currentStep) => {
+      this.currentStep=currentStep;
+    })
     this.presave();
     this.CargueInicial();
     this.llenarSolicitud();
-
-
-
   }
 
   private llenarSolicitud() {
@@ -96,8 +97,9 @@ export class FormBasicosComponent implements OnInit {
   }
 
   private presave() {
-    this._stepCreacionService.siguiente$.subscribe(() => {
-      this.save()
+    this._stepCreacionService.saveDatosBasicos$.subscribe(() => {
+      debugger
+       this.save();
     })
   }
 
@@ -109,6 +111,7 @@ export class FormBasicosComponent implements OnInit {
     let data: DatosBasicos = this.form.value;
     data.fechaExpedicion = moment(data.fechaExpedicion).format("YYYY-MM-DD HH:MM:SS")
     data.fechaNacimiento = moment(data.fechaNacimiento).format("YYYY-MM-DD HH:MM:SS")
+    data.numeroSolicitud=this.numeroSolicitud;
     this._stepCreacionService.postDatosBasicos(data).subscribe((resp: response) => {
       if (resp) {
         localStorage.setItem("numeroSolicitud", resp.data.numeroCredito);
@@ -116,16 +119,6 @@ export class FormBasicosComponent implements OnInit {
       }
     })
   }
-
-  public getInfoCliente() {
-    let documento = this.form.value.identificacion
-    this._clientesService.getInfoCliente(documento).subscribe((resp: response) => {
-      if (resp) {
-        this.putForm(resp.data);
-      }
-    })
-  }
-
 
   private putForm(data: DatosBasicos) {
     this.form.patchValue(data);
@@ -158,6 +151,15 @@ export class FormBasicosComponent implements OnInit {
         this[selector] = resp.data;
       })
     }
+  }
+
+  public getInfoCliente() {
+    let documento = this.form.value.identificacion
+    this._clientesService.getInfoCliente(documento).subscribe((resp: response) => {
+      if (resp) {
+        this.putForm(resp.data);
+      }
+    })
   }
 
 }

@@ -1,72 +1,78 @@
 <p class="text-2xl font-semibold text-teal-600">Datos laboral</p>
+<form [formGroup]="form">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
     <mat-form-field>
         <mat-label>Actividad economica</mat-label>
-        <mat-select>
-            <mat-option value="option1">Option 1</mat-option>
-            <mat-option value="option2">Option 2</mat-option>
-            <mat-option value="option3">Option 3</mat-option>
+        <mat-select formControlName="actividadEcononica">
+            <mat-option *ngFor="let tipoActividades of tipoActividad"
+                [value]="tipoActividades.id">{{tipoActividades.nombre}}
+            </mat-option>
         </mat-select>
     </mat-form-field>
 
     <!-- si es empresa  -->
-    <ng-container>
+    <ng-container *ngIf="form.value.actividadEcononica=='EM'">
         <mat-form-field>
             <mat-label>Empresa </mat-label>
-            <input matInput type="text" autocomplete="off">
+            <input matInput type="text" autocomplete="off" formControlName="empresa">
         </mat-form-field>
         <mat-form-field>
             <mat-label>Tipo de contrato</mat-label>
-            <mat-select>
-                <mat-option value="option1">Option 1</mat-option>
-                <mat-option value="option2">Option 2</mat-option>
-                <mat-option value="option3">Option 3</mat-option>
+            <mat-select formControlName="tipoContrato">
+                <mat-option *ngFor="let contrato of tipoContrato" [value]="contrato.id">{{contrato.nombre}}
+                </mat-option>
             </mat-select>
         </mat-form-field>
         <mat-form-field>
             <mat-label>Cargo</mat-label>
-            <input matInput type="text" autocomplete="off">
+            <input matInput type="text" autocomplete="off" formControlName="cargo">
         </mat-form-field>
         <mat-form-field>
             <mat-label>Salario</mat-label>
-            <input matInput type="text" autocomplete="off">
+            <input matInput type="text" autocomplete="off" 
+            formControlName="salario">
         </mat-form-field>
     </ng-container>
 
-    <ng-container>
+    <!-- si es pension -->
+    <ng-container *ngIf="form.value.actividadEcononica=='PE'">
         <mat-form-field>
             <mat-label>Valor pensión</mat-label>
-            <input matInput type="text" autocomplete="off">
+            <input matInput type="text" autocomplete="off"
+            formControlName="valorPension">
         </mat-form-field>
         <mat-form-field class="md:col-span-2">
             <mat-label>Motivo por cual fue pensionado</mat-label>
-            <textarea matInput></textarea>
+            <textarea matInput formControlName="motivoPension"></textarea>
         </mat-form-field>
     </ng-container>
 
-    <ng-container>
+    <!-- si es indepnedinte -->
+    <ng-container *ngIf="form.value.actividadEcononica=='IN'">
         <mat-form-field>
-            <mat-label>Valor que general la actividad</mat-label>
-            <input matInput type="text" autocomplete="off">
+            <mat-label>Valor que genera la actividad</mat-label>
+            <input matInput type="text" autocomplete="off"
+            formControlName="valorMensualActividad"
+            >
         </mat-form-field>
         <mat-form-field class="md:col-span-2">
             <mat-label>Actividad economica</mat-label>
-            <textarea matInput></textarea>
+            <textarea matInput  formControlName="descipcionActividadEconomica"></textarea>
         </mat-form-field>
     </ng-container>
 
     <mat-form-field>
         <mat-label>Ingresos apartes</mat-label>
-        <input matInput type="text" autocomplete="off">
+        <input matInput type="text" autocomplete="off" formControlName="ingresosApartes">
     </mat-form-field>
 
     <mat-form-field>
         <mat-label>Egresos</mat-label>
-        <input matInput type="text" autocomplete="off">
+        <input matInput type="text" autocomplete="off" formControlName="totalEgresos">
     </mat-form-field>
 
 </div>
-
 <div
     class="flex items-center gap-3 justify-end  mt-10 -mx-6 sm:-mx-12 py-4 pr-4 pl-1 sm:pr-12 sm:pl-7 border-t bg-gray-50 dark:bg-transparent">
 
@@ -77,3 +83,4 @@
         Guardar
     </button>
 </div>
+</form>

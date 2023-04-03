@@ -9,7 +9,14 @@ import { DatosBasicos, DatosContacto, DatosLaboral, Referencia, desembolso } fro
 })
 export class StepCreacionService {
 
-  siguiente:Subject<void>=new Subject();
+  saveDatosBasicos:Subject<void>=new Subject();
+  saveDatosContacto:Subject<void>=new Subject();
+  saveDatosLaboral:Subject<void>=new Subject();
+  saveDatosCredito:Subject<void>=new Subject();
+  saveDatosPago:Subject<void>=new Subject();
+  saveDatosDesembolso:Subject<void>=new Subject();
+  saveDatosDocumento:Subject<void>=new Subject();
+  saveDatosReferencia:Subject<void>=new Subject();
   formularioValido:Subject<boolean>=new Subject();
   currentStep:Subject<number>=new Subject();
   constructor(
@@ -18,9 +25,18 @@ export class StepCreacionService {
   ) { }
 
   
-  public get siguiente$() : Observable<void> {
-    return this.siguiente.asObservable();
+
+  public get saveDatosBasicos$() : Observable<void> {
+    return this.saveDatosBasicos.asObservable();
   }
+  public get saveDatosContacto$() : Observable<void> {
+    return this.saveDatosContacto.asObservable();
+  }
+  public get saveDatosLaboral$() : Observable<void> {
+    return this.saveDatosLaboral.asObservable();
+  }
+
+
   public get formularioValido$() : Observable<boolean> {
     return this.formularioValido.asObservable();
   }
