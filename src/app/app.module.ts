@@ -21,6 +21,11 @@ import { StoreRouterConnectingModule } from '@ngrx/router-store';
 import { environment } from 'environments/environment';
 import { CustomSerializer } from './core/store/routerStore/custom-route-serializer';
 
+import { NgxMaskModule, IConfig } from 'ngx-mask';
+const maskConfig: Partial<IConfig> = {
+    validation: true,
+  };
+  
 const routerConfig: ExtraOptions = {
     preloadingStrategy: PreloadAllModules,
     scrollPositionRestoration: 'enabled'
@@ -34,7 +39,7 @@ const routerConfig: ExtraOptions = {
         BrowserModule,
         BrowserAnimationsModule,
         RouterModule.forRoot(appRoutes, routerConfig),
-
+       
         // Fuse, FuseConfig & FuseMockAPI
         FuseModule,
         FuseConfigModule.forRoot(appConfig),
@@ -59,8 +64,8 @@ const routerConfig: ExtraOptions = {
     EffectsModule.forRoot(EffectArray),
     StoreRouterConnectingModule.forRoot({
       serializer: CustomSerializer
-    })
-
+    }),
+    NgxMaskModule.forRoot(),
 
     ],
     bootstrap: [

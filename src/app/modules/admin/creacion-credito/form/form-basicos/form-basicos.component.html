@@ -10,7 +10,7 @@
         </mat-form-field>
         <mat-form-field>
             <mat-label>Documento</mat-label>
-            <input matInput type="text" autocomplete="off" formControlName="identificacion" (change)="getInfoCliente()">
+            <input matInput type="text" min="5" mask="separator.0" thousandSeparator="."  autocomplete="off" formControlName="identificacion" (change)="getInfoCliente()">
         </mat-form-field>
         <mat-form-field>
             <mat-label>Primer nombre</mat-label>

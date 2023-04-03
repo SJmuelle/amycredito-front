@@ -27,18 +27,18 @@ export interface DatosContacto {
 }
 
 export interface DatosLaboral {
-    actividadEcononica: string,
-    empresa: string,
-    tipoEmpresa: string,
-    tipoContrato: string,
-    salario: number,
-    cargo: string,
-    motivoPension:string,
+    numeroSolicitud:string,
+    salario:string,
+    tipoContrato:string,
+    motivoPensionado:string,
+    ingreso:number,
+    egreso:number,
+    cargo:string,
+    empresa:string,
     valorPension:number,
+    valorActividad:number,
     actividadEconomica:string,
-    valorMensualActividad:number,
-    ingresosApartes:number,
-    totalEgresos:string
+    descipcionActividadEconomica:string,
 }
 
 export interface Referencia{

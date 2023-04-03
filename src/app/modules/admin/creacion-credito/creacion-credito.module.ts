@@ -26,6 +26,7 @@ import { FormDetalleCreditoComponent } from './form/form-detalle-credito/form-de
 import { FormDesembolsoComponent } from './form/form-desembolso/form-desembolso.component';
 import { FormFormaPagoComponent } from './form/form-forma-pago/form-forma-pago.component';
 import { FormCargueDocumentosComponent } from './form/form-cargue-documentos/form-cargue-documentos.component';
+import { NgxMaskModule } from 'ngx-mask';
 
 @NgModule({
   declarations: [
@@ -56,7 +57,8 @@ import { FormCargueDocumentosComponent } from './form/form-cargue-documentos/for
     SharedModule,
     MatTabsModule,
     MatDatepickerModule,
-    MatNativeDateModule 
+    MatNativeDateModule,
+    NgxMaskModule
   ]
 })
 export class CreacionCreditoModule { }

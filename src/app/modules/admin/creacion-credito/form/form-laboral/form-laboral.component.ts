@@ -32,19 +32,17 @@ export class FormLaboralComponent implements OnInit {
   ) {
     this.form = this.fb.group({
       numeroSolicitud: [''],
-      actividadEcononica: [''],
-      empresa: [''],
-      tipoContrato: [''],
       salario: [''],
+      tipoContrato: [''],
+      motivoPensionado: [''],
+      ingreso: [''],
+      egreso: [''],
       cargo: [''],
-      motivoPension: [''],
+      empresa: [''],
       valorPension: [''],
       valorActividad: [''],
       actividadEconomica: [''],
-      valorMensualActividad: [''],
-      ingresosApartes: [''],
-      totalEgresos: [''],
-      descipcionActividadEconomica:['']
+      descipcionActividadEconomica: [''],
     });
   }
 
@@ -71,7 +69,7 @@ export class FormLaboralComponent implements OnInit {
   }
   private CargueInicial() {
     this.cargueInicial = this.cargueInicial = this.store.select('cargue').subscribe(({
-      tipoActividad,tipoContrato }) => {
+      tipoActividad, tipoContrato }) => {
       if (tipoActividad != null) { this.tipoActividad = tipoActividad; }
       if (tipoContrato != null) { this.tipoContrato = tipoContrato; }
     });
