@@ -54,9 +54,10 @@ export interface Referencia{
 }
 
 export interface detalleCredito{
+    numeroSolicitud:string,
     plazo: number,
     monto: number,
-    cuotasMensual: number,
+    cuotaMensual: number,
 }
 
 export interface desembolso{

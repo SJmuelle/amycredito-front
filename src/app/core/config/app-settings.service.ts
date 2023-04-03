@@ -36,6 +36,7 @@ export class AppSettingsService {
       datosBasicos: EndPoints.urlBase('form/v1/datos-basicos'),
       datosContacto: EndPoints.urlBase('form/v1/datos-contacto'),
       datosLaboral: EndPoints.urlBase('form/v1/datos-laboral'),
+      datosCredito: EndPoints.urlBase('form/v1/datos-credito'),
       datosDesembolso: EndPoints.urlBase('form/v1/datos-desembolso'),
       datosReferencia: EndPoints.urlBase('form/v1/datos-referencia'),
       getStepsInfo: EndPoints.urlBase('form/v1/get-steps-info'),
