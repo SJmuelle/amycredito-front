@@ -146,7 +146,7 @@ export class CreacionCreditoComponent implements OnInit {
         this._stepCreacionService.saveDatosDesembolso.next();
         break;
       case 6:
-        this._stepCreacionService.saveDatosCredito.next();
+        this._stepCreacionService.saveDatosPago.next();
         break;
       case 7:
         this._stepCreacionService.saveDatosCredito.next();

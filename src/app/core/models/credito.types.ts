@@ -72,9 +72,8 @@ export interface desembolso{
 }
 
 export interface FormaPago{
-    tipoCuota:string,
-    cuotasMes:string,
-    diaspagos:number[],
+    numeroSolicitud:string,
     tarjetaEmbargada:string,
-    pinTarjeta:number,
+    claveTarjeta: Number,
+    tipoCuota:string
 }
