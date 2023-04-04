@@ -42,15 +42,15 @@ export interface DatosLaboral {
 }
 
 export interface Referencia{
-    primerNombre: string,
-    SegundoNombre: string,
-    primerApellido: string,
-    segundoApellido: string,
-    celular:string,
-    correo:string,
-    tipoReferencia:string,
+    numeroSolicitud:string,
+    primerNombre:string,
+    segundoNombre:string,
+    primerApellido:string,
+    segundoApellido:string,
     parentesco:string,
-    cuantoTiempoConoce:number
+    celular:string,
+    tipoReferencia:string,
+    correoReferencia:string,
 }
 
 export interface detalleCredito{

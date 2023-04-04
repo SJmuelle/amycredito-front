@@ -117,5 +117,10 @@ export class StepCreacionService {
       }));
   }
 
-
+  getReferencia(numeroSolicitud:number) {
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.getReferencia}/${numeroSolicitud}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
 }

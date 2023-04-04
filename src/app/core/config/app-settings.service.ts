@@ -41,6 +41,7 @@ export class AppSettingsService {
       datosPagos: EndPoints.urlBase('form/v1/datos-forma-pago'),
       datosReferencia: EndPoints.urlBase('form/v1/datos-referencia'),
       getStepsInfo: EndPoints.urlBase('form/v1/get-steps-info'),
+      getReferencia: EndPoints.urlBase('form/v1/get-referencia'),
     }
   };
 
