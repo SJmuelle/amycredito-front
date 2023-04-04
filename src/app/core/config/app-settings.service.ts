@@ -12,6 +12,7 @@ export class AppSettingsService {
     url: {
       login: EndPoints.urlBase('auth/v1/token'),
       save: EndPoints.urlBase('usuario/v1/save'),
+      DatosUsuario: EndPoints.urlBase('usuario/v1/get-id-login'),
       // restorePassword: EndPoints.urlBase('fintracredit/webresources/login/restore_password'),
     }
   };

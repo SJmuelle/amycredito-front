@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable, ReplaySubject, tap } from 'rxjs';
 import { User } from 'app/core/user/user.types';
+import { AppSettingsService } from '../config/app-settings.service';
 
 @Injectable({
     providedIn: 'root'
@@ -13,8 +14,10 @@ export class UserService
     /**
      * Constructor
      */
-    constructor(private _httpClient: HttpClient)
+    constructor(private _httpClient: HttpClient,
+        private _appSettings: AppSettingsService,)
     {
+
     }
 
     // -----------------------------------------------------------------------------------------------------
@@ -44,11 +47,12 @@ export class UserService
     /**
      * Get the current logged in user data
      */
-    get(): Observable<User>
+    get(): Observable<any>
     {
-        return this._httpClient.get<User>('api/common/user').pipe(
-            tap((user) => {
-                this._user.next(user);
+        let usuario=JSON.parse(localStorage.getItem("usuario"));
+        return this._httpClient.get(`${this._appSettings.auth.url.DatosUsuario}/1043843706`).pipe(
+            tap((data) => {
+                this._user.next(data.data);
             })
         );
     }
