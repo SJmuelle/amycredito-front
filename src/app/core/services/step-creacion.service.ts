@@ -45,6 +45,10 @@ export class StepCreacionService {
     return this.saveDatosPago.asObservable();
   }
 
+  public get saveDatosReferencia$() : Observable<void> {
+    return this.saveDatosReferencia.asObservable();
+  }
+
 
   public get formularioValido$() : Observable<boolean> {
     return this.formularioValido.asObservable();
@@ -109,6 +113,13 @@ export class StepCreacionService {
       }));
   }
 
+  postDocumentos(data) {
+    return this._utilityService.postQuery(this._appSettings.creacionCredito.url.datosDocumentos,data)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
   //GET
   getStepsInfo(numeroSolicitud:number) {
     return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.getStepsInfo}/${numeroSolicitud}`)
@@ -119,6 +130,13 @@ export class StepCreacionService {
 
   getReferencia(numeroSolicitud:number) {
     return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.getReferencia}/${numeroSolicitud}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
+  getDocuments(numeroSolicitud:number,unidadNegocio:number) {
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.getDocumentos}/${unidadNegocio}/${numeroSolicitud}`)
       .pipe(map((res: any) => {
         return res;
       }));

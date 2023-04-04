@@ -49,7 +49,7 @@ export class FormReferenciaComponent implements OnInit {
   }
 
   private presave() {
-    this._stepCreacionService.saveDatosLaboral$.subscribe(() => {
+    this._stepCreacionService.saveDatosReferencia$.subscribe(() => {
       if (this.listadoReferencia, length > 0) {
         this._stepCreacionService.formularioValido.next(true)
       }
