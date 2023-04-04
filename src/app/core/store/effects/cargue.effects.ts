@@ -27,6 +27,7 @@ export class CargueEffects {
               tipoContrato:data.tipoContrato,
               tipoCuenta:data.tipoCuenta,
               tipoCuota:data.tipoCuota,
+              tipoFormula:data.tipoFormula,
               tipoDesembolso:data.tipoDesembolso,
               tipoReferencia:data.tipoReferencia,
             })),

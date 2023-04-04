@@ -1,6 +1,6 @@
 export interface DatosBasicos {
     numeroSolicitud:String;
-    lineaNegocio: "1",
+    lineaNegocio: 1,
     tipoDocumento: string,
     identificacion: string,
     primerNombre: string,
@@ -61,11 +61,14 @@ export interface detalleCredito{
 }
 
 export interface desembolso{
-    tipoDesembolso: string,
-    tipoCuento: string,
-    cuentaAhorro: string,
-    numeroCuenta: string,
-    numeroBilleteraMovil:string,
+    numeroSolicitud:string,
+    tipoDesembolso:string,
+    tipoCuenta:string,
+    numeroCuenta:string,
+    billeteraMovil:string,
+    simulacion:string,
+    diaDePago:number,
+    tipoFormula:string,
 }
 
 export interface FormaPago{

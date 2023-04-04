@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, Subject, map } from 'rxjs';
 import { AppSettingsService } from '../config/app-settings.service';
 import { UtilityService } from './utility.service';
-import { DatosBasicos, DatosContacto, DatosLaboral, Referencia, desembolso, detalleCredito } from '../models/credito.types';
+import { DatosBasicos, DatosContacto, DatosLaboral, FormaPago, Referencia, desembolso, detalleCredito } from '../models/credito.types';
 
 @Injectable({
   providedIn: 'root'
@@ -38,6 +38,13 @@ export class StepCreacionService {
   public get saveDatosCredito$() : Observable<void> {
     return this.saveDatosCredito.asObservable();
   }
+  public get saveDatosDesembolso$() : Observable<void> {
+    return this.saveDatosDesembolso.asObservable();
+  }
+  public get saveDatosPago$() : Observable<void> {
+    return this.saveDatosPago.asObservable();
+  }
+
 
   public get formularioValido$() : Observable<boolean> {
     return this.formularioValido.asObservable();
@@ -83,6 +90,13 @@ export class StepCreacionService {
 
   postDatosDesembolso(data:desembolso) {
     return this._utilityService.postQuery(this._appSettings.creacionCredito.url.datosDesembolso,data)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
+  postDatosPagos(data:FormaPago) {
+    return this._utilityService.postQuery(this._appSettings.creacionCredito.url.datosPagos,data)
       .pipe(map((res: any) => {
         return res;
       }));

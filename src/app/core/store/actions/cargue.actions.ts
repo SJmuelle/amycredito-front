@@ -15,6 +15,7 @@ export const cargueInicialSuccess = createAction(
         tipoActividad:any[],
         tipoContrato: any[],
         tipoCuenta: any[],
+        tipoFormula:any[],
         tipoCuota: any[],
         tipoDesembolso: any[],
         tipoReferencia: any[],
