@@ -75,7 +75,8 @@ export class FormReferenciaComponent implements OnInit {
   private llenarSolicitud() {
     debugger
     if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
-      this.numeroSolicitud = ""
+      this.numeroSolicitud = "";
+      this._stepCreacionService.currentStep.next(1)
     } else {
       this._stepCreacionService.getReferencia(this.numeroSolicitud).subscribe((resp: response) => {
         if (resp) {

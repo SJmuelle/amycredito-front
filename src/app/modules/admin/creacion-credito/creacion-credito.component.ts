@@ -15,7 +15,7 @@ export class CreacionCreditoComponent implements OnInit {
   currentStep: number = 0;
   drawerMode: 'over' | 'side' = 'side';
   drawerOpened: boolean = true;
-  totalsteps = 8;
+  totalsteps = 9;
   steps: { order: number; title: string; subtitle: string; }[];
 
 

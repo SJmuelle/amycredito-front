@@ -44,7 +44,8 @@ export class AppSettingsService {
       datosDocumentos: EndPoints.urlBase('documents/v1/subir-archivo'),
       getStepsInfo: EndPoints.urlBase('form/v1/get-steps-info'),
       getReferencia: EndPoints.urlBase('form/v1/get-referencia'),
-      getDocumentos: EndPoints.urlBase('documents/v1/all-credito')
+      getDocumentos: EndPoints.urlBase('documents/v1/all-credito'),
+      getPlanPago: EndPoints.urlBase('plan-pago/v1/get-plan-pago/NS')
     }
   };
 

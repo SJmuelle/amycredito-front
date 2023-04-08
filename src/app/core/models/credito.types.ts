@@ -1,5 +1,5 @@
 export interface DatosBasicos {
-    numeroSolicitud:String;
+    numeroSolicitud: String;
     lineaNegocio: 1,
     tipoDocumento: string,
     identificacion: string,
@@ -16,7 +16,7 @@ export interface DatosBasicos {
 }
 
 export interface DatosContacto {
-    numeroSolicitud : string,
+    numeroSolicitud: string,
     correoContacto: string,
     telefonoContacto: string,
     celularContacto: string,
@@ -27,53 +27,78 @@ export interface DatosContacto {
 }
 
 export interface DatosLaboral {
-    numeroSolicitud:string,
-    salario:string,
-    tipoContrato:string,
-    motivoPensionado:string,
-    ingreso:number,
-    egreso:number,
-    cargo:string,
-    empresa:string,
-    valorPension:number,
-    valorActividad:number,
-    actividadEconomica:string,
-    descipcionActividadEconomica:string,
+    numeroSolicitud: string,
+    salario: string,
+    tipoContrato: string,
+    motivoPensionado: string,
+    ingreso: number,
+    egreso: number,
+    cargo: string,
+    empresa: string,
+    valorPension: number,
+    valorActividad: number,
+    actividadEconomica: string,
+    descipcionActividadEconomica: string,
 }
 
-export interface Referencia{
-    numeroSolicitud:string,
-    primerNombre:string,
-    segundoNombre:string,
-    primerApellido:string,
-    segundoApellido:string,
-    parentesco:string,
-    celular:string,
-    tipoReferencia:string,
-    correoReferencia:string,
+export interface Referencia {
+    numeroSolicitud: string,
+    primerNombre: string,
+    segundoNombre: string,
+    primerApellido: string,
+    segundoApellido: string,
+    parentesco: string,
+    celular: string,
+    tipoReferencia: string,
+    correoReferencia: string,
 }
 
-export interface detalleCredito{
-    numeroSolicitud:string,
+export interface detalleCredito {
+    numeroSolicitud: string,
     plazo: number,
     monto: number,
     cuotaMensual: number,
 }
 
-export interface desembolso{
-    numeroSolicitud:string,
-    tipoDesembolso:string,
-    tipoCuenta:string,
-    numeroCuenta:string,
-    billeteraMovil:string,
-    simulacion:string,
-    diaDePago:number,
-    tipoFormula:string,
+export interface desembolso {
+    numeroSolicitud: string,
+    tipoDesembolso: string,
+    tipoCuenta: string,
+    numeroCuenta: string,
+    billeteraMovil: string,
+    simulacion: string,
+    diaDePago: number,
+    tipoFormula: string,
 }
 
-export interface FormaPago{
-    numeroSolicitud:string,
-    tarjetaEmbargada:string,
+export interface FormaPago {
+    numeroSolicitud: string,
+    tarjetaEmbargada: string,
     claveTarjeta: Number,
-    tipoCuota:string
+    tipoCuota: string
+}
+
+export interface planPago {
+    detallePlanPagoId: Number,
+    planPagoId: Number,
+    lineaNegocio: Number,
+    numeroCredito: Number,
+    item: Number,
+    fechaDePago: String,
+    saldoInicial: Number,
+    valorInteres: Number,
+    saldoCapital: Number,
+    cuotaManejo: Number,
+    valorSeguro: Number,
+    valorCuota: Number,
+    saldoFinal: Number,
+    estadoCuota: String,
+    valorSaldoCuota: Number,
+    valorAbonoCuota: Number,
+    fechaPagoCuota: String,
+    estadoReg: String,
+    usuarioCreacion: String,
+    fechaCreacion: String,
+    usuarioActualizacion: String,
+    fechaActualizacion: String
 }

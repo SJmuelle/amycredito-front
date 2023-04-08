@@ -6,9 +6,6 @@
             <div class="flex flex-col sm:flex-row flex-auto sm:items-center min-w-0 my-8 sm:my-12">
                 <!-- Avatar and name -->
                 <div class="flex flex-auto items-center min-w-0">
-                    <div class="flex-0 w-16 h-16 rounded-full overflow-hidden">
-                        <img class="w-full h-full object-cover" src="assets/images/avatars/brian-hughes.jpg">
-                    </div>
                     <div class="flex flex-col min-w-0 ml-4">
                         <ng-container *transloco="let t">
                             <div
@@ -18,7 +15,7 @@
                         <div class="flex items-center">
                             <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:bell'"></mat-icon>
                             <div class="ml-1.5 leading-6 truncate text-secondary">
-                                Tienes solicitudes pendientes por gestionar
+                                Tienes {{data.length}} solicitudes pendientes por gestionar
                             </div>
                         </div>
                     </div>
@@ -31,57 +28,41 @@
                     </button>
                 </div>
             </div>
-            <!-- Project selector -->
-            <!-- <div class="relative flex self-start pt-2 pb-1 pl-5 pr-4 cursor-pointer overflow-hidden rounded-t-xl border border-b-0 bg-default"
-                matRipple [matMenuTriggerFor]="projectsMenu">
-                <div class="flex items-center">
-                    <div class="overflow-hidden">
-                        <div class="font-medium leading-6 truncate">{{selectedProject}}</div>
-                    </div>
-                    <div class="flex items-center justify-center pl-2">
-                        <mat-icon class="icon-size-5" [svgIcon]="'heroicons_solid:chevron-down'"></mat-icon>
-                    </div>
-                </div>
-                <mat-menu #projectsMenu="matMenu" [xPosition]="'before'">
-                    <button mat-menu-item (click)="selectedProject='ACME Corp. Backend App'">ACME Corp. Backend App
-                    </button>
-                    <button mat-menu-item (click)="selectedProject='ACME Corp. Frontend App'">ACME Corp. Frontend App
-                    </button>
-                    <button mat-menu-item (click)="selectedProject='Creapond'">Creapond
-                    </button>
-                    <button mat-menu-item (click)="selectedProject='Withinpixels'">Withinpixels
-                    </button>
-                </mat-menu>
-            </div> -->
         </div>
     </div>
 
     <!-- Main -->
-    <div class="flex-auto border-t -mt-px pt-4 sm:pt-6">
+    <div class="flex-auto border-t">
         <div class="w-full max-w-screen-xl mx-auto">
-            <table class="table-auto">
-                <thead>
-                    <tr>
-                        <th>Tipo</th>
-                        <th>Nombre Completo</th>
-                        <th>Opcion</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let item of data">
-                        <td>
-                            <span
-                                class="inline-flex items-center bg-green-200 text-green-800 font-bold text-xs px-2.5 py-0.5 rounded-full tracking-wide uppercase">
-                                <span class="leading-relaxed whitespace-nowrap">{{item.tipoReferencia}}</span>
-                            </span>
-                        </td>
-                        <td>{{item.nombreCompleto}}</td>
-                        <td> 
-                        </td>
-                    </tr>
-            
-                </tbody>
-            </table>
+
+            <div class="bg-gray-200 max-h-100 overflow-x-hidden overflow-y-auto prose-sm shadow w-full">
+                <table class="table w-full">
+                    <thead class="border-b  font-medium bg-gray-200 sticky top-0">
+                        <tr>
+                            <th scope="col">Solicitud</th>
+                            <th scope="col">Identificación</th>
+                            <th scope="col">Nombre Completo</th>
+                            <th scope="col">Plazo</th>
+                            <th scope="col">Valor solicitado</th>
+                            <th scope="col">Valor cuota</th>
+                            <th scope="col">Monto aprobado</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        <tr *ngFor="let item of data" class="border-b">
+                            <td class="whitespace-nowrap px-6 py-4 border-r text-right">{{item.numeroSolicitud}}</td>
+                            <td class="whitespace-nowrap px-6 py-4 border-r">{{item.identificacion}}</td>
+                            <td class="whitespace-nowrap px-6 py-4 border-r capitalize">{{item.nombreCompleto}}</td>
+                            <td class="whitespace-nowrap px-6 py-4 border-r text-right">{{item.plazo}}</td>
+                            <td class="whitespace-nowrap px-6 py-4 border-r text-right">${{item.valorSolicitado}}</td>
+                            <td class="whitespace-nowrap px-6 py-4 border-r text-right">${{item.valorCuota | number:
+                                '1.0-0'}}</td>
+                            <td class="whitespace-nowrap px-6 py-4 text-right">${{item.montoAprobado | number: '1.0-0'}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 

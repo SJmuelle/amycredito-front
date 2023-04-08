@@ -27,6 +27,8 @@ import { FormDesembolsoComponent } from './form/form-desembolso/form-desembolso.
 import { FormFormaPagoComponent } from './form/form-forma-pago/form-forma-pago.component';
 import { FormCargueDocumentosComponent } from './form/form-cargue-documentos/form-cargue-documentos.component';
 import { NgxMaskModule } from 'ngx-mask';
+import { GridPlanPagoComponent } from './form/grid-plan-pago/grid-plan-pago.component';
+import {MatTableModule} from '@angular/material/table';
 
 @NgModule({
   declarations: [
@@ -39,7 +41,8 @@ import { NgxMaskModule } from 'ngx-mask';
     FormDetalleCreditoComponent,
     FormDesembolsoComponent,
     FormFormaPagoComponent,
-    FormCargueDocumentosComponent
+    FormCargueDocumentosComponent,
+    GridPlanPagoComponent
   ],
   imports: [
     CommonModule,
@@ -58,7 +61,8 @@ import { NgxMaskModule } from 'ngx-mask';
     MatTabsModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    NgxMaskModule
+    NgxMaskModule,
+    MatTableModule
   ]
 })
 export class CreacionCreditoModule { }

@@ -135,6 +135,13 @@ export class StepCreacionService {
       }));
   }
 
+  getPlanPago(numeroSolicitud:number) {
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.getPlanPago}/${numeroSolicitud}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
   getDocuments(numeroSolicitud:number,unidadNegocio:number) {
     return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.getDocumentos}/${unidadNegocio}/${numeroSolicitud}`)
       .pipe(map((res: any) => {
