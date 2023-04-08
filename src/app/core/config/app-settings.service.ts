@@ -55,6 +55,7 @@ export class AppSettingsService {
     public getCredito = {
       url: {
         getStepsInfo: EndPoints.urlBase('form/v1/get-steps-info'),
+        getAllCreditos: EndPoints.urlBase('form/v1/get-all-creditos'),
       }
     };
 

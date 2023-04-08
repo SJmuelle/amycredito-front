@@ -50,7 +50,7 @@ export class UserService
     get(): Observable<any>
     {
         let usuario=JSON.parse(localStorage.getItem("usuario"));
-        return this._httpClient.get(`${this._appSettings.auth.url.DatosUsuario}/1043843706`).pipe(
+        return this._httpClient.get(`${this._appSettings.auth.url.DatosUsuario}/${usuario.id}`).pipe(
             tap((data) => {
                 this._user.next(data.data);
             })

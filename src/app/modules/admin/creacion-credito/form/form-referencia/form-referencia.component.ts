@@ -50,7 +50,8 @@ export class FormReferenciaComponent implements OnInit {
 
   private presave() {
     this._stepCreacionService.saveDatosReferencia$.subscribe(() => {
-      if (this.listadoReferencia, length > 0) {
+      debugger
+      if (this.listadoReferencia.length > 0) {
         this._stepCreacionService.formularioValido.next(true)
       }
     })
@@ -104,6 +105,15 @@ export class FormReferenciaComponent implements OnInit {
 
   public putForm(data: Referencia) {
     this.form.patchValue(data);
+  }
+
+  public delete(data: Referencia){
+    // this._stepCreacionService.getReferencia(this.numeroSolicitud,data.).subscribe((resp: response) => {
+    //   if (resp) {
+    //     this.listadoReferencia = resp.data;
+    //     this.form.controls['numeroSolicitud'].setValue(this.numeroSolicitud);
+    //   }
+    // })
   }
 
 }

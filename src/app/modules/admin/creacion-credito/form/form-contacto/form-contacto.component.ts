@@ -31,7 +31,7 @@ export class FormContactoComponent implements OnInit {
     private _genericService: GenericService,
   ) {
     this.form = this.fb.group({
-      numeroSolicitud: "",
+      numeroSolicitud: ['', [Validators.required]],
       correoContacto: ['', [Validators.required, Validators.pattern(
         new RegExp(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,3}))$/))]],
       telefonoContacto: [''],
@@ -79,7 +79,7 @@ export class FormContactoComponent implements OnInit {
       setTimeout(() => {
         this.form.controls['barrioResidenciaContacto'].setValue('');
         this.getBarrios(id)
-      }, 1000)
+      }, 500)
     );
   }
   private llenarSolicitud() {
@@ -139,7 +139,7 @@ export class FormContactoComponent implements OnInit {
       setTimeout(() => {
         debugger
         this.form.controls['barrioResidenciaContacto'].setValue(data.barrioResidenciaContacto);
-      }, 1000);
+      }, 3000);
     }
   }
 

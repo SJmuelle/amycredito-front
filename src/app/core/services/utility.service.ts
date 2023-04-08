@@ -40,6 +40,9 @@ export class UtilityService {
   handleError = (err: any): Observable<HttpEvent<any>> => {
 
     debugger
+    if(err.status==204){
+      return;
+    }
     let errorMessage = 'No hay respuesta, favor intente nuevamente';
     // console.log("Algo se daño");
     let res: any = {};

@@ -79,13 +79,13 @@ export class AuthService {
 
                  // Store the user on the user service
                  this._userService.user = {
-                    id: response.data.user.email,
+                    id: response.data.user.id,
                     name: response.data.user.name,
                     email: response.data.user.email,
                     status: 'online'
                 };
                 let user = JSON.stringify({
-                    id: response.data.user.email,
+                    id: response.data.user.id,
                     name: response.data.user.name,
                     email: response.data.user.email,
                     status: 'online',

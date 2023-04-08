@@ -72,11 +72,16 @@ export class CreacionCreditoComponent implements OnInit {
       },
       {
         order: 6,
-        title: 'Formas de pago',
+        title: 'Plan de pago',
         subtitle: '',
       },
       {
         order: 7,
+        title: 'Formas de pago',
+        subtitle: '',
+      },
+      {
+        order: 8,
         title: 'Cargue de documentos',
         subtitle: '',
       }
@@ -139,17 +144,20 @@ export class CreacionCreditoComponent implements OnInit {
       case 2:
         this._stepCreacionService.saveDatosLaboral.next();
         break;
+      case 3:
+        this._stepCreacionService.saveDatosReferencia.next();
+        break;
       case 4:
         this._stepCreacionService.saveDatosCredito.next();
         break;
       case 5:
         this._stepCreacionService.saveDatosDesembolso.next();
         break;
-      case 6:
+      case 7:
         this._stepCreacionService.saveDatosPago.next();
         break;
-      case 7:
-        this._stepCreacionService.saveDatosCredito.next();
+      case 8:
+        // this._stepCreacionService.saveDatosCredito.next();
         break;
       default:
         break;

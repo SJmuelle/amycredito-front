@@ -31,17 +31,17 @@ export class FormLaboralComponent implements OnInit {
     private _genericService: GenericService,
   ) {
     this.form = this.fb.group({
-      numeroSolicitud: [''],
+      numeroSolicitud: ['', [Validators.required]],
       salario: [''],
       tipoContrato: [''],
       motivoPensionado: [''],
-      ingreso: [''],
-      egreso: [''],
+      ingreso: ['', [Validators.required]],
+      egreso: ['', [Validators.required]],
       cargo: [''],
       empresa: [''],
       valorPension: [''],
       valorActividad: [''],
-      actividadEconomica: [''],
+      actividadEconomica: ['', [Validators.required]],
       descipcionActividadEconomica: [''],
     });
   }
@@ -50,6 +50,97 @@ export class FormLaboralComponent implements OnInit {
     this.presave()
     this.validacionNumeroSolicitud()
     this.CargueInicial();
+    this.subcripcionCampos();
+  }
+
+  subcripcionCampos() {
+    this.form.get('actividadEconomica')?.valueChanges.subscribe((e: string) => {
+      switch (e) {
+        case 'IN':
+          this.form.get('valorActividad')?.setValidators([Validators.required])
+          this.form.get('valorActividad')?.enable({ emitEvent: true, onlySelf: true })
+          this.form.get('descipcionActividadEconomica')?.setValidators([Validators.required])
+          this.form.get('descipcionActividadEconomica')?.enable({ emitEvent: true, onlySelf: true })
+
+          this.form.get('salario')?.setValue('');
+          this.form.get('salario')?.setValidators(null)
+          this.form.get('salario')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('tipoContrato')?.setValue('');
+          this.form.get('tipoContrato')?.setValidators(null)
+          this.form.get('tipoContrato')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('motivoPensionado')?.setValue('');
+          this.form.get('motivoPensionado')?.setValidators(null)
+          this.form.get('motivoPensionado')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('cargo')?.setValue('');
+          this.form.get('cargo')?.setValidators(null)
+          this.form.get('cargo')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('empresa')?.setValue('');
+          this.form.get('empresa')?.setValidators(null)
+          this.form.get('empresa')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('valorPension')?.setValue('');
+          this.form.get('valorPension')?.setValidators(null)
+          this.form.get('valorPension')?.enable({ emitEvent: false, onlySelf: false })
+          break;
+
+        case 'PE':
+          this.form.get('valorPension')?.setValidators([Validators.required])
+          this.form.get('valorPension')?.enable({ emitEvent: true, onlySelf: true })
+          this.form.get('motivoPensionado')?.setValidators([Validators.required])
+          this.form.get('motivoPensionado')?.enable({ emitEvent: true, onlySelf: true })
+
+          this.form.get('salario')?.setValue('');
+          this.form.get('salario')?.setValidators(null)
+          this.form.get('salario')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('tipoContrato')?.setValue('');
+          this.form.get('tipoContrato')?.setValidators(null)
+          this.form.get('tipoContrato')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('descipcionActividadEconomica')?.setValue('');
+          this.form.get('descipcionActividadEconomica')?.setValidators(null)
+          this.form.get('descipcionActividadEconomica')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('cargo')?.setValue('');
+          this.form.get('cargo')?.setValidators(null)
+          this.form.get('cargo')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('empresa')?.setValue('');
+          this.form.get('empresa')?.setValidators(null)
+          this.form.get('empresa')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('valorActividad')?.setValue('');
+          this.form.get('valorActividad')?.setValidators(null)
+          this.form.get('valorActividad')?.enable({ emitEvent: false, onlySelf: false })
+          break;
+        case 'EM':
+
+          this.form.get('cargo')?.setValidators([Validators.required])
+          this.form.get('cargo')?.enable({ emitEvent: false, onlySelf: false })
+
+          this.form.get('empresa')?.setValidators([Validators.required])
+          this.form.get('empresa')?.enable({ emitEvent: false, onlySelf: false })
+
+          this.form.get('salario')?.setValidators([Validators.required])
+          this.form.get('salario')?.enable({ emitEvent: false, onlySelf: false })
+
+          this.form.get('tipoContrato')?.setValidators(null)
+          this.form.get('tipoContrato')?.enable({ emitEvent: false, onlySelf: false })
+
+          this.form.get('valorPension')?.setValue('');
+          this.form.get('valorPension')?.setValidators(null)
+          this.form.get('valorPension')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('motivoPensionado')?.setValue('');
+          this.form.get('motivoPensionado')?.setValidators(null)
+          this.form.get('motivoPensionado')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('descipcionActividadEconomica')?.setValue('');
+          this.form.get('descipcionActividadEconomica')?.setValidators(null)
+          this.form.get('descipcionActividadEconomica')?.enable({ emitEvent: false, onlySelf: false })
+          this.form.get('valorActividad')?.setValue('');
+          this.form.get('valorActividad')?.setValidators(null)
+          this.form.get('valorActividad')?.enable({ emitEvent: false, onlySelf: false })
+
+          break;
+
+        default:
+          break;
+      }
+
+    });
   }
 
   private presave() {
