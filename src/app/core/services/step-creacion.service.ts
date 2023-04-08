@@ -135,6 +135,13 @@ export class StepCreacionService {
       }));
   }
 
+  deleteReferencia(numeroSolicitud:number,idReferencia:number) {
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.deleteReferencia}/${numeroSolicitud}/${idReferencia}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
   getPlanPago(numeroSolicitud:number) {
     return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.getPlanPago}/${numeroSolicitud}`)
       .pipe(map((res: any) => {

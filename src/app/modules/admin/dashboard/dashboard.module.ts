@@ -17,6 +17,8 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatTableModule } from '@angular/material/table';
 import { MatSortModule } from '@angular/material/sort';
 import { DashboardComponent } from './dashboard.component';
+import { FilterPipeModule } from 'ngx-filter-pipe';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 @NgModule({
   declarations: [
@@ -38,7 +40,10 @@ import { DashboardComponent } from './dashboard.component';
     MatTabsModule,
     NgApexchartsModule,
     TranslocoModule,
-    SharedModule
+    SharedModule,
+    FilterPipeModule,
+    MatFormFieldModule,
+
   ]
 })
 export class DashboardModule { }

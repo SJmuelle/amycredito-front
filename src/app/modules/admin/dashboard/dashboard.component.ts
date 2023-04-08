@@ -13,7 +13,7 @@ import { Subject, takeUntil } from 'rxjs';
 })
 export class DashboardComponent implements OnInit {
 
-    
+    filtrer: any = { nombreCompleto: '' };
     data: any;
     private _unsubscribeAll: Subject<any> = new Subject<any>();
     user: User
@@ -36,20 +36,20 @@ export class DashboardComponent implements OnInit {
      */
     ngOnInit(): void {
         this._projectService.data$
-        .pipe(takeUntil(this._unsubscribeAll))
-        .subscribe((data) => {
-            debugger
-            // Store the data
-            this.data = data;
-            console.log(data)
-        });
+            .pipe(takeUntil(this._unsubscribeAll))
+            .subscribe((data) => {
+                debugger
+                // Store the data
+                this.data = data;
+                console.log(data)
+            });
         // Subscribe to the user service
         this._userService.user$
             .pipe((takeUntil(this._unsubscribeAll)))
             .subscribe((user: User) => {
                 this.user = user;
                 console.log(this.user)
-        });
+            });
 
 
 
@@ -58,8 +58,7 @@ export class DashboardComponent implements OnInit {
     /**
      * On destroy
      */
-    ngOnDestroy(): void
-    {
+    ngOnDestroy(): void {
         // Unsubscribe from all subscriptions
         this._unsubscribeAll.next(null);
         this._unsubscribeAll.complete();
@@ -68,6 +67,11 @@ export class DashboardComponent implements OnInit {
     // -----------------------------------------------------------------------------------------------------
     // @ Public methods
     // -----------------------------------------------------------------------------------------------------
+
+    ir(data) {
+        debugger
+        localStorage.setItem("numeroSolicitud", data.numeroSolicitud);
+    }
 
     /**
      * Track by function for ngFor loops

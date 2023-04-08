@@ -73,7 +73,6 @@ export class FormReferenciaComponent implements OnInit {
     });
   }
   private llenarSolicitud() {
-    debugger
     if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
       this.numeroSolicitud = "";
       this._stepCreacionService.currentStep.next(1)
@@ -106,15 +105,16 @@ export class FormReferenciaComponent implements OnInit {
 
   public putForm(data: Referencia) {
     this.form.patchValue(data);
+    this.delete(data);
   }
 
   public delete(data: Referencia){
-    // this._stepCreacionService.getReferencia(this.numeroSolicitud,data.).subscribe((resp: response) => {
-    //   if (resp) {
-    //     this.listadoReferencia = resp.data;
-    //     this.form.controls['numeroSolicitud'].setValue(this.numeroSolicitud);
-    //   }
-    // })
+    this._stepCreacionService.deleteReferencia(this.numeroSolicitud,data.idReferencia).subscribe((resp: response) => {
+      if (resp) {
+        this.listadoReferencia = resp.data;
+        this.llenarSolicitud()
+      }
+    })
   }
 
 }

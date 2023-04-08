@@ -42,6 +42,7 @@ export interface DatosLaboral {
 }
 
 export interface Referencia {
+    idReferencia:number
     numeroSolicitud: string,
     primerNombre: string,
     segundoNombre: string,

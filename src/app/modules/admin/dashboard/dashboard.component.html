@@ -18,6 +18,12 @@
                                 Tienes {{data.length}} solicitudes pendientes por gestionar
                             </div>
                         </div>
+                        <div class="flex items-center">
+                            <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:search'"></mat-icon>
+                            <div class="ml-1.5 leading-6 truncate text-secondary">
+                                <input type="text" [(ngModel)]="filtrer.nombreCompleto" placeholder="Filtrar por nombre del cliente">
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <!-- Actions -->
@@ -49,7 +55,7 @@
                         </tr>
                     </thead>
                     <tbody class="bg-white">
-                        <tr *ngFor="let item of data" class="border-b">
+                        <tr *ngFor="let item of data | filterBy: filtrer" class="border-b hover:bg-gray-100" (click)="ir(item)" [routerLink]="['/creacion-credito']">
                             <td class="whitespace-nowrap px-6 py-4 border-r text-right">{{item.numeroSolicitud}}</td>
                             <td class="whitespace-nowrap px-6 py-4 border-r">{{item.identificacion}}</td>
                             <td class="whitespace-nowrap px-6 py-4 border-r capitalize">{{item.nombreCompleto}}</td>
