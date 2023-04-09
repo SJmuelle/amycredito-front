@@ -50,16 +50,26 @@ export class AppSettingsService {
     }
   };
 
-    /**
-  * @description: End-point cargueInicial
-  * //
-  */
-    public getCredito = {
-      url: {
-        getStepsInfo: EndPoints.urlBase('form/v1/get-steps-info'),
-        getAllCreditos: EndPoints.urlBase('form/v1/get-all-creditos'),
-      }
-    };
+  /**
+* @description: End-point cargueInicial
+* //
+*/
+  public getCredito = {
+    url: {
+      getStepsInfo: EndPoints.urlBase('form/v1/get-steps-info'),
+      getAllCreditos: EndPoints.urlBase('form/v1/get-all-creditos'),
+    }
+  };
+
+  /**
+* @description: End-point desembolso
+* //
+*/
+  public getDesembolso = {
+    url: {
+      getAllCreditosDesembolso: EndPoints.urlBase('form/v1/get-all-pendiente-desembolso'),
+    }
+  };
 
   /**
 * @description: End-point cargueInicial

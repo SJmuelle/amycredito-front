@@ -10,7 +10,7 @@ import { InitialDataResolver } from 'app/app.resolvers';
 export const appRoutes: Route[] = [
 
     // Redirect empty path to '/example'
-    {path: '', pathMatch : 'full', redirectTo: 'creacion-credito'},
+    {path: '', pathMatch : 'full', redirectTo: 'dashboard'},
 
     // Redirect signed in user to the '/example'
     //
@@ -76,6 +76,7 @@ export const appRoutes: Route[] = [
         children   : [
             {path: 'creacion-credito', loadChildren: () => import('app/modules/admin/creacion-credito/creacion-credito.module').then(m => m.CreacionCreditoModule)},
             {path: 'dashboard', loadChildren: () => import('app/modules/admin/dashboard/dashboard.module').then(m => m.DashboardModule)},
+            {path: 'desembolso', loadChildren: () => import('app/modules/admin/desembolso/desembolso.module').then(m => m.DesembolsoModule)},
         ]
     }
 ];

@@ -30,7 +30,7 @@ export const compactNavigation: FuseNavigationItem[] = [
         title: 'Desembolso credito',
         type : 'basic',
         icon : 'heroicons_outline:currency-dollar',
-        link : '/desembolso-credito'
+        link : '/desembolso'
     },
     {
         id   : 'pago-credito',
