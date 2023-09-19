@@ -76,6 +76,7 @@ export const appRoutes: Route[] = [
         children   : [
             {path: 'creacion-credito', loadChildren: () => import('app/modules/admin/creacion-credito/creacion-credito.module').then(m => m.CreacionCreditoModule)},
             {path: 'dashboard', loadChildren: () => import('app/modules/admin/dashboard/dashboard.module').then(m => m.DashboardModule)},
+            {path: 'gestion-credito', loadChildren: () => import('app/modules/admin/gestion-credito/gestion-credito.module').then(m => m.GestionCreditoModule)},
             {path: 'desembolso', loadChildren: () => import('app/modules/admin/desembolso/desembolso.module').then(m => m.DesembolsoModule)},
         ]
     }

@@ -39,8 +39,8 @@ export class FormLaboralComponent implements OnInit {
       egreso: ['', [Validators.required]],
       cargo: [''],
       empresa: [''],
-      valorPension: [''],
-      valorActividad: [''],
+      valorPension: [0],
+      valorActividad: [0],
       actividadEconomica: ['', [Validators.required]],
       descipcionActividadEconomica: [''],
     });
@@ -77,7 +77,7 @@ export class FormLaboralComponent implements OnInit {
           this.form.get('empresa')?.setValue('');
           this.form.get('empresa')?.setValidators(null)
           this.form.get('empresa')?.enable({ emitEvent: false, onlySelf: false })
-          this.form.get('valorPension')?.setValue('');
+          this.form.get('valorPension')?.setValue(0);
           this.form.get('valorPension')?.setValidators(null)
           this.form.get('valorPension')?.enable({ emitEvent: false, onlySelf: false })
           break;
@@ -103,7 +103,7 @@ export class FormLaboralComponent implements OnInit {
           this.form.get('empresa')?.setValue('');
           this.form.get('empresa')?.setValidators(null)
           this.form.get('empresa')?.enable({ emitEvent: false, onlySelf: false })
-          this.form.get('valorActividad')?.setValue('');
+          this.form.get('valorActividad')?.setValue(0);
           this.form.get('valorActividad')?.setValidators(null)
           this.form.get('valorActividad')?.enable({ emitEvent: false, onlySelf: false })
           break;
@@ -121,7 +121,7 @@ export class FormLaboralComponent implements OnInit {
           this.form.get('tipoContrato')?.setValidators(null)
           this.form.get('tipoContrato')?.enable({ emitEvent: false, onlySelf: false })
 
-          this.form.get('valorPension')?.setValue('');
+          this.form.get('valorPension')?.setValue(0);
           this.form.get('valorPension')?.setValidators(null)
           this.form.get('valorPension')?.enable({ emitEvent: false, onlySelf: false })
           this.form.get('motivoPensionado')?.setValue('');
@@ -130,7 +130,7 @@ export class FormLaboralComponent implements OnInit {
           this.form.get('descipcionActividadEconomica')?.setValue('');
           this.form.get('descipcionActividadEconomica')?.setValidators(null)
           this.form.get('descipcionActividadEconomica')?.enable({ emitEvent: false, onlySelf: false })
-          this.form.get('valorActividad')?.setValue('');
+          this.form.get('valorActividad')?.setValue(0);
           this.form.get('valorActividad')?.setValidators(null)
           this.form.get('valorActividad')?.enable({ emitEvent: false, onlySelf: false })
 
