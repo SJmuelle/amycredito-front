@@ -20,14 +20,21 @@ export const compactNavigation: FuseNavigationItem[] = [
     },
     {
         id   : 'creacion-credito',
-        title: 'Creación credito',
+        title: 'Creación crédito',
         type : 'basic',
         icon : 'heroicons_outline:pencil-alt',
         link : '/creacion-credito'
     },
     {
+        id   : 'gestion-credito',
+        title: 'Gestión crédito',
+        type : 'basic',
+        icon : 'heroicons_outline:pencil-alt',
+        link : '/gestion-credito'
+    },
+    {
         id   : 'desembolso-credito',
-        title: 'Desembolso credito',
+        title: 'Desembolso crédito',
         type : 'basic',
         icon : 'heroicons_outline:currency-dollar',
         link : '/desembolso'

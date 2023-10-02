@@ -1,89 +1,103 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { GestionCreditoService } from 'app/core/services/gestion-credito.service';
+import { TableDataFilterService } from 'app/core/services/table-data-filter.service';
 import { UserService } from 'app/core/user/user.service';
 import { User } from 'app/core/user/user.types';
+import { IoptionTable } from 'app/shared/table/table.component';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
-  selector: 'app-listado-todos-creditos',
-  templateUrl: './listado-todos-creditos.component.html',
-  styleUrls: ['./listado-todos-creditos.component.scss']
+    selector: 'app-listado-todos-creditos',
+    templateUrl: './listado-todos-creditos.component.html',
+    styleUrls: ['./listado-todos-creditos.component.scss']
 })
 export class ListadoTodosCreditosComponent implements OnInit {
 
-  filtrer: any = { nombreCompleto: '' };
-  data: any;
-  private _unsubscribeAll: Subject<any> = new Subject<any>();
-  user: User
-  /**
-   * Constructor
-   */
-  constructor(
-      private _gestionCreditoService: GestionCreditoService,
-      private _userService: UserService,
-      private _router: Router
-  ) {
-  }
+    public data: any = [];
+    public encabezados: IoptionTable[] = [
+        {
+            name: 'Option',
+            text: '',
+            typeField: 'function',
+            callback: (data) => {
+                const { numeroSolicitud } = data
+                this.gestion(numeroSolicitud)
+            },
+            iconSGV: 'heroicons_outline:pencil',
+        },
+        { name: "numeroSolicitud", text: "Solicitud", typeField: 'text' },
+        { name: "identificacion", text: "Identificación", typeField: 'text', pipeName: "document" },
+        { name: "nombreCompleto", text: "Cliente", typeField: 'text', pipeName: "titleCase" },
+        { name: "plazo", text: "Plazo", typeField: 'text', pipeName: "number" },
+        { name: "valorCuota", text: "Valor cuota", typeField: 'text', pipeName: "number" },
+        { name: "valorSolicitado", text: "Valor solicitado", typeField: 'text', pipeName: 'currency' },
+        { name: "montoAprobado", text: "Monto aprobado", typeField: 'text', pipeName: 'currency' },
+        { name: "nombreEstadoCredito", text: "Estado", typeField: 'text' }
+    ]
+    private _unsubscribeAll: Subject<any> = new Subject<any>();
+    /**
+     * Constructor
+     */
+    constructor(
+        private _gestionCreditoService: GestionCreditoService,
+        private _router: Router,
+        private _tableDataFilterService: TableDataFilterService,
+    ) {
+    }
 
-  // -----------------------------------------------------------------------------------------------------
-  // @ Lifecycle hooks
-  // -----------------------------------------------------------------------------------------------------
+    // -----------------------------------------------------------------------------------------------------
+    // @ Lifecycle hooks
+    // -----------------------------------------------------------------------------------------------------
 
-  /**
-   * On init
-   */
-  ngOnInit(): void {
-      this._gestionCreditoService.getData()
-          .subscribe((data) => {
-              debugger
-              // Store the data
-              this.data = data;
-              console.log(data)
-          });
-      // Subscribe to the user service
-      this._userService.user$
-          .pipe((takeUntil(this._unsubscribeAll)))
-          .subscribe((user: User) => {
-              this.user = user;
-              console.log(this.user)
-          });
+    /**
+     * On init
+     */
+    ngOnInit(): void {
+        this._gestionCreditoService.getData()
+            .subscribe((respuesta) => {
+                // Store the data
+                this.data = respuesta.data;
+            });
+    }
 
+    /**
+     * On destroy
+     */
+    ngOnDestroy(): void {
+        // Unsubscribe from all subscriptions
+        this._unsubscribeAll.next(null);
+        this._unsubscribeAll.complete();
+    }
 
+    // -----------------------------------------------------------------------------------------------------
+    // @ Public methods
+    // -----------------------------------------------------------------------------------------------------
 
-  }
+    ir(data) {
+        debugger
+        localStorage.setItem("numeroSolicitud", data.numeroSolicitud);
+    }
 
-  /**
-   * On destroy
-   */
-  ngOnDestroy(): void {
-      // Unsubscribe from all subscriptions
-      this._unsubscribeAll.next(null);
-      this._unsubscribeAll.complete();
-  }
+    /**
+     * Track by function for ngFor loops
+     *
+     * @param index
+     * @param item
+     */
+    trackByFn(index: number, item: any): any {
+        return item.id || index;
+    }
 
-  // -----------------------------------------------------------------------------------------------------
-  // @ Public methods
-  // -----------------------------------------------------------------------------------------------------
+    public search(value): void {
+        const filterValue = value.trim().toUpperCase();
+        this._tableDataFilterService.sendFilterData(filterValue);
+    }
+    // -----------------------------------------------------------------------------------------------------
+    // @ Private methods
+    // -----------------------------------------------------------------------------------------------------
 
-  ir(data) {
-      debugger
-      localStorage.setItem("numeroSolicitud", data.numeroSolicitud);
-  }
-
-  /**
-   * Track by function for ngFor loops
-   *
-   * @param index
-   * @param item
-   */
-  trackByFn(index: number, item: any): any {
-      return item.id || index;
-  }
-
-  // -----------------------------------------------------------------------------------------------------
-  // @ Private methods
-  // -----------------------------------------------------------------------------------------------------
-
-
+    private gestion(id) {
+        alert(id)
+    }
 }
