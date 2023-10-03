@@ -50,7 +50,7 @@
                     </thead>
                     <tbody class="bg-white">
                         <tr *ngFor="let item of data | filterBy: filtrer" class="border-b hover:bg-gray-100"
-                            (click)="ir(item)" [routerLink]="['/creacion-credito']">
+                            (click)="ir(item)" [routerLink]="['/desembolso/formDesembolso/'+item.numeroSolicitud]">
                             <td class="whitespace-nowrap px-6 py-4 border-r text-right">{{item.numeroSolicitud}}</td>
                             <td class="whitespace-nowrap px-6 py-4 border-r">{{item.identificacion}}</td>
                             <td class="whitespace-nowrap px-6 py-4 border-r capitalize">{{item.nombreCompleto}}</td>

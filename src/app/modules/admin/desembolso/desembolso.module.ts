@@ -20,12 +20,16 @@ import { TranslocoModule } from '@ngneat/transloco';
 import { SharedModule } from 'app/shared/shared.module';
 import { NgApexchartsModule } from 'ng-apexcharts';
 import { FilterPipeModule } from 'ngx-filter-pipe';
+import { FormDesembolsoComponent } from './form-desembolso/form-desembolso.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
 
 
 @NgModule({
   declarations: [
     DesembolsoComponent,
-    GridDesembolsoComponent
+    GridDesembolsoComponent,
+    FormDesembolsoComponent
   ],
   imports: [
     CommonModule,
@@ -46,6 +50,8 @@ import { FilterPipeModule } from 'ngx-filter-pipe';
     SharedModule,
     FilterPipeModule,
     MatFormFieldModule,
+    ReactiveFormsModule,
+    MatInputModule
   ]
 })
 export class DesembolsoModule { }

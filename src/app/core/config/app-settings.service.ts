@@ -47,6 +47,8 @@ export class AppSettingsService {
       getDocumentos: EndPoints.urlBase('documents/v1/all-credito'),
       getPlanPago: EndPoints.urlBase('plan-pago/v1/get-plan-pago/NS'),
       deleteReferencia: EndPoints.urlBase('form/v1/eliminar-referencia')
+     
+
     }
   };
 
@@ -65,9 +67,10 @@ export class AppSettingsService {
 * @description: End-point desembolso
 * //
 */
-  public getDesembolso = {
+  public desembolso = {
     url: {
       getAllCreditosDesembolso: EndPoints.urlBase('form/v1/get-all-pendiente-desembolso'),
+      postDesemlbolso:EndPoints.urlBase('')
     }
   };
 

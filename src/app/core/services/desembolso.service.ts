@@ -14,9 +14,19 @@ export class DesembolsoService {
   ) { }
 
   getCreditosDesmbolso() {
-    return this._utilityService.getQuery(`${this._appSettings.getDesembolso.url.getAllCreditosDesembolso}`)
+    return this._utilityService.getQuery(`${this._appSettings.desembolso.url.getAllCreditosDesembolso}`)
       .pipe(map((res: any) => {
         return res;
       }));
   }
+
+  posCreditoDesmbols(data){
+    return this._utilityService.postQuery(this._appSettings.desembolso.url.postDesemlbolso,data)
+    .pipe(map((res:any)=>{
+      return res;
+    }))
+  }
+
+
+
 }
