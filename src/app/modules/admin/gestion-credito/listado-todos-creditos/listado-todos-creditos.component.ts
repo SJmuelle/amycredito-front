@@ -98,6 +98,29 @@ export class ListadoTodosCreditosComponent implements OnInit {
     // -----------------------------------------------------------------------------------------------------
 
     private gestion(id) {
-        alert(id)
+        const resultadosFiltrados = this.data.find(item => item.numeroSolicitud == id);
+        console.log(resultadosFiltrados);
+        switch (resultadosFiltrados.estadoCredito) {
+            case 'EP':
+                localStorage.setItem("numeroSolicitud", id);
+                this._router.navigate(['/creacion-credito']);
+                break;
+
+            default:
+                break;
+        }
+
+
+    }
+    go() {
+
+        // localStorage.setItem("numeroSolicitud", null);
+
+
+        localStorage.removeItem("numeroSolicitud");
+        this._router.navigate(['/creacion-credito']);
+
+
+
     }
 }
