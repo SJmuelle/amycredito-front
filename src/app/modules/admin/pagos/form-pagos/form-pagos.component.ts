@@ -1,4 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { response } from 'app/core/models/response.types';
+import { GestionCreditoService } from 'app/core/services/gestion-credito.service';
+import { PagosService } from 'app/core/services/pagos.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-form-pagos',
@@ -7,9 +13,90 @@ import { Component, OnInit } from '@angular/core';
 })
 export class FormPagosComponent implements OnInit {
 
-  constructor() { }
+  numeroSolicitud: number = Number(this._route.snapshot.paramMap.get('numeroSolicitud'));
+  infoCredito: any;
+  panelOpenState = false;
+  cuotas: any;
+  form: FormGroup;
+  cuotasApagar: any = [];
+  totalValor: number = 0;
+  constructor(
+    private _GestionCreditoService: GestionCreditoService,
+    private _pagosService: PagosService,
+    private _route: ActivatedRoute,
+    private fb: FormBuilder,
+  ) {
+    this.form = this.fb.group({
+      numeroSolicitud: [this.numeroSolicitud],
+      numeroPlanPago: [''],
+      valorTotalPago: ['', [Validators.required]],
+      facturasTotales: ['', [Validators.required]]
+    });
+    this.form.get('facturasTotales').disable();
+  }
 
   ngOnInit(): void {
+    this.buscarInformacionCredito();
+    this.cuotaXpagar();
   }
+
+  buscarInformacionCredito() {
+    this._GestionCreditoService.getStepsInfo(this.numeroSolicitud).subscribe((resp: response) => {
+      this.infoCredito = resp.data
+    })
+  }
+
+  cuotaXpagar() {
+    this._pagosService.cuotaXpagar("ns", this.numeroSolicitud).subscribe((resp: response) => {
+      this.form.get('numeroSolicitud').setValue(resp.data[0].numeroSolicitud);
+      this.form.get('numeroPlanPago').setValue(resp.data[0].planPagoId);
+
+      this.cuotas = resp.data
+    })
+  }
+
+  onChangeCheckbox(event: any, cuota) {
+    let cuotaSelecionada = {
+      "numeroItemPlanPago": cuota.detallePlanPagoId,
+      "valorPago": cuota.valorSaldoCuota
+    }
+
+    if (event.checked) {
+      this.totalValor += Number(cuota.valorSaldoCuota)
+      this.cuotasApagar.push(cuotaSelecionada
+      )
+    } else {
+      this.totalValor = this.totalValor - Number(cuota.valorSaldoCuota)
+      this.cuotasApagar = this.cuotasApagar.filter((elemento) => elemento.numeroItemPlanPago !== cuotaSelecionada.numeroItemPlanPago);
+    }
+
+    console.log(this.cuotasApagar);
+    this.form.get('valorTotalPago').setValue(this.totalValor);
+    this.form.get('facturasTotales').setValue(this.cuotasApagar.length);
+
+  }
+
+
+  public save(): void {
+
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    let data = this.form.value;
+    data.detalle = this.cuotasApagar;
+    delete data.facturasTotales
+    this._pagosService.cuotaCredito(data).subscribe((resp: Response) => {
+      if (resp) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Completado',
+          html: '<p>Se guasrdo el pago con exito</strong></p>',
+        })
+      }
+    })
+
+  }
+
 
 }

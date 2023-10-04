@@ -27,6 +27,10 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { FuseFindByKeyPipeModule } from '@fuse/pipes/find-by-key';
 import { NgxMaskModule } from 'ngx-mask';
+import { MatCardModule } from '@angular/material/card';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatListModule } from '@angular/material/list';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 
 @NgModule({
@@ -53,8 +57,10 @@ import { NgxMaskModule } from 'ngx-mask';
     SharedModule,
     FilterPipeModule,
     MatFormFieldModule,
-
-
+    NgxMaskModule,
+    MatCheckboxModule,
+    MatExpansionModule,
+    MatListModule,
     MatInputModule,
     MatSelectModule,
     MatSlideToggleModule,
@@ -63,6 +69,7 @@ import { NgxMaskModule } from 'ngx-mask';
     MatDatepickerModule,
     MatNativeDateModule,
     NgxMaskModule,
+    MatCardModule
   ]
 })
 export class PagosModule { }

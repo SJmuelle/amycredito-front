@@ -9,7 +9,7 @@ const routes: Routes = [
     component:GridPagosComponent
   },
   {
-    path:"formulario/:id",
+    path:"formulario/:numeroSolicitud",
     component:FormPagosComponent
   }
 ];

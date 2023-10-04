@@ -14,23 +14,30 @@ export class GestionCreditoService {
     private _utilityService: UtilityService) {
   }
 
- /**
-   * Getter for data
-   */
+  /**
+    * Getter for data
+    */
   getData(): Observable<any> {
-      return this._utilityService.getQuery(this._appSettings.getCredito.url.getAllCreditos)
+    return this._utilityService.getQuery(this._appSettings.getCredito.url.getAllCreditos)
       .pipe(map((res: any) => {
         return res;
       }));
   }
 
-   /**
-   * Getter for data
-   */
-   getDataHistorico(): Observable<any> {
+  /**
+  * Getter for data
+  */
+  getDataHistorico(): Observable<any> {
     return this._utilityService.getQuery(this._appSettings.getCredito.url.getAllHistico)
-    .pipe(map((res: any) => {
-      return res;
-    }));
-}
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
+  getStepsInfo(numeroSolicitud:number) {
+    return this._utilityService.getQuery(`${this._appSettings.getCredito.url.getStepsInfo}/${numeroSolicitud}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
 }
