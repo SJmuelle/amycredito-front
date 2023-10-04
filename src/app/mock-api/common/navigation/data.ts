@@ -19,13 +19,6 @@ export const compactNavigation: FuseNavigationItem[] = [
         link : '/dashboard'
     },
     {
-        id   : 'creacion-credito',
-        title: 'Creación crédito',
-        type : 'basic',
-        icon : 'heroicons_outline:pencil-alt',
-        link : '/creacion-credito'
-    },
-    {
         id   : 'gestion-credito',
         title: 'Gestión crédito',
         type : 'basic',
@@ -44,7 +37,7 @@ export const compactNavigation: FuseNavigationItem[] = [
         title: 'Pagos',
         type : 'basic',
         icon : 'heroicons_outline:currency-dollar',
-        link : '/pago-credito'
+        link : '/pagos'
     }
 ];
 export const futuristicNavigation: FuseNavigationItem[] = [

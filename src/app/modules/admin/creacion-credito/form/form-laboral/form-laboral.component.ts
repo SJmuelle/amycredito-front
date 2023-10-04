@@ -32,7 +32,7 @@ export class FormLaboralComponent implements OnInit {
   ) {
     this.form = this.fb.group({
       numeroSolicitud: ['', [Validators.required]],
-      salario: [''],
+      salario: [0],
       tipoContrato: [''],
       motivoPensionado: [''],
       ingreso: ['', [Validators.required]],
@@ -62,7 +62,7 @@ export class FormLaboralComponent implements OnInit {
           this.form.get('descipcionActividadEconomica')?.setValidators([Validators.required])
           this.form.get('descipcionActividadEconomica')?.enable({ emitEvent: true, onlySelf: true })
 
-          this.form.get('salario')?.setValue('');
+          this.form.get('salario')?.setValue(0);
           this.form.get('salario')?.setValidators(null)
           this.form.get('salario')?.enable({ emitEvent: false, onlySelf: false })
           this.form.get('tipoContrato')?.setValue('');
@@ -88,7 +88,7 @@ export class FormLaboralComponent implements OnInit {
           this.form.get('motivoPensionado')?.setValidators([Validators.required])
           this.form.get('motivoPensionado')?.enable({ emitEvent: true, onlySelf: true })
 
-          this.form.get('salario')?.setValue('');
+          this.form.get('salario')?.setValue(0);
           this.form.get('salario')?.setValidators(null)
           this.form.get('salario')?.enable({ emitEvent: false, onlySelf: false })
           this.form.get('tipoContrato')?.setValue('');
