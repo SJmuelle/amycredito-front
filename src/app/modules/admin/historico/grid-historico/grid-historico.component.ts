@@ -99,10 +99,7 @@ export class GridHistoricoComponent implements OnInit {
   // -----------------------------------------------------------------------------------------------------
 
   private gestion(id) {
-    // const resultadosFiltrados = this.data.find(item => item.numeroSolicitud == id);
-    // console.log(resultadosFiltrados);
-    // localStorage.setItem("numeroSolicitud", id);
-    this._router.navigate(['/pagos/formulario/'+id]);
+    this._router.navigate(['/historico/formulario/'+id]);
   }
 
 
