@@ -23,4 +23,14 @@ export class GestionCreditoService {
         return res;
       }));
   }
+
+   /**
+   * Getter for data
+   */
+   getDataHistorico(): Observable<any> {
+    return this._utilityService.getQuery(this._appSettings.getCredito.url.getAllHistico)
+    .pipe(map((res: any) => {
+      return res;
+    }));
+}
 }

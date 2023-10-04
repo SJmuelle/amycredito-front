@@ -58,7 +58,7 @@ export class GridPagosComponent implements OnInit {
         const solicitudesConEstadoDE = respuesta.data.filter((solicitud) => solicitud.estadoCredito === "DE");
 
         this.data = solicitudesConEstadoDE;
-      
+
       });
   }
 
@@ -76,7 +76,7 @@ export class GridPagosComponent implements OnInit {
   // -----------------------------------------------------------------------------------------------------
 
   ir(data) {
-    debugger
+    
     localStorage.setItem("numeroSolicitud", data.numeroSolicitud);
   }
 
@@ -99,20 +99,12 @@ export class GridPagosComponent implements OnInit {
   // -----------------------------------------------------------------------------------------------------
 
   private gestion(id) {
-    const resultadosFiltrados = this.data.find(item => item.numeroSolicitud == id);
-    console.log(resultadosFiltrados);
-    switch (resultadosFiltrados.estadoCredito) {
-      case 'EP':
-        localStorage.setItem("numeroSolicitud", id);
-        this._router.navigate(['/creacion-credito']);
-        break;
-
-      default:
-        break;
-    }
-
+    this._router.navigate(['/pagos/formulario/' + id]);
 
   }
+
+
+
   go() {
 
     // localStorage.setItem("numeroSolicitud", null);

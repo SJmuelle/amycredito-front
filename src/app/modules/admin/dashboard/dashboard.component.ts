@@ -167,7 +167,7 @@ export class DashboardComponent implements OnInit {
     // -----------------------------------------------------------------------------------------------------
 
     ir(data) {
-        debugger
+        
         localStorage.setItem("numeroSolicitud", data.numeroSolicitud);
     }
 

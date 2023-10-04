@@ -55,7 +55,7 @@ export class FormDesembolsoComponent implements OnInit {
   }
 
   private validacionNumeroSolicitud() {
-    debugger
+    
     this.numeroSolicitud = localStorage.getItem("numeroSolicitud");
     if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
       this._stepCreacionService.currentStep.next(1)
@@ -84,7 +84,7 @@ export class FormDesembolsoComponent implements OnInit {
     }
   }
   private save(): void {
-    debugger
+    
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;

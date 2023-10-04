@@ -75,7 +75,7 @@ export class ListadoTodosCreditosComponent implements OnInit {
     // -----------------------------------------------------------------------------------------------------
 
     ir(data) {
-        debugger
+        
         localStorage.setItem("numeroSolicitud", data.numeroSolicitud);
     }
 
@@ -104,6 +104,10 @@ export class ListadoTodosCreditosComponent implements OnInit {
             case 'EP':
                 localStorage.setItem("numeroSolicitud", id);
                 this._router.navigate(['/creacion-credito']);
+                break;
+            case 'DE':
+                localStorage.removeItem("numeroSolicitud");
+                this._router.navigate(['/pagos/formulario/' + id]);
                 break;
 
             default:

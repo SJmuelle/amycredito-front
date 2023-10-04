@@ -5,7 +5,7 @@ import { PagosRoutingModule } from './pagos-routing.module';
 import { GridPagosComponent } from './grid-pagos/grid-pagos.component';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
-import { MatRippleModule } from '@angular/material/core';
+import { MatNativeDateModule, MatRippleModule } from '@angular/material/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -19,11 +19,20 @@ import { TranslocoModule } from '@ngneat/transloco';
 import { SharedModule } from 'app/shared/shared.module';
 import { NgApexchartsModule } from 'ng-apexcharts';
 import { FilterPipeModule } from 'ngx-filter-pipe';
+import { FormPagosComponent } from './form-pagos/form-pagos.component';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { FuseFindByKeyPipeModule } from '@fuse/pipes/find-by-key';
+import { NgxMaskModule } from 'ngx-mask';
 
 
 @NgModule({
   declarations: [
-    GridPagosComponent
+    GridPagosComponent,
+    FormPagosComponent
   ],
   imports: [
     CommonModule,
@@ -44,6 +53,16 @@ import { FilterPipeModule } from 'ngx-filter-pipe';
     SharedModule,
     FilterPipeModule,
     MatFormFieldModule,
+
+
+    MatInputModule,
+    MatSelectModule,
+    MatSlideToggleModule,
+    MatTooltipModule,
+    FuseFindByKeyPipeModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    NgxMaskModule,
   ]
 })
 export class PagosModule { }

@@ -47,7 +47,7 @@ export class GridDesembolsoComponent implements OnInit {
   // -----------------------------------------------------------------------------------------------------
 
   ir(data) {
-    debugger
+    
     localStorage.setItem("numeroSolicitud", data.numeroSolicitud);
   }
 

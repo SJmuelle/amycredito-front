@@ -58,6 +58,7 @@ export class AppSettingsService {
     url: {
       getStepsInfo: EndPoints.urlBase('form/v1/get-steps-info'),
       getAllCreditos: EndPoints.urlBase('form/v1/get-all-creditos'),
+      getAllHistico: EndPoints.urlBase('form/v1/creditos-excel-all'),
     }
   };
 
@@ -79,4 +80,15 @@ export class AppSettingsService {
       infoCliente: EndPoints.urlBase('cliente/v1/info-cliente/'),
     }
   };
+
+    /**
+* @description: End-point pagos
+* //
+*/
+public pagos = {
+  url: {
+    cuotaCredito: EndPoints.urlBase('pagos/v1/cuota-credito'),
+    cuotaXpagar: EndPoints.urlBase('plan-pago/v1/get-cuota-por-pagar/'),
+  }
+};
 }
