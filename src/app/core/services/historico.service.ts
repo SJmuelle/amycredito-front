@@ -20,8 +20,8 @@ export class HistoricoService {
       }));
   }
 
-  postHistorico(): Observable<any> {
-    return this._utilityService.getQuery(this._appSettings.historico.url.abonoExcel)
+  postHistorico(data): Observable<any> {
+    return this._utilityService.postQuery(this._appSettings.historico.url.abonoExcel,data)
       .pipe(map((res: any) => {
         return res;
       }));

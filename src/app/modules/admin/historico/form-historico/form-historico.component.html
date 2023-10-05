@@ -36,21 +36,21 @@
 
 
 
-        <form [formGroup]="form" class="grid grid-cols-2 md:grid-cols-3 gap-3 w-full md:px-11 sm:px-0 pt-3">
+        <form [formGroup]="form" class="flex flex-col gap-3 w-full md:px-11 sm:px-0 pt-3">
 
             <mat-form-field >
-                <mat-label>Cuotas seleccionadas </mat-label>
+                <mat-label>Valor a pagar</mat-label>
                 <input matInput type="text" autocomplete="off" formControlName="valorAbono">
             </mat-form-field>
 
-            <mat-form-field class="col-span-2 ">
-                <mat-label>Valor a pagar</mat-label>
-                <textarea matInput type="text" autocomplete="off" formControlName="valorTotalPago">
+            <mat-form-field >
+                <mat-label>Observación</mat-label>
+                <textarea matInput type="text" autocomplete="off" formControlName="observacion">
                 </textarea>
             </mat-form-field>
 
             <div class="col-span-3 flex justify-end">
-                <button mat-flat-button [color]="'primary'" type="button" >
+                <button mat-flat-button [color]="'primary'" type="button"  (click)="save()">
                     Guardar
                 </button>
             </div>

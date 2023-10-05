@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { response } from 'app/core/models/response.types';
 import { GestionCreditoService } from 'app/core/services/gestion-credito.service';
 import { HistoricoService } from 'app/core/services/historico.service';
 import { PagosService } from 'app/core/services/pagos.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-form-historico',
@@ -22,6 +23,8 @@ export class FormHistoricoComponent implements OnInit {
     private _pagosService: PagosService,
     private _route: ActivatedRoute,
     private fb: FormBuilder,
+    private _router: Router,
+
   ) { }
 
   ngOnInit(): void {
@@ -38,6 +41,28 @@ export class FormHistoricoComponent implements OnInit {
       this.infoCredito = resp.data.find(item => item.numeroCredito == this.numeroSolicitud);
       console.log(this.infoCredito);
       
+    })
+  }
+
+
+  save(){
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    let data = this.form.value;
+    this._historicoService.postHistorico(data).subscribe((resp: Response) => {
+      if (resp) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Completado',
+          html: '<p>Se guardo el pago con exito</strong></p>',
+        })
+        setTimeout(() => {
+          this._router.navigate(['/historico']);
+
+        }, 1000);
+      }
     })
   }
 
