@@ -1,0 +1,105 @@
+<div class="w-full">
+    <div class="flex flex-col flex-auto">
+
+        <div class="flex flex-wrap w-full mx-auto p-6 md:p-8 bg-white z-10">
+
+            <!-- Title and action buttons -->
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center ml-6 gap-4">
+                    <div class="text-3xl font-semibold tracking-tight leading-8">Formulario pago de credito
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+        <mat-accordion class="m-6" *ngIf="infoCredito">
+            <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Nùmero de solicitud: {{infoCredito.numeroSolicitud }}
+                    </mat-panel-title>
+                    <mat-panel-description>
+                        {{infoCredito.stepDatosBasico.primerNombre | titlecase}}
+                        {{infoCredito.stepDatosBasico.primerApellido | titlecase}}
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <p>Informacion del credito</p>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+
+        <mat-card class="m-6 overflow-auto h-[50vh]">
+            <mat-card-header>
+                <mat-card-title>Cuotas por pagar</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <table class="p-3 table-auto w-full">
+                    <thead>
+                        <tr>
+                            <th>Fecha pago
+                            <th>
+                            <th>Item plan pago
+                            <th>
+                            <th>Valor saldo cuota
+                            <th>
+                            <th>Valor abono cuota
+                            <th>
+                            <th>Valor Cuota
+                            <th>
+                            <th>
+                            <th>
+                        </tr>
+                    </thead>
+                    <tr *ngFor="let cuota of cuotas">
+
+                        <td class="text-center">{{cuota.FechaPago | date}}
+                        <td>
+                        <td class="text-center">{{cuota.itemPlanPago}}
+                        <td>
+                        <td class="text-end">${{cuota.valorSaldoCuota | number}}
+                        <td>
+                        <td class="text-end">${{cuota.valorAbonoCuota | number}}
+                        <td>
+                        <td class="text-end">${{cuota.valorCuota | number}}
+                        <td>
+                        <td class="text-center">
+                            <mat-checkbox [(ngModel)]="cuota.seleccionado" name="name{{cuota.itemPlanPago}}" (change)="onChangeCheckbox($event, cuota)" ></mat-checkbox>
+                        <td>
+                    </tr>
+                </table>
+            </mat-card-content>
+
+
+
+        </mat-card>
+
+
+
+        <form [formGroup]="form" class="grid grid-cols-2 md:grid-cols-3 gap-3 w-full md:px-11 sm:px-0 pt-3">
+
+            <mat-form-field >
+                <mat-label>Cuotas seleccionadas </mat-label>
+                <input matInput type="text" autocomplete="off" formControlName="facturasTotales">
+            </mat-form-field>
+
+            <mat-form-field class="col-span-2 ">
+                <mat-label>Valor a pagar</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName="valorTotalPago" mask="separator.0"
+                thousandSeparator=".">
+            </mat-form-field>
+
+            <div class="col-span-3 flex justify-end">
+                <button mat-flat-button [color]="'primary'" type="button" (click)="save()">
+                    Guardar
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>

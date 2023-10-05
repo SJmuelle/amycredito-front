@@ -42,7 +42,7 @@ export class FormCargueDocumentosComponent implements OnInit {
   }
 
   private validacionNumeroSolicitud() {
-    debugger
+    
     this.numeroSolicitud = localStorage.getItem("numeroSolicitud");
     if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
       this._stepCreacionService.currentStep.next(1)
@@ -57,7 +57,7 @@ export class FormCargueDocumentosComponent implements OnInit {
     });
   }
   private llenarSolicitud() {
-    debugger
+    
     if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
       this.numeroSolicitud = ""
     } else {
@@ -74,7 +74,7 @@ export class FormCargueDocumentosComponent implements OnInit {
 
   subirArchivo(input: any, item: any): void {
     let formulario: {};
-    debugger
+    
     const files = input.target.files;
     if (files && files.length) {
       const fileToRead = files[0];
@@ -90,7 +90,7 @@ export class FormCargueDocumentosComponent implements OnInit {
           (extension.toLocaleLowerCase() == 'jpg') ||
           (extension.toLocaleLowerCase() == 'png')
         ) {
-          debugger
+          
           let fileString = file.toString();
           let fileEnvio = fileString.split(',')[1]
           formulario = {

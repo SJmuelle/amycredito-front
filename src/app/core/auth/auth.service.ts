@@ -64,7 +64,7 @@ export class AuthService {
      */
     signIn(credentials: { username: string; password: string }): Observable<any> {
         // Throw error, if the user is already logged in
-        debugger
+        
         if (this._authenticated) {
             return throwError('El usuario ya ha iniciado sesión.');
         }

@@ -1,0 +1,120 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { GestionCreditoService } from 'app/core/services/gestion-credito.service';
+import { TableDataFilterService } from 'app/core/services/table-data-filter.service';
+import { IoptionTable } from 'app/shared/table/table.component';
+import { Subject } from 'rxjs';
+
+@Component({
+  selector: 'app-grid-pagos',
+  templateUrl: './grid-pagos.component.html',
+  styleUrls: ['./grid-pagos.component.scss']
+})
+export class GridPagosComponent implements OnInit {
+
+  public data: any = [];
+  public encabezados: IoptionTable[] = [
+    {
+      name: 'Option',
+      text: '',
+      typeField: 'function',
+      callback: (data) => {
+        const { numeroSolicitud } = data
+        this.gestion(numeroSolicitud)
+      },
+      iconSGV: 'heroicons_outline:pencil',
+    },
+    { name: "numeroSolicitud", text: "Solicitud", typeField: 'text' },
+    { name: "identificacion", text: "Identificación", typeField: 'text', pipeName: "document" },
+    { name: "nombreCompleto", text: "Cliente", typeField: 'text', pipeName: "titleCase" },
+    { name: "plazo", text: "Plazo", typeField: 'text', pipeName: "number" },
+    { name: "valorCuota", text: "Valor cuota", typeField: 'text', pipeName: "number" },
+    { name: "valorSolicitado", text: "Valor solicitado", typeField: 'text', pipeName: 'currency' },
+    { name: "montoAprobado", text: "Monto aprobado", typeField: 'text', pipeName: 'currency' },
+    { name: "nombreEstadoCredito", text: "Estado", typeField: 'text' }
+  ]
+  private _unsubscribeAll: Subject<any> = new Subject<any>();
+  /**
+   * Constructor
+   */
+  constructor(
+    private _gestionCreditoService: GestionCreditoService,
+    private _router: Router,
+    private _tableDataFilterService: TableDataFilterService,
+  ) {
+  }
+
+  // -----------------------------------------------------------------------------------------------------
+  // @ Lifecycle hooks
+  // -----------------------------------------------------------------------------------------------------
+
+  /**
+   * On init
+   */
+  ngOnInit(): void {
+    this._gestionCreditoService.getData()
+      .subscribe((respuesta) => {
+        // Filtrar los elementos con estadoCredito igual a "D"
+        const solicitudesConEstadoDE = respuesta.data.filter((solicitud) => solicitud.estadoCredito === "DE");
+
+        this.data = solicitudesConEstadoDE;
+
+      });
+  }
+
+  /**
+   * On destroy
+   */
+  ngOnDestroy(): void {
+    // Unsubscribe from all subscriptions
+    this._unsubscribeAll.next(null);
+    this._unsubscribeAll.complete();
+  }
+
+  // -----------------------------------------------------------------------------------------------------
+  // @ Public methods
+  // -----------------------------------------------------------------------------------------------------
+
+  ir(data) {
+    
+    localStorage.setItem("numeroSolicitud", data.numeroSolicitud);
+  }
+
+  /**
+   * Track by function for ngFor loops
+   *
+   * @param index
+   * @param item
+   */
+  trackByFn(index: number, item: any): any {
+    return item.id || index;
+  }
+
+  public search(value): void {
+    const filterValue = value.trim().toUpperCase();
+    this._tableDataFilterService.sendFilterData(filterValue);
+  }
+  // -----------------------------------------------------------------------------------------------------
+  // @ Private methods
+  // -----------------------------------------------------------------------------------------------------
+
+  private gestion(id) {
+    this._router.navigate(['/pagos/formulario/' + id]);
+
+  }
+
+
+
+  go() {
+
+    // localStorage.setItem("numeroSolicitud", null);
+
+
+    localStorage.removeItem("numeroSolicitud");
+    this._router.navigate(['/creacion-credito']);
+
+
+
+  }
+
+}

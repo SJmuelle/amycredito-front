@@ -133,7 +133,7 @@ export class CreacionCreditoComponent implements OnInit {
     if (this.currentStep === this.totalsteps) {
       return;
     }
-    debugger
+    
     switch (this.currentStep) {
       case 0:
         this._stepCreacionService.saveDatosBasicos.next();

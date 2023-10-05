@@ -87,7 +87,7 @@ export class AuthSignInComponent implements OnInit
 
                 },
                 (response) => {
-                    debugger
+                    
                     // Re-enable the form
                     this.signInForm.enable();
 

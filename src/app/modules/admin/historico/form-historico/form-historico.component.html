@@ -1,0 +1,61 @@
+<div class="w-full">
+    <div class="flex flex-col flex-auto">
+
+        <div class="flex flex-wrap w-full mx-auto p-6 md:p-8 bg-white z-10">
+
+            <!-- Title and action buttons -->
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center ml-6 gap-4">
+                    <div class="text-3xl font-semibold tracking-tight leading-8">Formulario pago de credito 
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+        <mat-accordion class="m-6" *ngIf="infoCredito">
+            <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        Nùmero de solicitud: {{infoCredito.numeroCredito }}
+                    </mat-panel-title>
+                    <mat-panel-description>
+                        {{infoCredito.nombreCompleto | titlecase}}
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <p>Informacion del credito</p>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+
+    
+
+
+
+        <form [formGroup]="form" class="flex flex-col gap-3 w-full md:px-11 sm:px-0 pt-3">
+
+            <mat-form-field >
+                <mat-label>Valor a pagar</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName="valorAbono">
+            </mat-form-field>
+
+            <mat-form-field >
+                <mat-label>Observación</mat-label>
+                <textarea matInput type="text" autocomplete="off" formControlName="observacion">
+                </textarea>
+            </mat-form-field>
+
+            <div class="col-span-3 flex justify-end">
+                <button mat-flat-button [color]="'primary'" type="button"  (click)="save()">
+                    Guardar
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>

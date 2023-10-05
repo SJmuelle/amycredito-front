@@ -98,7 +98,7 @@ export class FormBasicosComponent implements OnInit {
 
   private presave() {
     this._stepCreacionService.saveDatosBasicos$.subscribe(() => {
-      debugger
+      
        this.save();
     })
   }

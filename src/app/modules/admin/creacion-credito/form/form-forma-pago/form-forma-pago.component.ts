@@ -73,7 +73,7 @@ export class FormFormaPagoComponent implements OnInit {
     }
   }
   private save(): void {
-    debugger
+    
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
