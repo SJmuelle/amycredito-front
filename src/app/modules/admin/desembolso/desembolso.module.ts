@@ -23,6 +23,7 @@ import { FilterPipeModule } from 'ngx-filter-pipe';
 import { FormDesembolsoComponent } from './form-desembolso/form-desembolso.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 
 
 @NgModule({
@@ -51,7 +52,8 @@ import { MatInputModule } from '@angular/material/input';
     FilterPipeModule,
     MatFormFieldModule,
     ReactiveFormsModule,
-    MatInputModule
+    MatInputModule,
+    MatSelectModule
   ]
 })
 export class DesembolsoModule { }

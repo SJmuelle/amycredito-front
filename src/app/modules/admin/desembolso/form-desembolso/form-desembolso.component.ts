@@ -4,6 +4,8 @@ import { listado } from 'app/core/models/generic.type';
 import { GenericService } from 'app/core/services/generic.service';
 import { DesembolsoService } from 'app/core/services/desembolso.service';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { LocationStrategy } from '@angular/common';
+import { desembolso } from 'app/core/models/credito.types';
 
 
 @Component({
@@ -14,7 +16,8 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 export class FormDesembolsoComponent implements OnInit {
  
   form: FormGroup;
-  tipoDesembolso: listado[] = [];
+  tipoDesembolsos=[];
+
   public numeroSolicitud: string = this.route.snapshot.paramMap.get('numeroSolitcitud');
 
   data: any;
@@ -24,6 +27,8 @@ export class FormDesembolsoComponent implements OnInit {
   resultadosFiltrados: any;
   Identi: any;
   datas: any;
+  Desembolso: [];
+  Cuenta: any;
 
 
   constructor(
@@ -33,12 +38,23 @@ export class FormDesembolsoComponent implements OnInit {
     private _desembolsoService:DesembolsoService
   ) { 
     this.form = this.fb.group({
+      numeroSolitcitud:parseInt(this.route.snapshot.paramMap.get('numeroSolitcitud')),
+      identificacion:[''],
+      nombreCompleto:[''],
+      tipoDesembolso:[''],
+      diaDePago:[''],
+      billeteraMovil:['' ],
+      estadoCredito:[''],
+      valorSolicitado:[''],
+      valorCuota:[''],
+      simulacion:[''],
+      montoAprobado:[''],
+      tipoFormula:[''],
+      plazo:[''],
+      tipoCuenta:[''],
+      numeroCuenta:[''],
     
-      identificaciones: [''],
-      NombreCompletos:[''],
-  
-      tipoDesembolsos: ['', [Validators.required]],
-      
+    
       
  
     });
@@ -49,10 +65,14 @@ export class FormDesembolsoComponent implements OnInit {
 
     this._genericService.getCargeInicial()
     .subscribe((data)=>{
-      this.datas=data;
-      this.tipoDesembolso = this.datas.tipoDesembolso;
-      console.log(this.tipoDesembolso);
+      this.datas=data.data;
+      this.Desembolso = this.datas.tipoDesembolso;
+      this.Cuenta=this.datas.tipoCuenta;
+      console.log(this.datas);
+      
   });
+
+
    
     this._desembolsoService.getCreditosDesmbolso()
     .subscribe((data) => {
@@ -61,17 +81,52 @@ export class FormDesembolsoComponent implements OnInit {
       this.resultadosFiltrados = this.data.find(item => item.numeroSolicitud == this.numeroSolicitud);
    console.log(this.resultadosFiltrados);
     
-    this.form.get('identificaciones').setValue(this.resultadosFiltrados?.identificacion);
-    this.form.get('identificaciones').disable();
-    this.form.get('NombreCompletos').setValue(this.resultadosFiltrados?.nombreCompleto);
-    this.form.get('NombreCompletos').disable();
-  
+    this.form.get('identificacion').setValue(this.resultadosFiltrados?.identificacion);
+    this.form.get('identificacion').disable();
+    this.form.get('nombreCompleto').setValue(this.resultadosFiltrados?.nombreCompleto);
+    this.form.get('nombreCompleto').disable();
+    this.form.get('diaDePago').setValue(this.resultadosFiltrados?.diaDePago);
+    this.form.get('billeteraMovil').setValue(this.resultadosFiltrados?.billeteraMovil);
+    this.form.get('tipoFormula').setValue(this.resultadosFiltrados?.tipoFormula);
+    this.form.get('estadoCredito').setValue(this.resultadosFiltrados?.estadoCredito);
+    const montoAprobadoValue = this.resultadosFiltrados?.valorSolicitado;
+const numericValue = montoAprobadoValue ? Number(montoAprobadoValue) : 0; // Default to 0 if montoAprobadoValue is undefined or null
+
+this.form.get('valorSolicitado').setValue(numericValue);
 
    
+    this.form.get('valorCuota').setValue(this.resultadosFiltrados?.valorCuota);
+  
+
+    this.form.get('numeroCuenta').setValue(this.resultadosFiltrados?.numeroCuenta);
+    this.form.get('montoAprobado').setValue(this.resultadosFiltrados?.montoAprobado);
+    this.form.get('plazo').setValue(this.resultadosFiltrados?.plazo);
+   
+    this.form.get(' tipoCuenta').setValue(this.resultadosFiltrados?.tipoCuenta);
     });
 
 
   }
+
+  public save() {
+  
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      alert('El formulario es inválido. Por favor, complete todos los campos correctamente.');
+      return;
+    }
+
+    let data = this.form.value;
+    data.identificacion=this.resultadosFiltrados?.identificacion;
+    data.nombreCompleto=this.resultadosFiltrados?.nombreCompleto;
+    data.tipoFormula=this.resultadosFiltrados?.tipoFormula;
+    data.simulacion=this.resultadosFiltrados?.simulacion;
+    data.estadoCredito=this.resultadosFiltrados?.estadoCredito;
+    this._desembolsoService.posCreditoDesmbols(data).subscribe((res) => {
+console.log(res);
+    })
+  }
+
 
 
   
