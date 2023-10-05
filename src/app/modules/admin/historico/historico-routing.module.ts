@@ -9,7 +9,7 @@ const routes: Routes = [
     component: GridHistoricoComponent
    },
    {
-    path:"formulario/:id",
+    path:"formulario/:numeroSolicitud",
     component: FormHistoricoComponent
    }
 ];

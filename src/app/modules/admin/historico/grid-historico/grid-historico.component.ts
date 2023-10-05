@@ -24,7 +24,6 @@ export class GridHistoricoComponent implements OnInit {
       },
       iconSGV: 'heroicons_outline:pencil',
     },
-    { name: "numeroCredito", text: "ID", typeField: 'text' },
     { name: "nombreCompleto", text: "Cliente", typeField: 'text', pipeName: 'titleCase' },
     { name: "telefono", text: "Telefono", typeField: 'text' },
     { name: "fecha", text: "Fecha", typeField: 'text', pipeName: 'date' },

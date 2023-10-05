@@ -63,6 +63,19 @@ export class AppSettingsService {
   };
 
   /**
+* @description: End-point cargueInicial
+* //
+*/
+  public historico = {
+    url: {
+      getAllHistico: EndPoints.urlBase('form/v1/creditos-excel-all'),
+      abonoExcel: EndPoints.urlBase('form/v1/abonoExcel'),
+    }
+  };
+
+
+
+  /**
 * @description: End-point desembolso
 * //
 */
@@ -81,14 +94,14 @@ export class AppSettingsService {
     }
   };
 
-    /**
+  /**
 * @description: End-point pagos
 * //
 */
-public pagos = {
-  url: {
-    cuotaCredito: EndPoints.urlBase('pagos/v1/cuota-credito'),
-    cuotaXpagar: EndPoints.urlBase('plan-pago/v1/get-cuota-por-pagar/'),
-  }
-};
+  public pagos = {
+    url: {
+      cuotaCredito: EndPoints.urlBase('pagos/v1/cuota-credito'),
+      cuotaXpagar: EndPoints.urlBase('plan-pago/v1/get-cuota-por-pagar/'),
+    }
+  };
 }

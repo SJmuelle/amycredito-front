@@ -6,7 +6,7 @@
             <!-- Title and action buttons -->
             <div class="flex items-center justify-between w-full">
                 <div class="flex items-center ml-6 gap-4">
-                    <div class="text-3xl font-semibold tracking-tight leading-8">Formulario pago de credito
+                    <div class="text-3xl font-semibold tracking-tight leading-8">Formulario pago de credito 
                     </div>
                 </div>
             </div>
@@ -21,11 +21,10 @@
             <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
-                        Nùmero de solicitud: {{infoCredito.numeroSolicitud }}
+                        Nùmero de solicitud: {{infoCredito.numeroCredito }}
                     </mat-panel-title>
                     <mat-panel-description>
-                        {{infoCredito.stepDatosBasico.primerNombre | titlecase}}
-                        {{infoCredito.stepDatosBasico.primerApellido | titlecase}}
+                        {{infoCredito.nombreCompleto | titlecase}}
                     </mat-panel-description>
                 </mat-expansion-panel-header>
                 <p>Informacion del credito</p>
@@ -41,13 +40,13 @@
 
             <mat-form-field >
                 <mat-label>Cuotas seleccionadas </mat-label>
-                <input matInput type="text" autocomplete="off" formControlName="facturasTotales">
+                <input matInput type="text" autocomplete="off" formControlName="valorAbono">
             </mat-form-field>
 
             <mat-form-field class="col-span-2 ">
                 <mat-label>Valor a pagar</mat-label>
-                <input matInput type="text" autocomplete="off" formControlName="valorTotalPago" mask="separator.0"
-                thousandSeparator=".">
+                <textarea matInput type="text" autocomplete="off" formControlName="valorTotalPago">
+                </textarea>
             </mat-form-field>
 
             <div class="col-span-3 flex justify-end">

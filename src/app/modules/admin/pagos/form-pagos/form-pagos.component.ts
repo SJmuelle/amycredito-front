@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { response } from 'app/core/models/response.types';
 import { GestionCreditoService } from 'app/core/services/gestion-credito.service';
 import { PagosService } from 'app/core/services/pagos.service';
+import { id } from 'date-fns/locale';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -25,6 +26,8 @@ export class FormPagosComponent implements OnInit {
     private _pagosService: PagosService,
     private _route: ActivatedRoute,
     private fb: FormBuilder,
+    private _router: Router,
+
   ) {
     this.form = this.fb.group({
       numeroSolicitud: [this.numeroSolicitud],
@@ -93,6 +96,10 @@ export class FormPagosComponent implements OnInit {
           title: 'Completado',
           html: '<p>Se guasrdo el pago con exito</strong></p>',
         })
+        setTimeout(() => {
+          this._router.navigate(['/pagos']);
+
+        }, 1000);
       }
     })
 
