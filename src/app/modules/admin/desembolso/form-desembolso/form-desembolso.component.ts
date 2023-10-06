@@ -14,9 +14,9 @@ import { desembolso } from 'app/core/models/credito.types';
   styleUrls: ['./form-desembolso.component.scss']
 })
 export class FormDesembolsoComponent implements OnInit {
- 
+
   form: FormGroup;
-  tipoDesembolsos=[];
+  tipoDesembolsos = [];
 
   public numeroSolicitud: string = this.route.snapshot.paramMap.get('numeroSolitcitud');
 
@@ -35,28 +35,28 @@ export class FormDesembolsoComponent implements OnInit {
     private fb: FormBuilder,
     private _genericService: GenericService,
     private route: ActivatedRoute,
-    private _desembolsoService:DesembolsoService
-  ) { 
+    private _desembolsoService: DesembolsoService
+  ) {
     this.form = this.fb.group({
-      numeroSolitcitud:parseInt(this.route.snapshot.paramMap.get('numeroSolitcitud')),
-      identificacion:[''],
-      nombreCompleto:[''],
-      tipoDesembolso:[''],
-      diaDePago:[''],
-      billeteraMovil:['' ],
-      estadoCredito:[''],
-      valorSolicitado:[''],
-      valorCuota:[''],
-      simulacion:[''],
-      montoAprobado:[''],
-      tipoFormula:[''],
-      plazo:[''],
-      tipoCuenta:[''],
-      numeroCuenta:[''],
-    
-    
-      
- 
+      numeroSolicitud: parseInt(this.route.snapshot.paramMap.get('numeroSolitcitud')),
+      identificacion: [''],
+      nombreCompleto: [''],
+      tipoDesembolso: [''],
+      diaDePago: [''],
+      billeteraMovil: [''],
+      estadoCredito: [''],
+      valorSolicitado: [''],
+      valorCuota: [''],
+      simulacion: [''],
+      montoAprobado: [''],
+      tipoFormula: [''],
+      plazo: [''],
+      tipoCuenta: [''],
+      numeroCuenta: [''],
+
+
+
+
     });
   }
 
@@ -64,52 +64,52 @@ export class FormDesembolsoComponent implements OnInit {
   ngOnInit(): void {
 
     this._genericService.getCargeInicial()
-    .subscribe((data)=>{
-      this.datas=data.data;
-      this.Desembolso = this.datas.tipoDesembolso;
-      this.Cuenta=this.datas.tipoCuenta;
-      console.log(this.datas);
-      
-  });
+      .subscribe((data) => {
+        this.datas = data.data;
+        this.Desembolso = this.datas.tipoDesembolso;
+        this.Cuenta = this.datas.tipoCuenta;
+        console.log(this.datas);
+
+      });
 
 
-   
+
     this._desembolsoService.getCreditosDesmbolso()
-    .subscribe((data) => {
-      this.data = data.data;
-    
-      this.resultadosFiltrados = this.data.find(item => item.numeroSolicitud == this.numeroSolicitud);
-   console.log(this.resultadosFiltrados);
-    
-    this.form.get('identificacion').setValue(this.resultadosFiltrados?.identificacion);
-    this.form.get('identificacion').disable();
-    this.form.get('nombreCompleto').setValue(this.resultadosFiltrados?.nombreCompleto);
-    this.form.get('nombreCompleto').disable();
-    this.form.get('diaDePago').setValue(this.resultadosFiltrados?.diaDePago);
-    this.form.get('billeteraMovil').setValue(this.resultadosFiltrados?.billeteraMovil);
-    this.form.get('tipoFormula').setValue(this.resultadosFiltrados?.tipoFormula);
-    this.form.get('estadoCredito').setValue(this.resultadosFiltrados?.estadoCredito);
-    const montoAprobadoValue = this.resultadosFiltrados?.valorSolicitado;
-const numericValue = montoAprobadoValue ? Number(montoAprobadoValue) : 0; // Default to 0 if montoAprobadoValue is undefined or null
+      .subscribe((data) => {
+        this.data = data.data;
 
-this.form.get('valorSolicitado').setValue(numericValue);
+        this.resultadosFiltrados = this.data.find(item => item.numeroSolicitud == this.numeroSolicitud);
+        console.log(this.resultadosFiltrados);
 
-   
-    this.form.get('valorCuota').setValue(this.resultadosFiltrados?.valorCuota);
-  
+        this.form.get('identificacion').setValue(this.resultadosFiltrados?.identificacion);
+        this.form.get('identificacion').disable();
+        this.form.get('nombreCompleto').setValue(this.resultadosFiltrados?.nombreCompleto);
+        this.form.get('nombreCompleto').disable();
+        this.form.get('diaDePago').setValue(this.resultadosFiltrados?.diaDePago);
+        this.form.get('billeteraMovil').setValue(this.resultadosFiltrados?.billeteraMovil);
+        this.form.get('tipoFormula').setValue(this.resultadosFiltrados?.tipoFormula);
+        this.form.get('estadoCredito').setValue(this.resultadosFiltrados?.estadoCredito);
+        const montoAprobadoValue = this.resultadosFiltrados?.valorSolicitado;
+        const numericValue = montoAprobadoValue ? Number(montoAprobadoValue) : 0; // Default to 0 if montoAprobadoValue is undefined or null
 
-    this.form.get('numeroCuenta').setValue(this.resultadosFiltrados?.numeroCuenta);
-    this.form.get('montoAprobado').setValue(this.resultadosFiltrados?.montoAprobado);
-    this.form.get('plazo').setValue(this.resultadosFiltrados?.plazo);
-   
-    this.form.get(' tipoCuenta').setValue(this.resultadosFiltrados?.tipoCuenta);
-    });
+        this.form.get('valorSolicitado').setValue(numericValue);
+
+
+        this.form.get('valorCuota').setValue(this.resultadosFiltrados?.valorCuota);
+
+
+        this.form.get('numeroCuenta').setValue(this.resultadosFiltrados?.numeroCuenta);
+        this.form.get('montoAprobado').setValue(this.resultadosFiltrados?.montoAprobado);
+        this.form.get('plazo').setValue(this.resultadosFiltrados?.plazo);
+
+        this.form.get('tipoCuenta').setValue(this.resultadosFiltrados?.tipoCuenta);
+      });
 
 
   }
 
   public save() {
-  
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       alert('El formulario es inválido. Por favor, complete todos los campos correctamente.');
@@ -117,18 +117,18 @@ this.form.get('valorSolicitado').setValue(numericValue);
     }
 
     let data = this.form.value;
-    data.identificacion=this.resultadosFiltrados?.identificacion;
-    data.nombreCompleto=this.resultadosFiltrados?.nombreCompleto;
-    data.tipoFormula=this.resultadosFiltrados?.tipoFormula;
-    data.simulacion=this.resultadosFiltrados?.simulacion;
-    data.estadoCredito=this.resultadosFiltrados?.estadoCredito;
+    data.identificacion = this.resultadosFiltrados?.identificacion;
+    data.nombreCompleto = this.resultadosFiltrados?.nombreCompleto;
+    data.tipoFormula = this.resultadosFiltrados?.tipoFormula;
+    data.simulacion = this.resultadosFiltrados?.simulacion;
+    data.estadoCredito = this.resultadosFiltrados?.estadoCredito;
     this._desembolsoService.posCreditoDesmbols(data).subscribe((res) => {
-console.log(res);
+      console.log(res);
     })
   }
 
 
 
-  
+
 
 }
