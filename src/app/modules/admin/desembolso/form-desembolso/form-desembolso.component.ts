@@ -17,6 +17,7 @@ export class FormDesembolsoComponent implements OnInit {
 
   form: FormGroup;
   tipoDesembolsos = [];
+  
 
   public numeroSolicitud: string = this.route.snapshot.paramMap.get('numeroSolitcitud');
 
@@ -29,6 +30,7 @@ export class FormDesembolsoComponent implements OnInit {
   datas: any;
   Desembolso: [];
   Cuenta: any;
+  infoCredito: any;
 
 
   constructor(
@@ -68,6 +70,7 @@ export class FormDesembolsoComponent implements OnInit {
         this.datas = data.data;
         this.Desembolso = this.datas.tipoDesembolso;
         this.Cuenta = this.datas.tipoCuenta;
+      
         console.log(this.datas);
 
       });
@@ -80,7 +83,7 @@ export class FormDesembolsoComponent implements OnInit {
 
         this.resultadosFiltrados = this.data.find(item => item.numeroSolicitud == this.numeroSolicitud);
         console.log(this.resultadosFiltrados);
-
+        this.infoCredito = this.resultadosFiltrados;
         this.form.get('identificacion').setValue(this.resultadosFiltrados?.identificacion);
         this.form.get('identificacion').disable();
         this.form.get('nombreCompleto').setValue(this.resultadosFiltrados?.nombreCompleto);
@@ -107,6 +110,8 @@ export class FormDesembolsoComponent implements OnInit {
 
 
   }
+
+
 
   public save() {
 

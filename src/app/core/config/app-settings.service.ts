@@ -88,6 +88,14 @@ export class AppSettingsService {
     }
   };
 
+
+  public usuario = {
+    url: {
+      getAllUsuarios: EndPoints.urlBase('wikode/usuario/v1/all'),
+      postUsuario:EndPoints.urlBase('/wikode/usuario/v1/save')
+    }
+  };
+
   /**
 * @description: End-point cargueInicial
 */

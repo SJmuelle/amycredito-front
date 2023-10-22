@@ -45,7 +45,16 @@ export const compactNavigation: FuseNavigationItem[] = [
         type : 'basic',
         icon : 'heroicons_outline:archive',
         link : '/historico'
+    },
+
+    {
+        id   : 'usuario',
+        title: 'Usuario',
+        type : 'basic',
+        icon : 'heroicons_outline:archive',
+        link : '/usuario'
     }
+
 ];
 export const futuristicNavigation: FuseNavigationItem[] = [
     {

@@ -1,3 +1,4 @@
+
 import { Route } from '@angular/router';
 import { AuthGuard } from 'app/core/auth/guards/auth.guard';
 import { NoAuthGuard } from 'app/core/auth/guards/noAuth.guard';
@@ -80,6 +81,7 @@ export const appRoutes: Route[] = [
             {path: 'desembolso', loadChildren: () => import('app/modules/admin/desembolso/desembolso.module').then(m => m.DesembolsoModule)},
             {path: 'pagos', loadChildren: () => import('app/modules/admin/pagos/pagos.module').then(m => m.PagosModule)},
             {path: 'historico', loadChildren: () => import('app/modules/admin/historico/historico.module').then(m => m.HistoricoModule)},
+            {path: 'usuario', loadChildren: () => import('app/modules/admin/usuarios/usuarios.module').then(m => m.UsuariosModule)},
         ]
     }
 ];

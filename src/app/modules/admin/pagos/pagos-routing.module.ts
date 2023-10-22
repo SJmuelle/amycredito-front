@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { GridPagosComponent } from './grid-pagos/grid-pagos.component';
 import { FormPagosComponent } from './form-pagos/form-pagos.component';
+import { DesembolsoComponent } from '../desembolso/desembolso.component';
 
 const routes: Routes = [
   {
@@ -12,6 +13,8 @@ const routes: Routes = [
     path:"formulario/:numeroSolicitud",
     component:FormPagosComponent
   }
+
+
 ];
 
 @NgModule({
