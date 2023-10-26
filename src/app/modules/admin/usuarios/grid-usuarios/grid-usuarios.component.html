@@ -10,16 +10,51 @@
                     </div>
 
                 </div>
-            </div>
 
+
+
+                
+                
+            </div>
 
 
         </div>
 
-
-
-
      
+        <div class="  hidden sm:flex z-99 -mt-9 align-bottom justify-end ">
+            <div class="mr-10  mat-mdc-menu-trigger mat-ripple relative flex self-start pt-2 pb-1 pl-5 pr-4 cursor-pointer overflow-hidden rounded-t-xl border border-b-0 bg-default"
+                [matMenuTriggerFor]="menu">
+                <div class="flex items-center">
+                    <div class="overflow-hidden">
+                        <div class="font-medium leading-6 truncate">Crear nuevo Usuario</div>
+                    </div>
+                    <div class="flex items-center justify-center pl-2">
+                        <mat-icon svgIcon="heroicons_outline:chevron-down"></mat-icon>
+                    </div>
+                </div>
+                <mat-menu #menu="matMenu">
+                    <button mat-menu-item (click)="onClickMenuItem()" >
+                        <mat-icon>add</mat-icon>
+                        <span>Agregar</span>
+                    </button>
+                </mat-menu>
+
+            </div>
+        </div>
+
+
+        <div class="grid grid-cols-1 w-full md:px-11 sm:px-0 pt-3">
+
+
+            <div class="w-full sm:w-60 rounded-full border-t-2 border-r-2 border-l-2 flex flex-row p-2 justify-between mr-2">
+                <input #searchinput type="text" placeholder="Filtrar..." (keyup)="search(searchinput.value)"
+                    class="ml-1 w-full not-uppercase">
+                <mat-icon>search</mat-icon>
+              
+            </div>
+          
+            <app-table [allDataRows]="data" [dataOptionTable]="encabezados" ></app-table>
+        </div>
 
      
 

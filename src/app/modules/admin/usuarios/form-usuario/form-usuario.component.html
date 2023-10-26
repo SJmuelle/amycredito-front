@@ -17,9 +17,81 @@
     
 
     </div>
-            <!-- inicio del formulario -->
-       
-            <!-- fin del formulario -->
+    <form [formGroup]="form" class="grid grid-cols-2 md:grid-cols-3 w-full p-16 gap-5 mt-3 m-auto">
+
+        <mat-form-field>
+            <mat-label>Identificacion </mat-label>
+            <input matInput type="text" autocomplete="off" formControlName="identificacion">
+        </mat-form-field>
+
+        <mat-form-field class="col-span-2 ">
+            <mat-label>Nombres </mat-label>
+            <input matInput type="text" autocomplete="off" formControlName="nombre">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Tipo Usuario</mat-label>
+            <input matInput type="text" autocomplete="off" formControlName="tipoUsuario">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Usuario</mat-label>
+            <input matInput type="text" autocomplete="off" formControlName="userName">
+      
+        </mat-form-field>
+     
+        <mat-form-field>
+            <mat-label>Password </mat-label>
+            <input matInput type="password" autocomplete="off" formControlName="password">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Celular</mat-label>
+            <input matInput type="number" autocomplete="off" formControlName="celular">
+        </mat-form-field>
+    
+    
+        <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input matInput type="eamil" autocomplete="off" formControlName="email">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Avatar</mat-label>
+            <mat-select formControlName="avatar" (selectionChange)="onAvatarSelectionChange($event)">
+              <mat-option *ngFor="let avatar of avatares" [value]="avatar.id">{{ avatar.name }}</mat-option>
+            </mat-select>
+
+      
+          </mat-form-field>
+
+
+          
+          <div *ngIf="selectedAvatar">
+            <h3>Vista previa del avatar:</h3>
+            <img [src]="selectedAvatar.imageUrl" alt="Avatar">
+          </div>
+     
+          
+    
+
+
+   
+
+      
+  
+
+
+
+<div  class="col-span-3 flex justify-end">
+<button mat-flat-button [color]="'primary'"  type="button" >
+Guardar
+</button>
+</div>
+
+        
+
+    </form>
 
     
     

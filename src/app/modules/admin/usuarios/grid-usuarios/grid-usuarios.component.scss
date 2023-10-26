@@ -1,0 +1,10 @@
+/* Agrega la animación SCSS para desplazamiento hacia arriba */
+.animate-slide-up {
+    transform: translateY(100%); /* Inicialmente, mueve el elemento hacia abajo fuera de la vista */
+    transition: transform 0.3s ease; /* Agrega una transición suave */
+  
+    &.mat-menu-item-highlighted {
+      transform: translateY(0); /* Cuando se selecciona, mueve el elemento hacia arriba */
+    }
+  }
+  
