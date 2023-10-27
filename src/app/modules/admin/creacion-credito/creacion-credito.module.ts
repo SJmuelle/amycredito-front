@@ -29,6 +29,7 @@ import { FormCargueDocumentosComponent } from './form/form-cargue-documentos/for
 import { NgxMaskModule } from 'ngx-mask';
 import { GridPlanPagoComponent } from './form/grid-plan-pago/grid-plan-pago.component';
 import {MatTableModule} from '@angular/material/table';
+import { FormCodeudorComponent } from './form/form-codeudor/form-codeudor.component';
 
 @NgModule({
   declarations: [
@@ -42,7 +43,8 @@ import {MatTableModule} from '@angular/material/table';
     FormDesembolsoComponent,
     FormFormaPagoComponent,
     FormCargueDocumentosComponent,
-    GridPlanPagoComponent
+    GridPlanPagoComponent,
+    FormCodeudorComponent
   ],
   imports: [
     CommonModule,

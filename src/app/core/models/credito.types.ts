@@ -41,8 +41,36 @@ export interface DatosLaboral {
     descipcionActividadEconomica: string,
 }
 
+export interface DatosCodeudor {
+    numeroSolicitud: string,
+    identificacion: string,
+    primerNombre: string,
+    segundoNombre: string,
+    primerApellido: string,
+    segundoApellido: string,
+    fechaNacimiento: string,
+    fechaExpedicion: string,
+    departamentoExpedicion: string,
+    ciudadExpedicion: string,
+    departamentoNacimiento: string,
+    ciudadNacimiento: string,
+    correoContacto: string,
+    celularContacto: string,
+    telefonoContacto: string,
+    dptoResidenciaContacto: string,
+    ciudadResidenciaContacto: string,
+    barrioResidenciaContacto: string,
+    direccionResidenciaContacto: string,
+    actividadEconomica: string,
+    empresa: string,
+    tipoContrato: string,
+    cargo: string,
+    salario: number,
+    descipcionActividadEconomica: string,
+}
+
 export interface Referencia {
-    idReferencia:number
+    idReferencia: number
     numeroSolicitud: string,
     primerNombre: string,
     segundoNombre: string,

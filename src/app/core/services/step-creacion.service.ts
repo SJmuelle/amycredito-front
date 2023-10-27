@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, Subject, map } from 'rxjs';
 import { AppSettingsService } from '../config/app-settings.service';
 import { UtilityService } from './utility.service';
-import { DatosBasicos, DatosContacto, DatosLaboral, FormaPago, Referencia, desembolso, detalleCredito } from '../models/credito.types';
+import { DatosBasicos, DatosCodeudor, DatosContacto, DatosLaboral, FormaPago, Referencia, desembolso, detalleCredito } from '../models/credito.types';
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +12,7 @@ export class StepCreacionService {
   saveDatosBasicos:Subject<void>=new Subject();
   saveDatosContacto:Subject<void>=new Subject();
   saveDatosLaboral:Subject<void>=new Subject();
+  saveDatosCodeudor:Subject<void>=new Subject();
   saveDatosCredito:Subject<void>=new Subject();
   saveDatosPago:Subject<void>=new Subject();
   saveDatosDesembolso:Subject<void>=new Subject();
@@ -34,6 +35,9 @@ export class StepCreacionService {
   }
   public get saveDatosLaboral$() : Observable<void> {
     return this.saveDatosLaboral.asObservable();
+  }
+  public get saveDatosCodeudor$() : Observable<void> {
+    return this.saveDatosCodeudor.asObservable();
   }
   public get saveDatosCredito$() : Observable<void> {
     return this.saveDatosCredito.asObservable();
@@ -80,6 +84,14 @@ export class StepCreacionService {
 
   postDatosLaboral(data:DatosLaboral) {
     return this._utilityService.postQuery(this._appSettings.creacionCredito.url.datosLaboral,data)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
+  
+  postDatosCodeudor(data:DatosCodeudor) {
+    return this._utilityService.postQuery(this._appSettings.creacionCredito.url.datosContacto,data)
       .pipe(map((res: any) => {
         return res;
       }));

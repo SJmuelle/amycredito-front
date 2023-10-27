@@ -1,0 +1,157 @@
+<p class="text-2xl font-semibold text-teal-600">Datos del codeudor</p>
+<form [formGroup]="form">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <mat-form-field>
+            <mat-label>Tipo de documento</mat-label>
+            <mat-select>
+                <mat-option *ngFor="let tipoDocumeto of tipoDocumentos"
+                    [value]="tipoDocumeto.id">{{tipoDocumeto.nombre}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Documento</mat-label>
+            <input matInput type="text" min="5" mask="separator.0" thousandSeparator="." autocomplete="off"
+                formControlName="identificacion">
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Primer nombre</mat-label>
+            <input matInput type="text" autocomplete="off" formControlName="primerNombre">
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Segundo nombre</mat-label>
+            <input matInput type="text" autocomplete="off" formControlName="segundoNombre">
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Primer apellido</mat-label>
+            <input matInput type="text" autocomplete="off" formControlName="primerApellido">
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Segundo apellido</mat-label>
+            <input matInput type="text" autocomplete="off" formControlName="segundoApellido">
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Fecha de nacimiento</mat-label>
+            <input autocomplete="off" (click)="pickerFechaNacimiento.open()" matInput
+                [matDatepicker]="pickerFechaNacimiento" formControlName="fechaNacimiento">
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="pickerFechaNacimiento"></mat-datepicker-toggle>
+            <mat-datepicker #pickerFechaNacimiento color="primary"></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Fecha de expedición</mat-label>
+            <input autocomplete="off" (click)="pickerFechaExpedicion.open()" matInput
+                [matDatepicker]="pickerFechaExpedicion" formControlName="fechaExpedicion">
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="pickerFechaExpedicion"></mat-datepicker-toggle>
+            <mat-datepicker #pickerFechaExpedicion color="primary"></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Departamento de nacimiento</mat-label>
+            <mat-select formControlName="departamentoNacimiento">
+                <mat-option *ngFor="let departamento of departamentos" [value]="departamento.id">{{departamento.nombre}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Municipio de nacimiento</mat-label>
+            <mat-select formControlName="ciudadNacimiento">
+                <mat-option *ngFor="let ciudad of ciudadNacimiento" [value]="ciudad.id">{{ciudad.nombre}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Departamento de expedición</mat-label>
+            <mat-select formControlName="departamentoExpedicion">
+                <mat-option *ngFor="let departamento of departamentos" [value]="departamento.id">{{departamento.nombre}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Municipio de expedición</mat-label>
+            <mat-select formControlName="ciudadExpedicion">
+                <mat-option *ngFor="let ciudad of ciudadExpedicion" [value]="ciudad.id">{{ciudad.nombre}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Correo </mat-label>
+            <input matInput type="text" autocomplete="off" formControlName="correoContacto">
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Celular </mat-label>
+            <input matInput type="text" autocomplete="off" formControlName="celularContacto" max="10" type="text"
+                prefix="+57 " mask="(000) 000 00 00">
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Telefono</mat-label>
+            <input matInput type="text" mask="0 00 00 00" autocomplete="off" formControlName="telefonoContacto">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Departamento de residencia</mat-label>
+            <mat-select formControlName="dptoResidenciaContacto">
+                <mat-option *ngFor="let departamento of departamentos" [value]="departamento.id">{{departamento.nombre}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Ciudad de residencia</mat-label>
+            <mat-select formControlName="ciudadResidenciaContacto">
+                <mat-option *ngFor="let ciudad of ciudadesResidencias" [value]="ciudad.id">{{ciudad.nombre}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Barrio de residencia</mat-label>
+            <mat-select formControlName="barrioResidenciaContacto">
+                <mat-option *ngFor="let barrios of barrios" [value]="barrios.id">{{barrios.nombre}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field class="md:col-span-2">
+            <mat-label>Dirección</mat-label>
+            <input matInput type="text" autocomplete="off" formControlName="direccionResidenciaContacto">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Actividad economica</mat-label>
+            <mat-select formControlName="actividadEconomica">
+                <mat-option *ngFor="let tipoActividades of tipoActividad"
+                    [value]="tipoActividades.id">{{tipoActividades.nombre}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- si es empresa  -->
+        <ng-container *ngIf="form.value.actividadEconomica=='EM'">
+            <mat-form-field>
+                <mat-label>Empresa </mat-label>
+                <input matInput type="text" autocomplete="off" formControlName="empresa">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Tipo de contrato</mat-label>
+                <mat-select formControlName="tipoContrato">
+                    <mat-option *ngFor="let contrato of tipoContrato" [value]="contrato.id">{{contrato.nombre}}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Cargo</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName="cargo">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Salario</mat-label>
+                <input matInput type="text" mask="separator.0" thousandSeparator="." autocomplete="off"
+                    formControlName="salario">
+            </mat-form-field>
+            <mat-form-field class="md:col-span-2">
+                <mat-label>Actividad economica</mat-label>
+                <textarea matInput  formControlName="descipcionActividadEconomica"></textarea>
+            </mat-form-field>
+        </ng-container>
+
+    </div>
+
+
+</form>
