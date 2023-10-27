@@ -19,6 +19,7 @@ export const cargueInicialSuccess = createAction(
         tipoCuota: any[],
         tipoDesembolso: any[],
         tipoReferencia: any[],
+        tipoTercero:any[]
     }>());
 
 export const cargueInicialError = createAction(

@@ -4,7 +4,7 @@ export interface DatosBasicos {
     tipoDocumento: string,
     identificacion: string,
     primerNombre: string,
-    SegundoNombre: string,
+    segundoNombre: string,
     primerApellido: string,
     segundoApellido: string,
     fechaNacimiento: string,

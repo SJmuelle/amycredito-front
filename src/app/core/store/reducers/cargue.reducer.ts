@@ -12,6 +12,7 @@ export interface CargueState {
     tipoFormula: null | any[]
     tipoDesembolso: null | any[]
     tipoReferencia: null | any[]
+    tipoTercero: null | any[]
     loaded: boolean,
     loading: boolean,
     error: any
@@ -28,6 +29,7 @@ export const cargueInitialState: CargueState = {
     tipoCuota: null,
     tipoDesembolso: null,
     tipoReferencia: null,
+    tipoTercero:null,
     loaded: false,
     loading: false,
     error: null
@@ -45,7 +47,7 @@ const _cargueReducer = createReducer(cargueInitialState,
         loading: true,
     })),
 
-    on(cargueInicialSuccess, (state, { tipoDocumento,departamentos, tipoActividad, tipoContrato, tipoCuenta, tipoCuota, tipoDesembolso,tipoFormula, tipoReferencia }) => ({
+    on(cargueInicialSuccess, (state, { tipoDocumento,departamentos, tipoActividad, tipoContrato, tipoCuenta, tipoCuota, tipoDesembolso,tipoFormula, tipoReferencia,tipoTercero }) => ({
         ...state,
         loading: false,
         loaded: true,
@@ -57,7 +59,8 @@ const _cargueReducer = createReducer(cargueInitialState,
         tipoCuota,
         tipoDesembolso,
         tipoFormula,
-        tipoReferencia
+        tipoReferencia,
+        tipoTercero
     })),
 
     on(cargueInicialError, (state, { payload }) => ({

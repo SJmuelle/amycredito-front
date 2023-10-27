@@ -28,6 +28,15 @@
         </mat-form-field>
 
         <mat-form-field>
+            <mat-label>Tercero</mat-label>
+            <mat-select formControlName="tipoTercero">
+                <mat-option *ngFor="let tipo of tipoTercero"
+                [value]="tipo.id">{{tipo.nombre}}
+            </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
             <mat-label>Tipo de referencia</mat-label>
             <mat-select formControlName="tipoReferencia">
                 <mat-option *ngFor="let tipo of tipoReferencia"
@@ -35,6 +44,7 @@
             </mat-option>
             </mat-select>
         </mat-form-field>
+
         <mat-form-field *ngIf="form.value.tipoReferencia=='FA'">
             <mat-label>Parentesco</mat-label>
             <input matInput type="text" autocomplete="off" formControlName="parentesco">
@@ -50,6 +60,7 @@
 <table class="table-auto">
     <thead>
         <tr>
+            <th>Tercero</th>
             <th>Tipo</th>
             <th>Nombre Completo</th>
             <th>Opcion</th>
@@ -57,6 +68,13 @@
     </thead>
     <tbody>
         <tr *ngFor="let item of listadoReferencia">
+            <td>
+                <span
+                    class="inline-flex items-center  text-gray-800 font-bold text-xs px-2.5 py-0.5 rounded-full tracking-wide uppercase"
+                    [ngClass]="item.colorTipoReferencia">
+                    <span class="leading-relaxed whitespace-nowrap">{{item.tipoTercero=='T'?'TITULAR':'CODEUDOR'}}</span>
+                </span>
+            </td>
             <td>
                 <span
                     class="inline-flex items-center  text-gray-800 font-bold text-xs px-2.5 py-0.5 rounded-full tracking-wide uppercase"

@@ -30,6 +30,7 @@ export class CargueEffects {
               tipoFormula:data.tipoFormula,
               tipoDesembolso:data.tipoDesembolso,
               tipoReferencia:data.tipoReferencia,
+              tipoTercero:data.tipoTercero,
             })),
             catchError(err => of(actions.cargueInicialError({ payload: err })))
           )

@@ -18,6 +18,7 @@ export class FormReferenciaComponent implements OnInit {
 
   cargueInicial: Subscription;
   tipoReferencia: listado[] = [];
+  tipoTercero: listado[] = [];
   listadoReferencia: Referencia[] = [];
   form: FormGroup;
   numeroSolicitud;
@@ -37,6 +38,7 @@ export class FormReferenciaComponent implements OnInit {
       parentesco:[''],
       celular: ['', [Validators.required, Validators.pattern('^[3][0-9]{9}$')]],
       tipoReferencia:['', [Validators.required]],
+      tipoTercero:['', [Validators.required]],
       correoReferencia:['', [Validators.required, Validators.pattern(
         new RegExp(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,3}))$/))]],
     });
@@ -68,8 +70,9 @@ export class FormReferenciaComponent implements OnInit {
   }
   private CargueInicial() {
     this.cargueInicial = this.cargueInicial = this.store.select('cargue').subscribe(({
-      tipoReferencia }) => {
+      tipoReferencia,tipoTercero }) => {
       if (tipoReferencia != null) { this.tipoReferencia = tipoReferencia; }
+      if (tipoTercero != null) { this.tipoTercero = tipoTercero; }
     });
   }
   private llenarSolicitud() {
