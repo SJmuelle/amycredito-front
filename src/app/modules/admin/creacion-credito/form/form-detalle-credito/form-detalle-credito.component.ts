@@ -31,7 +31,7 @@ export class FormDetalleCreditoComponent implements OnInit {
       numeroSolicitud: ['', [Validators.required]],
       plazo: ['', [Validators.required]],
       monto: ['', [Validators.required]],
-      cuotaMensual: ['', [Validators.required]],
+      cuotaMensual: [''],
     });
   }
 
@@ -48,7 +48,7 @@ export class FormDetalleCreditoComponent implements OnInit {
   }
 
   private validacionNumeroSolicitud() {
-    
+
     this.numeroSolicitud = localStorage.getItem("numeroSolicitud");
     if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
       this._stepCreacionService.currentStep.next(1)
@@ -57,7 +57,7 @@ export class FormDetalleCreditoComponent implements OnInit {
     }
   }
   private CargueInicial() {
-    
+
   }
   private llenarSolicitud() {
     if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
@@ -72,14 +72,14 @@ export class FormDetalleCreditoComponent implements OnInit {
     }
   }
   private save(): void {
-    
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
     // this.store.dispatch();
     let data: detalleCredito = this.form.value;
-
+    data.cuotaMensual = 0;
     this._stepCreacionService.postDatosCredito(data).subscribe((resp: Response) => {
       if (resp) {
         this._stepCreacionService.formularioValido.next(true)
