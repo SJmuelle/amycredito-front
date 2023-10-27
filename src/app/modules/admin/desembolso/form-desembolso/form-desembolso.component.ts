@@ -121,6 +121,12 @@ export class FormDesembolsoComponent implements OnInit {
       return;
     }
 
+    if(this.form.value.tipoDesembolso=='EF'){
+      this.form.value.numeroCuenta="";
+      this.form.value.tipoCuenta="";
+      this.form.value.billeteraMovil="";
+
+    }
     let data = this.form.value;
     data.identificacion = this.resultadosFiltrados?.identificacion;
     data.nombreCompleto = this.resultadosFiltrados?.nombreCompleto;

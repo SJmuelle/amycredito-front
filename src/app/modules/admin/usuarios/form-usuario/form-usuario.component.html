@@ -41,10 +41,28 @@
         </mat-form-field>
      
         <mat-form-field>
-            <mat-label>Password </mat-label>
-            <input matInput type="password" autocomplete="off" formControlName="password">
-        </mat-form-field>
+            <mat-label>Password</mat-label>
+            <input matInput type="{{ hidePassword ? 'password' : 'text' }}" autocomplete="off" formControlName="password">
+            
+            <mat-icon matSuffix (click)="togglePasswordVisibility()">
+              {{ hidePassword ? 'visibility_off' : 'visibility' }}
+            </mat-icon>
+          
+            <mat-error *ngIf="form.get('password').hasError('invalidPassword')">La contraseña debe contener al menos una letra mayúscula, un número y un carácter especial.</mat-error>
+          </mat-form-field>
 
+          <mat-form-field>
+            <mat-label>Confirm Password</mat-label>
+            <input matInput type="{{ hidePassword ? 'password' : 'text' }}" autocomplete="off" formControlName="confirmPassword">
+            <mat-error *ngIf="form.get('confirmPassword').hasError('required')">La confirmación de contraseña es requerida</mat-error>
+            <mat-error *ngIf="passwordsMatch()">Las contraseñas no coinciden</mat-error>
+          </mat-form-field>
+          
+          
+
+          
+          
+        
         <mat-form-field>
             <mat-label>Celular</mat-label>
             <input matInput type="number" autocomplete="off" formControlName="celular">
