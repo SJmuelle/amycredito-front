@@ -75,7 +75,7 @@ export class ListadoTodosCreditosComponent implements OnInit {
     // -----------------------------------------------------------------------------------------------------
 
     ir(data) {
-        
+
         localStorage.setItem("numeroSolicitud", data.numeroSolicitud);
     }
 
@@ -109,6 +109,10 @@ export class ListadoTodosCreditosComponent implements OnInit {
                 localStorage.removeItem("numeroSolicitud");
                 this._router.navigate(['/pagos/formulario/' + id]);
                 break;
+            case 'PD':
+                this._router.navigate(['/desembolso/formDesembolso/' + id]);
+
+                break
 
             default:
                 break;

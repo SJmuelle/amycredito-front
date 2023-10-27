@@ -20,16 +20,16 @@ export const compactNavigation: FuseNavigationItem[] = [
     },
     {
         id   : 'gestion-credito',
-        title: 'Gestión crédito',
+        title: 'Gestión',
         type : 'basic',
         icon : 'heroicons_outline:pencil-alt',
         link : '/gestion-credito'
     },
     {
         id   : 'desembolso-credito',
-        title: 'Desembolso crédito',
+        title: 'Desembolso',
         type : 'basic',
-        icon : 'heroicons_outline:currency-dollar',
+        icon : 'heroicons_outline:calculator',
         link : '/desembolso'
     },
     {
@@ -51,7 +51,7 @@ export const compactNavigation: FuseNavigationItem[] = [
         id   : 'usuario',
         title: 'Usuario',
         type : 'basic',
-        icon : 'heroicons_outline:archive',
+        icon : 'heroicons_outline:user-circle',
         link : '/usuario'
     }
 

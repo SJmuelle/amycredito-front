@@ -94,7 +94,7 @@ export class FormPagosComponent implements OnInit {
         Swal.fire({
           icon: 'success',
           title: 'Completado',
-          html: '<p>Se guardo el pago con exito</strong></p>',
+          html: '<p>Se guardo el pago con exito</p>',
         })
         setTimeout(() => {
           this._router.navigate(['/pagos']);

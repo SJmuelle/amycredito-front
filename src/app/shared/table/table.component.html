@@ -292,7 +292,7 @@
 
                         <ng-container *ngSwitchCase="'function'" style="white-space:normal;">
                             <th mat-header-cell *matHeaderCellDef style="background: #E2E8F0;"></th>
-                            <td mat-cell *matCellDef="let row" class="w-11 pr-2">
+                            <td mat-cell *matCellDef="let row" class="w-11 pr-2 text-center">
                                 <button (click)="row[dataOption.callback(row)]" class="mx-auto" mat-icon-button>
                                     <mat-icon *ngIf="dataOption?.iconSGV" [svgIcon]="dataOption?.iconSGV"></mat-icon>
                                     <mat-icon

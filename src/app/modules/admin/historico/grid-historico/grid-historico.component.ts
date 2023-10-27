@@ -4,6 +4,7 @@ import { GestionCreditoService } from 'app/core/services/gestion-credito.service
 import { TableDataFilterService } from 'app/core/services/table-data-filter.service';
 import { IoptionTable } from 'app/shared/table/table.component';
 import { Subject } from 'rxjs';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-grid-historico',
@@ -36,7 +37,15 @@ export class GridHistoricoComponent implements OnInit {
     { name: "valorAbono", text: "Abono", typeField: 'text', pipeName: 'currency' },
     { name: "valorTotal", text: "Total", typeField: 'text', pipeName: 'currency' },
     { name: "valorSaldo", text: "Saldo", typeField: 'text', pipeName: 'currency' },
-    { name: "observacion", text: "Oservacion", typeField: 'text' },
+    {
+      name: 'Option2',
+      text: 'Observación',
+      typeField: 'function',
+      callback: (data) => {
+        this.observacion(data )
+      },
+      iconSGV: 'heroicons_outline:eye',
+    },
   ]
   private _unsubscribeAll: Subject<any> = new Subject<any>();
   /**
@@ -99,6 +108,12 @@ export class GridHistoricoComponent implements OnInit {
 
   private gestion(id) {
     this._router.navigate(['/historico/formulario/'+id]);
+  }
+  private observacion(data){
+    Swal.fire({
+      html: `<p>${data.observacion}</p>`,
+      confirmButtonText: 'Cerrar',
+    })
   }
 
 
