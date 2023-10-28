@@ -6,7 +6,7 @@ import { GestionCreditoService } from 'app/core/services/gestion-credito.service
 import { PagosService } from 'app/core/services/pagos.service';
 import { id } from 'date-fns/locale';
 import Swal from 'sweetalert2';
-import * as XLSX from 'xlsx';
+
 
 @Component({
   selector: 'app-form-pagos',
@@ -107,34 +107,6 @@ export class FormPagosComponent implements OnInit {
   }
 
 
-  descargarExcel() {
-    // Aquí debes crear un objeto que represente tus datos en formato de hoja de cálculo
-    const datosParaExcel = this.cuotas.map(cuota => ({
-      'Fecha pago': cuota.FechaPago,
-      'Item plan pago': cuota.itemPlanPago,
-      'Valor saldo cuota': cuota.valorSaldoCuota,
-      'Valor abono cuota': cuota.valorAbonoCuota,
-      'Valor Cuota': cuota.valorCuota
-      // Agregar más campos según sea necesario
-    }));
-
-    // Crear un libro de trabajo de Excel
-    const workbook = XLSX.utils.book_new();
-    const worksheet = XLSX.utils.json_to_sheet(datosParaExcel);
-
-    // Agregar la hoja de cálculo al libro de trabajo
-    XLSX.utils.book_append_sheet(workbook, worksheet, 'Cuotas');
-
-    // Crear un archivo blob y descargarlo
-    XLSX.write(workbook, { bookType: 'xlsx', type: 'blob' }, (blob) => {
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'cuotas.xlsx';
-      a.click();
-      window.URL.revokeObjectURL(url);
-    });
-  }
 
 
 }

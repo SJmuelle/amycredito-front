@@ -13,14 +13,9 @@ import Swal from 'sweetalert2';
 export class FormUsuarioComponent implements OnInit {
   hidePassword: boolean = true;
 
-  avatares = [
-    { id: '1', name: 'Avatar 1', imageUrl: '' },
-    { id: '2', name: 'Avatar 2', imageUrl: 'URL_de_la_imagen_2' },
-    { id: '3', name: 'Avatar 3', imageUrl: 'URL_de_la_imagen_3' },
-   
-  ];
+
   form: FormGroup;
-  selectedAvatar: { id: string; name: string; imageUrl: string; };
+ 
   constructor(
     private fb: FormBuilder,
     private _router: Router,
@@ -32,17 +27,18 @@ export class FormUsuarioComponent implements OnInit {
     this.form = this.fb.group({
    
       identificacion: [''],
-      nombre: [''],
+      nombreCompleto: ['', [Validators.required]],
       tipoUsuario: [''],
-      userName: [''],
+      userName: ['', [Validators.required]],
       password: ['', [
         Validators.required,
         this.validarPassword
       ]],
       celular: [''],
       email: ['',Validators.email],
-      confirmPassword: ['', [Validators.required]],
-     
+      confirmPassword: ['', [Validators.required]]
+    },{
+      validators: this.passwordMatchValidator
 
 
 
@@ -53,8 +49,16 @@ export class FormUsuarioComponent implements OnInit {
    }
 
 
-   onAvatarSelectionChange(event: any) {
-    this.selectedAvatar = this.avatares.find((avatar) => avatar.id === event.value);
+  
+   passwordMatchValidator(formGroup: FormGroup) {
+    const password = formGroup.get('password').value;
+    const confirmPassword = formGroup.get('confirmPassword').value;
+  
+    if (password !== confirmPassword) {
+      formGroup.get('confirmPassword').setErrors({ mismatch: true });
+    } else {
+      formGroup.get('confirmPassword').setErrors(null);
+    }
   }
 
   togglePasswordVisibility() {
@@ -82,34 +86,49 @@ export class FormUsuarioComponent implements OnInit {
 
 
   passwordsMatch() {
-    const password = this.form.get('password').value;
-    const confirmPassword = this.form.get('confirmPassword').value;
-    return password === confirmPassword;
+    const password = this.form.value.password;
+    const confirmPassword = this.form.value.confirmPassword;
+    
+    if (password === confirmPassword) {
+      return true;
+    } else {
+      console.error("Las contraseñas no coinciden");
+      return false;
+    }
   }
+  
 
 
   public save() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
 
+  
     let data = this.form.value;
+   
+    data.avatarUsuario="";
+    data.accesToken="";
+    delete data.confirmPassword
+    console.log(data);
+
     this._usuariosService.GuardarUsuario(data).subscribe((res) => {
       console.log(res);
-
+  
       if (res) {
         Swal.fire({
           icon: 'success',
           title: 'Completado',
-          html: '<p>Se guardo el usuario con exito</strong></p>',
-        })
+          html: '<p>Se guardo el usuario con éxito</strong></p>',
+        });
         setTimeout(() => {
           this._router.navigate(['/usuario']);
-
         }, 1000);
       }
-    })
-
-
+    });
   }
-
+  
 
   ngOnInit(): void {
   }
