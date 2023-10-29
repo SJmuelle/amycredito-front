@@ -12,7 +12,7 @@ import Swal from 'sweetalert2';
 })
 export class FormUsuarioComponent implements OnInit {
   hidePassword: boolean = true;
-
+  passwordForm: FormGroup;
 
   form: FormGroup;
  
