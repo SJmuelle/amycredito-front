@@ -1,20 +1,20 @@
 <div class=" w-screen ">
     <div class="flex flex-col flex-auto">
 
- 
-    <div class="flex flex-wrap w-full mx-auto p-6 md:p-8 bg-white z-10">
 
-        <!-- Title and action buttons -->
-        <div class="flex items-center justify-between w-full">
-            <div class="flex items-center ml-6 gap-4">
-                <div class="text-3xl font-semibold tracking-tight leading-8">Datos Usuario
+        <div class="flex flex-wrap w-full mx-auto p-6 md:p-8 bg-white z-10">
+
+            <!-- Title and action buttons -->
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center ml-6 gap-4">
+                    <div class="text-3xl font-semibold tracking-tight leading-8">Datos Usuario
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    
 
-    
+
+
 
     </div>
     <form [formGroup]="form" class="grid grid-cols-2 md:grid-cols-3 w-full p-16 gap-5 mt-3 m-auto">
@@ -37,71 +37,55 @@
         <mat-form-field>
             <mat-label>Usuario</mat-label>
             <input matInput type="text" autocomplete="off" formControlName="userName">
-      
+
         </mat-form-field>
-     
+
         <mat-form-field>
             <mat-label>Password</mat-label>
-            <input matInput type="{{ hidePassword ? 'password' : 'text' }}" autocomplete="off" formControlName="password">
-            
+            <input matInput type="{{ hidePassword ? 'password' : 'text' }}" autocomplete="off"
+                formControlName="password">
+
             <mat-icon matSuffix (click)="togglePasswordVisibility()">
-              {{ hidePassword ? 'visibility_off' : 'visibility' }}
+                {{ hidePassword ? 'visibility_off' : 'visibility' }}
             </mat-icon>
-          
-            <mat-error *ngIf="form.get('password').hasError('invalidPassword')">La contraseña debe contener al menos una letra mayúscula, un número y un carácter especial.</mat-error>
-          </mat-form-field>
 
-          <mat-form-field>
+            <mat-error *ngIf="form.get('password').hasError('invalidPassword')">La contraseña debe contener al menos una
+                letra mayúscula, un número y un carácter especial.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
             <mat-label>Confirm Password</mat-label>
-            <mat-form-field>
-                <input  type="password" formControlName="confirmPassword" placeholder="Confirmar contraseña">
-                <mat-error *ngIf="passwordForm.hasError('mismatch', 'confirmPassword')">Las contraseñas no coinciden</mat-error>
-              </mat-form-field>
-          </mat-form-field>
-          
-          
-          
 
-          
-          
-        
+            <input matInput type="password" formControlName="confirmPassword" placeholder="Confirmar contraseña">
+            <mat-error *ngIf="form.hasError('mismatch', 'confirmPassword')">Las contraseñas no coinciden</mat-error>
+
+        </mat-form-field>
+
+
+
+
+
         <mat-form-field>
             <mat-label>Celular</mat-label>
             <input matInput type="number" autocomplete="off" formControlName="celular">
         </mat-form-field>
-    
-    
+
+
         <mat-form-field>
             <mat-label>Email</mat-label>
             <input matInput type="email" autocomplete="off" formControlName="email">
         </mat-form-field>
 
-  
+        <div class="col-span-3 flex justify-end">
+            <button mat-flat-button [color]="'primary'" type="button" (click)="save()">
+                Guardar
+            </button>
+        </div>
 
 
-         
-          
-    
-
-
-   
-
-      
-  
-
-
-
-<div  class="col-span-3 flex justify-end">
-    <button mat-flat-button [color]="'primary'" type="button" (click)="save()">
-        Guardar
-      </button>
-</div>
-
-        
 
     </form>
 
-    
-    
-</div>
 
+
+</div>
