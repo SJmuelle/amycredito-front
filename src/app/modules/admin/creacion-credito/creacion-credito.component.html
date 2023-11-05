@@ -95,12 +95,12 @@
                     <ng-container>
                         <mat-tab>
                             <ng-template matTabContent>
-                                <div *ngIf="currentStep!=6"
+                                <div *ngIf="currentStep!=7"
                                     class="prose prose-sm max-w-3xl mx-auto sm:mx-2 lg:mt-4 px-6 sm:px-10  rounded-2xl shadow overflow-hidden bg-card"
                                     >
                                     <form-creacion-credito [currentStep]="currentStep" ></form-creacion-credito>
                                 </div>
-                                <grid-plan-pago *ngIf="currentStep==6"></grid-plan-pago>
+                                <grid-plan-pago *ngIf="currentStep==7"></grid-plan-pago>
                             </ng-template>
                         </mat-tab>
                     </ng-container>
