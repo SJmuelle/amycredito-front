@@ -84,7 +84,7 @@ export class AppSettingsService {
 */
   public desembolso = {
     url: {
-      getAllCreditosDesembolso: EndPoints.urlBase('form/v1/get-all-pendiente-desembolso'),
+      getAllCreditosDesembolso: EndPoints.urlBase('form/v1/get-all-creditos'),
       postDesemlbolso:EndPoints.urlBase('form/v1/desembolso')
     }
   };

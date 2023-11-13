@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DesembolsoService } from 'app/core/services/desembolso.service';
+import { TableDataFilterService } from 'app/core/services/table-data-filter.service';
 import { IoptionTable } from 'app/shared/table/table.component';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -44,6 +45,7 @@ export class GridDesembolsoComponent implements OnInit {
   constructor(
    private _desembolsoService:DesembolsoService,
    private _router: Router,
+   private _tableDataFilterService: TableDataFilterService
   ) {
   }
 
@@ -56,9 +58,12 @@ export class GridDesembolsoComponent implements OnInit {
    */
   ngOnInit(): void {
     this._desembolsoService.getCreditosDesmbolso()
-      .subscribe((data) => {
-        this.data = data.data;
-        console.log(data)
+      .subscribe((respuesta) => {
+        const solicitudesConEstadoDE = respuesta.data.filter((solicitud) => solicitud.estadoCredito === "PD");
+
+        this.data = solicitudesConEstadoDE;
+       
+        console.log(this.data)
       });
 
 
@@ -82,6 +87,11 @@ export class GridDesembolsoComponent implements OnInit {
   private gestion(id) {
     this._router.navigate(['desembolso/formDesembolso/' + id]);
 
+  }
+
+  public search(value): void {
+    const filterValue = value.trim().toUpperCase();
+    this._tableDataFilterService.sendFilterData(filterValue);
   }
 
   
