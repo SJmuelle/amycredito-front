@@ -6,6 +6,8 @@ import { GestionCreditoService } from 'app/core/services/gestion-credito.service
 import { PagosService } from 'app/core/services/pagos.service';
 import { id } from 'date-fns/locale';
 import Swal from 'sweetalert2';
+import * as XLSX from 'xlsx';
+
 
 
 @Component({
@@ -57,6 +59,21 @@ export class FormPagosComponent implements OnInit {
 
       this.cuotas = resp.data
     })
+  }
+
+  exportToExcel() {
+    const worksheet: XLSX.WorkSheet = XLSX.utils.table_to_sheet(document.getElementById('cuotasTable'));
+    const workbook: XLSX.WorkBook = { Sheets: { 'data': worksheet }, SheetNames: ['data'] };
+    const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+    this.saveAsExcelFile(excelBuffer, 'cuotas');
+  }
+
+  private saveAsExcelFile(buffer: any, fileName: string): void {
+    const data: Blob = new Blob([buffer], { type: 'application/octet-stream' });
+    const link = document.createElement('a');
+    link.href = window.URL.createObjectURL(data);
+    link.download = `${fileName}_export_${new Date().getTime()}.xlsx`;
+    link.click();
   }
 
   onChangeCheckbox(event: any, cuota) {

@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { listado } from 'app/core/models/generic.type';
 import { GenericService } from 'app/core/services/generic.service';
 import { DesembolsoService } from 'app/core/services/desembolso.service';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { LocationStrategy } from '@angular/common';
 import { desembolso } from 'app/core/models/credito.types';
+import Swal from 'sweetalert2';
 
 
 @Component({
@@ -37,7 +38,8 @@ export class FormDesembolsoComponent implements OnInit {
     private fb: FormBuilder,
     private _genericService: GenericService,
     private route: ActivatedRoute,
-    private _desembolsoService: DesembolsoService
+    private _desembolsoService: DesembolsoService,
+    private _router: Router
   ) {
     this.form = this.fb.group({
       numeroSolicitud: parseInt(this.route.snapshot.paramMap.get('numeroSolitcitud')),
@@ -134,7 +136,16 @@ export class FormDesembolsoComponent implements OnInit {
     data.simulacion = this.resultadosFiltrados?.simulacion;
     data.estadoCredito = this.resultadosFiltrados?.estadoCredito;
     this._desembolsoService.posCreditoDesmbols(data).subscribe((res) => {
-      console.log(res);
+      if (res) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Completado',
+          html: '<p>Se guardo el desembolso con éxito</strong></p>',
+        });
+        setTimeout(() => {
+          this._router.navigate(['/desembolso']);
+        }, 1000);
+      }
     })
   }
 
