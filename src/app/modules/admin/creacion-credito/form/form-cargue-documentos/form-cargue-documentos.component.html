@@ -1,33 +1,56 @@
 <p class="text-2xl  font-semibold text-primary-600">Cargue de documentos</p>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-3">
-    <ng-container *ngFor="let item of listadoDocuemntos;let i=index; ">
-        <div class="card rounded shadow h-30" *ngIf="item.archivoCargado=='S'">
-            <div class="flex relative flex-col items-center justify-center cursor-pointer h-full hover:bg-gray-200 ">
-                <!-- <mat-icon class="!absolute right-0 text-gray-600 top-0" svgIcon="mat_outline:cancel"></mat-icon> -->
-                <!-- Icons -->
-                <div class="relative">
-                    <mat-icon class="icon-size-14 text-hint opacity-50" [svgIcon]="'heroicons_solid:document'"></mat-icon>
-                    <div
-                        class="bg-red-600 absolute left-0 bottom-0 px-1.5 rounded text-sm font-semibold leading-5 text-white">
-                        PDF
+<table class="table-auto">
+    <thead>
+        <tr>
+            <th>Nombre archivo</th>
+            <th>Tipo</th>
+            <th>Requerido</th>
+            <th>Opción</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of listadoDocuemntos;let i=index; ">
+            <td>{{item.nombreArchivo}}</td>
+            <td>
+                <span
+                    class="inline-flex items-center  text-gray-800 font-bold text-xs px-2.5 py-0.5 rounded-full tracking-wide uppercase"
+                    [ngClass]="item.tipoTercero=='T'?'bg-blue-200':'bg-green-200'">
+                    <span
+                        class="leading-relaxed whitespace-nowrap">{{item.tipoTercero=='T'?'TITULAR':'CODEUDOR'}}</span>
+                </span>
+            </td>
+            <td>
+                <span
+                    class="inline-flex items-center  text-gray-800 font-bold text-xs px-2.5 py-0.5 rounded-full tracking-wide uppercase"
+                    [ngClass]="item.requeridoFabrica=='S'?'bg-red-200':'bg-yellow-200'">
+                    <span class="leading-relaxed whitespace-nowrap">{{item.requeridoFabrica=='S'?'Si':'No'}}</span>
+                </span>
+            </td>
+
+            <td>
+                <ng-container *ngIf="item.archivoCargado=='N'; else noCargado">
+                  
+                    <div class="relative">
+                        <label for="file-upload{{i+1}}">
+                            <mat-icon>cloud_upload</mat-icon>
+                        </label>
+                        <input id="file-upload{{i+1}}" type="file"
+                        (change)="subirArchivo($event, item)">
                     </div>
-                </div>
-                {{item.nombreArchivo}}
-            </div>
-        </div>
-        <div class="card rounded shadow h-30" *ngIf="item.archivoCargado=='N'">
-            <div class="flex  flex-col items-center justify-center h-full cursor-pointer hover:bg-gray-200">
-                <!-- Icons -->
-                <div class="relative">
-                    <label for="file-upload{{i+1}}">
-                        <mat-icon class="icon-size-14 text-hint opacity-50"
-                            [svgIcon]="'heroicons_solid:document-add'"></mat-icon>
-                    </label>
-                    <input id="file-upload{{i+1}}" type="file"
-                    (change)="subirArchivo($event, item)">
-                </div>
-                {{item.nombreArchivo}}
-            </div>
-        </div>
-    </ng-container>
-</div>
+                </ng-container>
+                <ng-template #noCargado>
+                    <button (click)="putForm(item)" mat-icon-button color="primary"
+                        aria-label="Example icon button with a home icon">
+                        <mat-icon>cloud_download</mat-icon>
+                    </button>
+                    <button (click)="delete(item)" mat-icon-button color="warn"
+                        aria-label="Example icon button with a menu icon">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </ng-template>
+
+            </td>
+        </tr>
+
+    </tbody>
+</table>
