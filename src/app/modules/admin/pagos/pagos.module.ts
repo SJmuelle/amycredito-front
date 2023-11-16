@@ -31,6 +31,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatListModule } from '@angular/material/list';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import {MatStepperModule} from '@angular/material/stepper';
 
 
 @NgModule({
@@ -69,7 +70,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatDatepickerModule,
     MatNativeDateModule,
     NgxMaskModule,
-    MatCardModule
+    MatCardModule,
+    MatStepperModule
   ]
 })
 export class PagosModule { }

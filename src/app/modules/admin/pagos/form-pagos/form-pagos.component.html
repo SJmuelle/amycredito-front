@@ -28,22 +28,60 @@
                         {{infoCredito.stepDatosBasico.primerApellido | titlecase}}
                     </mat-panel-description>
                 </mat-expansion-panel-header>
-                <p>Informacion del credito</p>
+                <mat-stepper>
+                    <mat-step>
+                        <ng-template matStepLabel>Credito</ng-template>
+                        <ng-template matStepContent>
+                            <p>This content was rendered lazily</p>
+                            <button mat-button matStepperNext>Next</button>
+                        </ng-template>
+                    </mat-step>
+                    <mat-step>
+                        <ng-template matStepLabel>Cliente</ng-template>
+                        <ng-template matStepContent>
+                            <p>This content was also rendered lazily</p>
+                            <button mat-button matStepperPrevious>Back</button>
+                            <button mat-button matStepperNext>Next</button>
+                        </ng-template>
+                    </mat-step>
+                    <mat-step>
+                        <ng-template matStepLabel>Codeudor</ng-template>
+                        <ng-template matStepContent>
+                            <p>This content was also rendered lazily</p>
+                            <button mat-button matStepperPrevious>Back</button>
+                            <button mat-button matStepperNext>Next</button>
+                        </ng-template>
+                    </mat-step>
+                    <mat-step>
+                        <ng-template matStepLabel>Referencia</ng-template>
+                        <ng-template matStepContent>
+                            <p>This content was also rendered lazily</p>
+                            <button mat-button matStepperPrevious>Back</button>
+                            <button mat-button matStepperNext>Next</button>
+                        </ng-template>
+                    </mat-step>
+                    <mat-step>
+                        <ng-template matStepLabel>Documentos</ng-template>
+                        <p>This content was rendered eagerly</p>
+                        <button mat-button matStepperPrevious>Back</button>
+                    </mat-step>
+                </mat-stepper>
+
             </mat-expansion-panel>
         </mat-accordion>
 
 
         <mat-card class="m-6 overflow-auto h-[50vh]">
 
-            
+
             <mat-card-header>
                 <mat-card-title>Cuotas por pagar</mat-card-title>
             </mat-card-header>
             <mat-card-content>
                 <button mat-raised-button color="primary" (click)="exportToExcel()">
-                   <mat-icon class="mat-icon-sm mat-button-icon-end"></mat-icon>
-                  </button>
-                <table id="cuotasTable"  class="p-3 table-auto w-full">
+                    <mat-icon class="mat-icon-sm mat-button-icon-end"></mat-icon>
+                </button>
+                <table id="cuotasTable" class="p-3 table-auto w-full">
                     <thead>
                         <tr>
                             <th>Fecha pago
@@ -73,12 +111,13 @@
                         <td class="text-end">${{cuota.valorCuota | number}}
                         <td>
                         <td class="text-center">
-                            <mat-checkbox [(ngModel)]="cuota.seleccionado" name="name{{cuota.itemPlanPago}}" (change)="onChangeCheckbox($event, cuota)" ></mat-checkbox>
+                            <mat-checkbox [(ngModel)]="cuota.seleccionado" name="name{{cuota.itemPlanPago}}"
+                                (change)="onChangeCheckbox($event, cuota)"></mat-checkbox>
                         <td>
                     </tr>
                 </table>
 
-              
+
             </mat-card-content>
 
 
@@ -89,7 +128,7 @@
 
         <form [formGroup]="form" class="grid grid-cols-2 md:grid-cols-3 gap-3 w-full md:px-11 sm:px-0 pt-3">
 
-            <mat-form-field >
+            <mat-form-field>
                 <mat-label>Cuotas seleccionadas </mat-label>
                 <input matInput type="text" autocomplete="off" formControlName="facturasTotales">
             </mat-form-field>
@@ -97,7 +136,7 @@
             <mat-form-field class="col-span-2 ">
                 <mat-label>Valor a pagar</mat-label>
                 <input matInput type="text" autocomplete="off" formControlName="valorTotalPago" mask="separator.0"
-                thousandSeparator=".">
+                    thousandSeparator=".">
             </mat-form-field>
 
             <div class="col-span-3 flex justify-end">
