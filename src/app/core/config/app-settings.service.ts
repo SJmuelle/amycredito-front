@@ -47,7 +47,8 @@ export class AppSettingsService {
       getReferencia: EndPoints.urlBase('form/v1/get-referencia'),
       getDocumentos: EndPoints.urlBase('documents/v1/all-credito'),
       getPlanPago: EndPoints.urlBase('plan-pago/v1/get-plan-pago/NS'),
-      deleteReferencia: EndPoints.urlBase('form/v1/eliminar-referencia')
+      deleteReferencia: EndPoints.urlBase('form/v1/eliminar-referencia'),
+      stepXrol: EndPoints.urlBase('form/v1/flujo-step-x-rol/')
      
 
     }

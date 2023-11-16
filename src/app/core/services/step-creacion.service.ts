@@ -167,4 +167,11 @@ export class StepCreacionService {
         return res;
       }));
   }
+
+  stepXrol(step:number) {
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.stepXrol}/${step}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
 }
