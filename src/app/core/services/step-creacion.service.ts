@@ -174,4 +174,11 @@ export class StepCreacionService {
         return res;
       }));
   }
+
+  terminarFormulario(numeroSolicitud:number) {
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.terminarFormulario}/${numeroSolicitud}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
 }
