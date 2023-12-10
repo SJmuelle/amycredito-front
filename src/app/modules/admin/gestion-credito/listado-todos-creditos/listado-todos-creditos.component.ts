@@ -126,7 +126,7 @@ export class ListadoTodosCreditosComponent implements OnInit {
 
 
         localStorage.removeItem("numeroSolicitud");
-        this._router.navigate(['/creacion-credito']);
+        this._router.navigate(['/creacion-credito/simulador']);
 
 
 

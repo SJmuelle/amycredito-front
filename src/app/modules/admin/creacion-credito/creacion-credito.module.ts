@@ -31,6 +31,7 @@ import { GridPlanPagoComponent } from './form/grid-plan-pago/grid-plan-pago.comp
 import {MatTableModule} from '@angular/material/table';
 import { FormCodeudorComponent } from './form/form-codeudor/form-codeudor.component';
 import { FormTerminarComponent } from './form/form-terminar/form-terminar.component';
+import { SimuladorComponent } from './simulador/simulador.component';
 
 @NgModule({
   declarations: [
@@ -46,7 +47,8 @@ import { FormTerminarComponent } from './form/form-terminar/form-terminar.compon
     FormCargueDocumentosComponent,
     GridPlanPagoComponent,
     FormCodeudorComponent,
-    FormTerminarComponent
+    FormTerminarComponent,
+    SimuladorComponent
   ],
   imports: [
     CommonModule,
@@ -66,7 +68,8 @@ import { FormTerminarComponent } from './form/form-terminar/form-terminar.compon
     MatDatepickerModule,
     MatNativeDateModule,
     NgxMaskModule,
-    MatTableModule
+    MatTableModule,
+
   ]
 })
 export class CreacionCreditoModule { }

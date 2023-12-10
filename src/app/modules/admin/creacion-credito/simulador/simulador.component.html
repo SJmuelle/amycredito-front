@@ -1,0 +1,102 @@
+<div class="w-full">
+    <div class="flex flex-col flex-auto">
+
+        <div class="flex flex-wrap w-full mx-auto p-6 md:p-8 bg-white z-10">
+
+            <!-- Title and action buttons -->
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center ml-6 gap-4">
+                    <div class="text-3xl font-semibold tracking-tight leading-8">Simulador del crédito
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card grid grid-cols-1 md:grid-cols-2 w-full md:px-11 sm:px-0 pt-3 ">
+            <div class="div">
+                <form [formGroup]="form" class="grid grid-cols-1 md:grid-cols-2 gap-2 p-4  rounded-2xl shadow bg-white">
+
+                    <mat-form-field class="col-span-2 ">
+                        <mat-label>Linea de negocio </mat-label>
+                        <input matInput type="text" autocomplete="off" formControlName="lineaNegocio">
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Monto</mat-label>
+                        <input matInput type="text" autocomplete="off" formControlName="monto" mask="separator.0"
+                            thousandSeparator=".">
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Plazo</mat-label>
+                        <input matInput type="text" autocomplete="off" formControlName="plazo" mask="separator.0"
+                            thousandSeparator=".">
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Dias de pagos</mat-label>
+                        <input matInput type="text" autocomplete="off" formControlName="diaDePago">
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Tipo de formula</mat-label>
+                        <mat-select formControlName="tipoFormula">
+                            <mat-option *ngFor="let departamento of tipoFormula"
+                                [value]="departamento.id">{{departamento.nombre}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+
+                    <div class="flex justify-center sm:col-span-2">
+                        <button mat-flat-button [color]="'primary'" type="button" (click)="simular()">
+                            Simular
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <ng-container *ngIf="dataSimalador.length==0;else hayData">
+                <div class="card bg-gray-100 hidden md:block">
+                    <img src="assets/images/imagen/calculadora.svg" alt="" srcset="">
+                </div>
+            </ng-container>
+            <ng-template #hayData>
+                <div class="flex justify-center items-center">
+                    <div class="card shadow-2xl bg-primary p-8 rounded-2xl text-center">
+                        <h3 class="text-white text-7xl leading-none">
+                            ${{mayorCuota | number: '1.0-1'}}
+                        </h3>
+                        <p class="text-white leading-none"> {{cuotasIguales?'Valor de cuotas':'Mayor cuota'}}</p>
+
+
+                        <div class="grid-cols-1 grid gap-4">
+                            <button class="mt-5" mat-flat-button type="button" (click)="irCredito()">
+                                Seguir con el crédito 
+                            </button>
+    
+                            <button class="text-white underline "  type="button"  (click)="scrollDown()">
+                                Ver amortización
+                            </button>
+                        </div>
+                       
+                    </div>
+                </div>
+            </ng-template>
+
+
+
+
+        </div>
+
+        <ng-container *ngIf="dataSimalador.length!=0">
+            <div class="card bg-gray-100  w-full md:px-11 sm:px-0 pt-3">
+                <app-table [allDataRows]="dataSimalador" [dataOptionTable]="encabezados"></app-table>
+            </div>
+        </ng-container>
+
+
+
+
+    </div>
+</div>

@@ -34,6 +34,7 @@ export class AppSettingsService {
   */
   public creacionCredito = {
     url: {
+      simulador: EndPoints.urlBase('plan-pago/v1/simulador'),
       datosBasicos: EndPoints.urlBase('form/v1/datos-basicos'),
       datosContacto: EndPoints.urlBase('form/v1/datos-contacto'),
       datosLaboral: EndPoints.urlBase('form/v1/datos-laboral'),

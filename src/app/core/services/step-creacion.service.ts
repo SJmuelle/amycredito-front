@@ -132,6 +132,14 @@ export class StepCreacionService {
       }));
   }
 
+  
+  simulador(data) {
+    return this._utilityService.postQuery(this._appSettings.creacionCredito.url.simulador,data)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
   //GET
   getStepsInfo(numeroSolicitud:number) {
     return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.getStepsInfo}/${numeroSolicitud}`)
