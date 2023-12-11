@@ -2,6 +2,8 @@ import { ChangeDetectorRef, Component, OnInit, Inject, ViewChild } from '@angula
 import { DOCUMENT } from '@angular/common';
 import { MatTabGroup } from '@angular/material/tabs';
 import { StepCreacionService } from 'app/core/services/step-creacion.service';
+import { response } from 'app/core/models/response.types';
+import { step } from 'app/core/models/credito.types';
 
 type NewType = MatTabGroup;
 
@@ -16,16 +18,22 @@ export class CreacionCreditoComponent implements OnInit {
   drawerMode: 'over' | 'side' = 'side';
   drawerOpened: boolean = true;
   totalsteps = 11;
-  steps: { order: number; title: string; subtitle: string; }[];
+  steps: step[];
+  lineaNegocio: number;
 
 
   constructor(
     @Inject(DOCUMENT) private _document: Document,
     private _changeDetectorRef: ChangeDetectorRef,
     private _stepCreacionService: StepCreacionService
-  ) { }
+  ) {
+   
+  }
 
   ngOnInit(): void {
+    this._stepCreacionService.steps$.subscribe((steps) => {
+      this.steps = steps;
+    })
     this._stepCreacionService.currentStep$.subscribe((currentStep) => {
       this.currentStep = currentStep;
       this.goToStep(this.currentStep);
@@ -39,63 +47,7 @@ export class CreacionCreditoComponent implements OnInit {
       }
     })
 
-    this.steps = [
-      {
-        order: 0,
-        title: 'Datos básicos',
-        subtitle: '',
-      },
-      {
-        order: 1,
-        title: 'Datos de contacto',
-        subtitle: '',
-      },
-      {
-        order: 2,
-        title: 'Información laboral',
-        subtitle: '',
-      },
-      {
-        order: 3,
-        title: 'Información codeudor',
-        subtitle: '',
-      },
-      {
-        order: 4,
-        title: 'Referencia',
-        subtitle: '',
-      },
-      {
-        order: 5,
-        title: 'Detalles del credito',
-        subtitle: '',
-      },
-      {
-        order: 6,
-        title: 'Desembolso',
-        subtitle: '',
-      },
-      {
-        order: 7,
-        title: 'Plan de pago',
-        subtitle: '',
-      },
-      {
-        order: 8,
-        title: 'Formas de pago',
-        subtitle: '',
-      },
-      {
-        order: 9,
-        title: 'Cargue de documentos',
-        subtitle: '',
-      },
-      {
-        order: 10,
-        title: 'Finalizar ',
-        subtitle: '',
-      }
-    ]
+
   }
 
 

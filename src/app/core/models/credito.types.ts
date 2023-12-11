@@ -131,3 +131,8 @@ export interface planPago {
     usuarioActualizacion: String,
     fechaActualizacion: String
 }
+export interface step {
+    order: number;
+    title: string;
+    subtitle: string;
+}
