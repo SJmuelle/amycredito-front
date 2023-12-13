@@ -3,6 +3,7 @@ import { Store } from '@ngrx/store';
 import { Referencia } from 'app/core/models/credito.types';
 import { listado } from 'app/core/models/generic.type';
 import { response } from 'app/core/models/response.types';
+import { DocumentosService } from 'app/core/services/documentos.service';
 import { GenericService } from 'app/core/services/generic.service';
 import { StepCreacionService } from 'app/core/services/step-creacion.service';
 import { AppState } from 'app/core/store/app.reducer';
@@ -26,6 +27,7 @@ export class FormCargueDocumentosComponent implements OnInit {
     private store: Store<AppState>,
     private _stepCreacionService: StepCreacionService,
     private _genericService: GenericService,
+    private _documentosService:DocumentosService
   ) {
   }
 
@@ -74,7 +76,7 @@ export class FormCargueDocumentosComponent implements OnInit {
 
   descargable(item: any){ 
     this._stepCreacionService.descargable(item.archivoDigitalId,this.numeroSolicitud).subscribe((resp: any) => {
-   debugger
+      this._documentosService.downloadPdf(resp.data,'pagare.pdf')
     })
   }
 
