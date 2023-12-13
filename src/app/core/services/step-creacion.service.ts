@@ -20,7 +20,6 @@ export class StepCreacionService {
   saveDatosReferencia: Subject<void> = new Subject();
   formularioValido: Subject<boolean> = new Subject();
   currentStep: Subject<number> = new Subject();
-  steps: Subject <step[]> = new Subject();;
   constructor(
     private _appSettings: AppSettingsService,
     private _utilityService: UtilityService
@@ -60,9 +59,6 @@ export class StepCreacionService {
   }
   public get currentStep$(): Observable<number> {
     return this.currentStep.asObservable();
-  }
-  public get steps$(): Observable<step[]> {
-    return this.steps.asObservable();
   }
 
 

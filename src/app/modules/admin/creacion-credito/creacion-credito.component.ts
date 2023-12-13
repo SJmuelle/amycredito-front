@@ -27,13 +27,33 @@ export class CreacionCreditoComponent implements OnInit {
     private _changeDetectorRef: ChangeDetectorRef,
     private _stepCreacionService: StepCreacionService
   ) {
-   
+
   }
 
   ngOnInit(): void {
-    this._stepCreacionService.steps$.subscribe((steps) => {
-      this.steps = steps;
-    })
+    //mostrar step
+    this.lineaNegocio = Number(localStorage.getItem("lineaNegocio"));
+    if ((this.lineaNegocio == null) || (this.lineaNegocio == undefined)) {
+      this.lineaNegocio = null;
+    } else {
+      this._stepCreacionService.flujoSteps(this.lineaNegocio).subscribe((resp: response) => {
+        if (resp) {
+          this.steps = resp.data;
+        }
+      })
+    }
+    //colocar step
+    let numeroSolicitud = Number(localStorage.getItem("numeroSolicitud"));
+    if ((numeroSolicitud == null) || (numeroSolicitud == undefined)) {
+      this.currentStep = 1
+    } else {
+      this._stepCreacionService.getStepsInfo(numeroSolicitud).subscribe((resp: response) => {
+        if (resp) {
+          this.currentStep = resp.data.stepFormulario;
+        }
+      })
+    }
+
     this._stepCreacionService.currentStep$.subscribe((currentStep) => {
       this.currentStep = currentStep;
       this.goToStep(this.currentStep);
