@@ -72,6 +72,12 @@ export class FormCargueDocumentosComponent implements OnInit {
 
   }
 
+  descargable(item: any){ 
+    this._stepCreacionService.descargable(item.archivoDigitalId,this.numeroSolicitud).subscribe((resp: any) => {
+   debugger
+    })
+  }
+
   subirArchivo(input: any, item: any): void {
     let formulario: {};
     
@@ -99,8 +105,8 @@ export class FormCargueDocumentosComponent implements OnInit {
             cartegoriaDigital: item.cartegoriaDigitalId,
             lineaNegocio: item.lineaNegocioId,
             extensionArchivo: extension,
-            base64: fileEnvio
-
+            base64: fileEnvio,
+            tipoTercero:item.tipoTercero
           }
           this._stepCreacionService.postDocumentos(formulario).subscribe((resp: any) => {
             this.llenarSolicitud()

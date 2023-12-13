@@ -104,6 +104,8 @@ export class ListadoTodosCreditosComponent implements OnInit {
             case 'EP':
                 localStorage.setItem("numeroSolicitud", id);
                 this._router.navigate(['/creacion-credito']);
+                localStorage.setItem("lineaNegocio", resultadosFiltrados.lineaNegocio.id);
+
                 break;
             case 'DE':
                 localStorage.removeItem("numeroSolicitud");

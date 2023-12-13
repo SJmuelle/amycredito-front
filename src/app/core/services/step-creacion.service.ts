@@ -131,6 +131,13 @@ export class StepCreacionService {
       }));
   }
 
+  descargable(item,numeroSolicitud) {
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.descargable}/${numeroSolicitud}/${item}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
 
   simulador(data) {
     return this._utilityService.postQuery(this._appSettings.creacionCredito.url.simulador, data)

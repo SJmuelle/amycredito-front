@@ -5,7 +5,7 @@
             <th>Nombre archivo</th>
             <th>Tipo</th>
             <th>Requerido</th>
-            <th>Opción</th>
+            <th colspan="2">Opción</th>
         </tr>
     </thead>
     <tbody>
@@ -26,30 +26,41 @@
                     <span class="leading-relaxed whitespace-nowrap">{{item.requeridoFabrica=='S'?'Si':'No'}}</span>
                 </span>
             </td>
-
-            <td>
-                <ng-container *ngIf="item.archivoCargado=='N'; else noCargado">
-                  
-                    <div class="relative">
+            <ng-container *ngIf="item.archivoCargado=='N'; else noCargado">
+                <td>
+                    <div class="relative cursor-pointer">
                         <label for="file-upload{{i+1}}">
                             <mat-icon>cloud_upload</mat-icon>
                         </label>
-                        <input id="file-upload{{i+1}}" type="file"
-                        (change)="subirArchivo($event, item)">
+                        <input id="file-upload{{i+1}}" type="file" (change)="subirArchivo($event, item)">
                     </div>
-                </ng-container>
-                <ng-template #noCargado>
+                </td>
+                <td *ngIf="item.archivoDescargable=='S'">
+                    <button (click)="descargable(item)" mat-icon-button color="primary"
+                        aria-label="Example icon button with a home icon">
+                        <mat-icon>cloud_download</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+
+
+
+
+            <ng-template #noCargado>
+                <td>
                     <button (click)="putForm(item)" mat-icon-button color="primary"
                         aria-label="Example icon button with a home icon">
                         <mat-icon>cloud_download</mat-icon>
                     </button>
+                </td>
+                <td>
                     <button (click)="delete(item)" mat-icon-button color="warn"
                         aria-label="Example icon button with a menu icon">
                         <mat-icon>delete</mat-icon>
                     </button>
-                </ng-template>
+                </td>
 
-            </td>
+            </ng-template>
         </tr>
 
     </tbody>
