@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { DashboardService } from 'app/core/services/dashboard.service';
 import { UserService } from 'app/core/user/user.service';
 import { User } from 'app/core/user/user.types';
+import { IoptionTable } from 'app/shared/table/table.component';
 import { ApexOptions } from 'ng-apexcharts';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -27,14 +28,36 @@ export class DashboardComponent implements OnInit {
 
     filtrer: any = { nombreCompleto: '' };
     data: any;
+    dataMora: any;
     private _unsubscribeAll: Subject<any> = new Subject<any>();
     user: User
     agrupado: any[];
+
+    public encabezados: IoptionTable[] = [
+        // {
+        //     name: 'Option',
+        //     text: '',
+        //     typeField: 'function',
+        //     callback: (data) => {
+        //         const { numeroSolicitud } = data
+        //         this.gestion(numeroSolicitud)
+        //     },
+        //     iconSGV: 'heroicons_outline:pencil',
+        // },
+        { name: "numeroSolicitud", text: "Solicitud", typeField: 'text' },
+        { name: "FechaPago", text: "Fecha", typeField: 'text', pipeName:"date" },
+        { name: "infoCliente.identificacionTitular", text: "Identificación", typeField: 'text', pipeName: "document" },
+        { name: "infoCliente.nombreTitular", text: "Cliente", typeField: 'text', pipeName: "titleCase" },
+        { name: "infoCliente.celularTitular", text: "Celular", typeField: 'text', pipeName: "titleCase" },
+        { name: "valorSaldoCuota", text: "Saldo cuota", typeField: 'text', pipeName: "number" },
+        { name: "valorAbonoCuota", text: "Abono cuota", typeField: 'text', pipeName: "number" },
+        { name: "valorCuota", text: "Cuota", typeField: 'text', pipeName: 'currency' },
+    ]
     /**
      * Constructor
      */
     constructor(
-        private _projectService: DashboardService,
+        private _dashboardService: DashboardService,
         private _userService: UserService,
         private _router: Router,
         private cd: ChangeDetectorRef
@@ -49,7 +72,7 @@ export class DashboardComponent implements OnInit {
      * On init
      */
     ngOnInit(): void {
-        this._projectService.data$
+        this._dashboardService.data$
             .pipe(takeUntil(this._unsubscribeAll))
             .subscribe((data) => {
                 // Store the data
@@ -87,7 +110,7 @@ export class DashboardComponent implements OnInit {
                 // Crear un nuevo array con índices numéricos a partir del objeto de grupos
                 this.agrupado = Object.values(gruposPorEstado);
 
-                console.log( this.agrupado);
+                console.log(this.agrupado);
                 console.log("Total de valorSolicitado de todos los grupos:", totalGeneralValorSolicitado);
 
                 this.totales = [
@@ -108,9 +131,9 @@ export class DashboardComponent implements OnInit {
                         "nombre_unidad_negocio": "En Proceso",
                         "color": "#4B9994",
                         "color_2": "#64CCC5",
-                        "cantidad_solicitud":  this.agrupado[0].totalCantidad,
+                        "cantidad_solicitud": this.agrupado[0].totalCantidad,
                         "cantidad_devolucion": 2,
-                        "total_solicitud":  this.agrupado[0].totalValorSolicitado,
+                        "total_solicitud": this.agrupado[0].totalValorSolicitado,
                         "total_devolucion": 25000000,
                         "orden": 2,
                         "unidad": "{32}",
@@ -121,9 +144,9 @@ export class DashboardComponent implements OnInit {
                         "nombre_unidad_negocio": "Desembolso",
                         "color": "#0E4354",
                         "color_2": "#176B87",
-                        "cantidad_solicitud":  this.agrupado[1].totalCantidad,
+                        "cantidad_solicitud": this.agrupado[1].totalCantidad,
                         "cantidad_devolucion": 2,
-                        "total_solicitud":  this.agrupado[1].totalValorSolicitado,
+                        "total_solicitud": this.agrupado[1].totalValorSolicitado,
                         "total_devolucion": 40564819,
                         "orden": 3,
                         "unidad": "{22}",
@@ -135,9 +158,9 @@ export class DashboardComponent implements OnInit {
                         "icono": "assets/icons/agendas/microCredito.svg",
                         "color": "#265669",
                         "color_2": "#053B50",
-                        "cantidad_solicitud":  this.agrupado[2].totalCantidad,
+                        "cantidad_solicitud": this.agrupado[2].totalCantidad,
                         "cantidad_devolucion": 2,
-                        "total_solicitud":  this.agrupado[2].totalValorSolicitado,
+                        "total_solicitud": this.agrupado[2].totalValorSolicitado,
                         "total_devolucion": 20000000,
                         "orden": 4,
                         "unidad": "{1}",
@@ -150,6 +173,12 @@ export class DashboardComponent implements OnInit {
 
 
 
+            });
+
+            this._dashboardService.getClienteMora()
+            .subscribe((respuesta) => {
+                // Store the data
+                this.dataMora = respuesta.data;
             });
     }
 
@@ -167,7 +196,7 @@ export class DashboardComponent implements OnInit {
     // -----------------------------------------------------------------------------------------------------
 
     ir(data) {
-        
+
         localStorage.setItem("numeroSolicitud", data.numeroSolicitud);
     }
 

@@ -119,6 +119,7 @@ export class AppSettingsService {
     url: {
       cuotaCredito: EndPoints.urlBase('pagos/v1/cuota-credito'),
       cuotaXpagar: EndPoints.urlBase('plan-pago/v1/get-cuota-por-pagar/'),
+      clientesMora:EndPoints.urlBase('plan-pago/v1/get-proceso-cuota-mora'),
     }
   };
 }

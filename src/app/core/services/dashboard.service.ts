@@ -45,4 +45,16 @@ export class DashboardService {
         })
       );
   }
+
+    /**
+   * Get data
+   */
+    getClienteMora(): Observable<any> {
+      return this._utilityService.getQuery(this._appSettings.pagos.url.clientesMora)
+        .pipe(
+          tap((response: any) => {
+            this._data.next(response.data);
+          })
+        );
+    }
 }
