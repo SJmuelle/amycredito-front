@@ -284,10 +284,15 @@
                                     dataOption.pipeName || "text" }}
                                 </span>
                             </td>
-
-
-
                         </ng-container>
+
+                        <ng-container *ngSwitchCase="'json'" style="white-space:normal;">
+                            <td [ngClass]="dataOption?.classTailwind" class="cursor-pointer pl-2" mat-cell *matCellDef="let row" (click)="actionSelectRow(row)">
+                              <span [ngStyle]="{'white-space': !!whitEspace? 'nowrap' : 'normal'}" [ngClass]="dataOption.classTailwind">
+                                {{ (row[dataOption.name.split('.')[0]][dataOption.name.split('.')[1]]) | dataTable: dataOption.pipeName || "text" }}
+                              </span>
+                            </td>
+                          </ng-container>
 
 
                         <ng-container *ngSwitchCase="'function'" style="white-space:normal;">

@@ -77,7 +77,7 @@ export interface IoptionTable {
   /**
    * se especifica si es de tipo texto o llama una funcion
    */
-  typeField: 'text' | 'function' | 'statusStyle' | 'mat-menu',
+  typeField: 'text' | 'function' | 'statusStyle' | 'mat-menu' | 'json',
   /**
    * se utiliza en caso de querer formatear el texto
    */
