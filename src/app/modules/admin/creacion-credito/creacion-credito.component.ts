@@ -44,8 +44,8 @@ export class CreacionCreditoComponent implements OnInit {
     }
     //colocar step
     let numeroSolicitud = Number(localStorage.getItem("numeroSolicitud"));
-    if ((numeroSolicitud == null) || (numeroSolicitud == undefined)) {
-      this.currentStep = 1
+    if ((numeroSolicitud == null) || (numeroSolicitud == undefined) ||(numeroSolicitud == 0)) {
+      this.currentStep = 0
     } else {
       this._stepCreacionService.getStepsInfo(numeroSolicitud).subscribe((resp: response) => {
         if (resp) {
@@ -142,7 +142,7 @@ export class CreacionCreditoComponent implements OnInit {
         this._stepCreacionService.saveDatosPago.next();
         break;
       case 8:
-        // this._stepCreacionService.saveDatosCredito.next();
+       
         break;
       default:
         break;
