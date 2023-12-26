@@ -8,6 +8,7 @@ import { MatTableModule } from '@angular/material/table';
 import { DataTablePipe } from './pipes/data-table.pipe';
 import { SmPaginatorPipe } from './pipes/sm-paginator.pipe';
 import { MatIconModule } from '@angular/material/icon';
+import { InfoCreditoComponent } from './info-credito/info-credito.component';
 
 @NgModule({
     imports: [
@@ -32,6 +33,7 @@ import { MatIconModule } from '@angular/material/icon';
       TableComponent,
       SmPaginatorPipe,
       DataTablePipe,
+      InfoCreditoComponent,
       
     ]
 })
