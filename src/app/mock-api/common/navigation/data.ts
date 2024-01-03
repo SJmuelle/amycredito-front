@@ -53,6 +53,15 @@ export const compactNavigation: FuseNavigationItem[] = [
         type : 'basic',
         icon : 'heroicons_outline:user-circle',
         link : '/usuario'
+    },
+
+    
+    {
+        id   : 'configuracion',
+        title: 'Configuracion',
+        type : 'basic',
+        icon : 'mat_solid:settings',
+        link : '/configuracion'
     }
 
 ];
