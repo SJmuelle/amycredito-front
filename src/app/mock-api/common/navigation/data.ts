@@ -58,7 +58,7 @@ export const compactNavigation: FuseNavigationItem[] = [
     
     {
         id   : 'configuracion',
-        title: 'Configuracion',
+        title: 'Configuración',
         type : 'basic',
         icon : 'mat_solid:settings',
         link : '/configuracion'
