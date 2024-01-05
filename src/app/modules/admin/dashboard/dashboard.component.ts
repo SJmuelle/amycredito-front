@@ -28,7 +28,7 @@ export class DashboardComponent implements OnInit {
 
     filtrer: any = { nombreCompleto: '' };
     data: any;
-    dataMora: any;
+    dataMora: any=[];
     private _unsubscribeAll: Subject<any> = new Subject<any>();
     user: User
     agrupado: any[];
@@ -175,11 +175,11 @@ export class DashboardComponent implements OnInit {
 
             });
 
-            this._dashboardService.getClienteMora()
-            .subscribe((respuesta) => {
-                // Store the data
-                this.dataMora = respuesta.data;
-            });
+        //     this._dashboardService.getClienteMora()
+        //     .subscribe((respuesta) => {
+        //         // Store the data
+        //         this.dataMora = respuesta.data;
+        //     });
     }
 
     /**
