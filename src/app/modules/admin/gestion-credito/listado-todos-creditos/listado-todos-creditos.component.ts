@@ -27,7 +27,7 @@ export class ListadoTodosCreditosComponent implements OnInit {
             iconSGV: 'heroicons_outline:pencil',
         },
         { name: "numeroSolicitud", text: "Solicitud", typeField: 'text' },
-        { name: "lineaNegocio.nombre", text: "Linea de negocio", typeField: 'json' },
+        // { name: "lineaNegocio?.nombre", text: "Linea de negocio", typeField: 'json' },
         { name: "identificacion", text: "Identificación", typeField: 'text', pipeName: "document" },
         { name: "nombreCompleto", text: "Cliente", typeField: 'text', pipeName: "titleCase" },
         { name: "plazo", text: "Plazo", typeField: 'text', pipeName: "number" },
