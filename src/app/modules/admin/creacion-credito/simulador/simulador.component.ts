@@ -89,6 +89,7 @@ export class SimuladorComponent implements OnInit {
 
   irCredito() {
     localStorage.setItem("lineaNegocio", this.form.value.lineaNegocio);
+    localStorage.setItem("simulacion", this.dataSimalador[0].idSimulacion);
     this._router.navigate(['/creacion-credito']);
   }
 }

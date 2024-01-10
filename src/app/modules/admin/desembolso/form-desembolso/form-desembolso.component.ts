@@ -116,11 +116,7 @@ export class FormDesembolsoComponent implements OnInit {
 
     }
     let data = this.form.value;
-    data.identificacion = this.resultadosFiltrados?.identificacion;
-    data.nombreCompleto = this.resultadosFiltrados?.nombreCompleto;
-    data.tipoFormula = this.resultadosFiltrados?.tipoFormula;
-    data.simulacion = this.resultadosFiltrados?.simulacion;
-    data.estadoCredito = this.resultadosFiltrados?.estadoCredito;
+
     this._desembolsoService.posCreditoDesmbols(data).subscribe((res) => {
       if (res) {
         Swal.fire({

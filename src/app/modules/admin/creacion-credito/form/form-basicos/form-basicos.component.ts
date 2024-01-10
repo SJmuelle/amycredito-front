@@ -36,7 +36,8 @@ export class FormBasicosComponent implements OnInit {
   ) {
     this.form = fb.group({
       numeroSolicitud: "",
-      lineaNegocio: "1",
+      lineaNegocio: localStorage.getItem("lineaNegocio"),
+      idSimulacion: localStorage.getItem("simulacion"),
       tipoDocumento: ['', [Validators.required]],
       identificacion: ['', [Validators.required, Validators.pattern('^[0-9]{5,10}$')]],
       primerNombre: ['', [Validators.required, Validators.pattern('^[a-zA-zÀ-úA-Z \u00f1\u00d1]+$')]],
