@@ -34,6 +34,8 @@ export class SimuladorComponent implements OnInit {
     { name: "saldoFinal", text: "Saldo final", typeField: 'text', pipeName: "currency" }
   ]
   mayorCuota: any;
+  data: any;
+  lineaNegocio: any[]=[];
   constructor(
     private _stepCreacionService: StepCreacionService,
     private _pagosService: PagosService,
@@ -56,6 +58,13 @@ export class SimuladorComponent implements OnInit {
 
   ngOnInit(): void {
     this.CargueInicial()
+    this.form.get('lineaNegocio')?.valueChanges.subscribe(id =>
+      setTimeout(() => {
+        const objeto = this.lineaNegocio.find(item => item.id === id);
+        this.form.controls['tipoFormula'].setValue(objeto.tipoFormula);
+      
+      }, 100)
+    );
   }
 
   simular(): void {
@@ -81,7 +90,12 @@ export class SimuladorComponent implements OnInit {
       if (tipoFormula != null) { this.tipoFormula = tipoFormula; }
     });
 
-  }
+    this._stepCreacionService.getLineaNegocios()
+      .subscribe((respuesta) => {
+        // Store the data
+        this.lineaNegocio = respuesta.data;
+      });
+  } 
 
   scrollDown() {
     window.scrollTo(0, document.body.scrollHeight);

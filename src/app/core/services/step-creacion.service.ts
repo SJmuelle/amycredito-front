@@ -150,6 +150,13 @@ export class StepCreacionService {
   }
 
   //GET
+  getLineaNegocios() {
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.getLineaNegocios}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
   getStepsInfo(numeroSolicitud: number) {
     return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.getStepsInfo}/${numeroSolicitud}`)
       .pipe(map((res: any) => {

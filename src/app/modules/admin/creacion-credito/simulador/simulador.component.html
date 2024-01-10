@@ -16,9 +16,13 @@
             <div class="div">
                 <form [formGroup]="form" class="grid grid-cols-1 md:grid-cols-2 gap-2 p-4  rounded-2xl shadow bg-white">
 
-                    <mat-form-field class="col-span-2 ">
-                        <mat-label>Linea de negocio </mat-label>
-                        <input matInput type="text" autocomplete="off" formControlName="lineaNegocio">
+                    <mat-form-field>
+                        <mat-label>Linea de negocio</mat-label>
+                        <mat-select formControlName="lineaNegocio">
+                            <mat-option *ngFor="let data of lineaNegocio"
+                                [value]="data.id">{{data.nombre}}
+                            </mat-option>
+                        </mat-select>
                     </mat-form-field>
 
                     <mat-form-field>
