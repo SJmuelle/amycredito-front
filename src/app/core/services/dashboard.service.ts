@@ -38,7 +38,7 @@ export class DashboardService {
    * Get data
    */
   getData(): Observable<any> {
-    return this._utilityService.getQuery(this._appSettings.getCredito.url.getAllCreditos)
+    return this._utilityService.getQuery(this._appSettings.getCredito.url.cardsEstados)
       .pipe(
         tap((response: any) => {
           this._data.next(response.data);
@@ -50,11 +50,10 @@ export class DashboardService {
    * Get data
    */
     getClienteMora(): Observable<any> {
-      return this._utilityService.getQuery(this._appSettings.pagos.url.clientesMora)
-        .pipe(
-          tap((response: any) => {
-            this._data.next(response.data);
-          })
-        );
+      return this._utilityService.getQuery(`${this._appSettings.pagos.url.clientesMora}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+      
     }
 }

@@ -39,7 +39,7 @@ export class FormDesembolsoComponent implements OnInit {
     private _router: Router
   ) {
     this.form = this.fb.group({
-      numeroSolicitud: 69,
+      numeroSolicitud: Number(this.numeroSolicitud),
       identificacion: [''],
       nombreCompleto: [''],
       tipoDesembolso: [''],

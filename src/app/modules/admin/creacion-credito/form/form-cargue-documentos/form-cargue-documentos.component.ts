@@ -27,7 +27,7 @@ export class FormCargueDocumentosComponent implements OnInit {
     private store: Store<AppState>,
     private _stepCreacionService: StepCreacionService,
     private _genericService: GenericService,
-    private _documentosService:DocumentosService
+    private _documentosService: DocumentosService
   ) {
   }
 
@@ -37,14 +37,9 @@ export class FormCargueDocumentosComponent implements OnInit {
     this.CargueInicial();
   }
 
-  private presave() {
-    this._stepCreacionService.saveDatosLaboral$.subscribe(() => {
-
-    })
-  }
 
   private validacionNumeroSolicitud() {
-    
+
     this.numeroSolicitud = localStorage.getItem("numeroSolicitud");
     if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
       this._stepCreacionService.currentStep.next(1)
@@ -59,7 +54,7 @@ export class FormCargueDocumentosComponent implements OnInit {
     });
   }
   private llenarSolicitud() {
-    
+
     if ((this.numeroSolicitud == null) || (this.numeroSolicitud == undefined)) {
       this.numeroSolicitud = ""
     } else {
@@ -70,59 +65,84 @@ export class FormCargueDocumentosComponent implements OnInit {
       })
     }
   }
-  public save(): void {
+  public presave(): void {
+    this._stepCreacionService.saveDatosDocumento$.subscribe(() => {
 
-  }
 
-  descargable(item: any){ 
-    this._stepCreacionService.descargable(item.archivoDigitalId,this.numeroSolicitud).subscribe((resp: any) => {
-      this._documentosService.downloadPdf(resp.data,'pagare.pdf')
-    })
-  }
-
-  subirArchivo(input: any, item: any): void {
-    let formulario: {};
     
-    const files = input.target.files;
-    if (files && files.length) {
-      const fileToRead = files[0];
-      const reader = new FileReader();
-      reader.readAsDataURL(fileToRead);
-      reader.onloadend = () => {
-        const file: string | ArrayBuffer | null = reader.result;
-        const extension: string = fileToRead.type.split('/')[1];
-        const fechaHoy = Date.now();
-        if (
-          (extension.toLocaleLowerCase() == 'pdf') ||
-          (extension.toLocaleLowerCase() == 'jpge') ||
-          (extension.toLocaleLowerCase() == 'jpg') ||
-          (extension.toLocaleLowerCase() == 'png')
-        ) {
-          
-          let fileString = file.toString();
-          let fileEnvio = fileString.split(',')[1]
-          formulario = {
-            numeroSolicitud: this.numeroSolicitud,
-            archivoDigital: item.archivoDigitalId,
-            cartegoriaDigital: item.cartegoriaDigitalId,
-            lineaNegocio: item.lineaNegocioId,
-            extensionArchivo: extension,
-            base64: fileEnvio,
-            tipoTercero:item.tipoTercero
-          }
-          this._stepCreacionService.postDocumentos(formulario).subscribe((resp: any) => {
-            this.llenarSolicitud()
-          })
-        } else {
+
+
+      // Iterar a través de cada registro
+      for (const registro of this.listadoDocuemntos) {
+        // Verificar las condiciones´
+
+        if (registro.requeridoFabrica === 'S' && registro.archivoCargado !== 'S') {
           Swal.fire({
             icon: 'error',
             title: 'Error',
-            html: '<p>Solo se permiten archivos <strong>(PDF, JPEG, JPG, PNG).</strong></p>',
+            html: '<p>Todos los documentos obligatorios tienen que ser cargados</p>',
           })
+          this._stepCreacionService.formularioValido.next(false) // Si alguna condición no se cumple, retorna falso
         }
+      }
+      // Si todas las condiciones se cumplen para todos los registros, retorna verdadero
+      this._stepCreacionService.formularioValido.next(true)
+    
+      
+    })
+}
 
-      };
+
+
+descargable(item: any){
+  this._stepCreacionService.descargable(item.archivoDigitalId, this.numeroSolicitud).subscribe((resp: any) => {
+    this._documentosService.downloadPdf(resp.data, 'pagare.pdf')
+  })
+}
+
+subirArchivo(input: any, item: any): void {
+  let formulario: {};
+
+  const files = input.target.files;
+  if(files && files.length) {
+  const fileToRead = files[0];
+  const reader = new FileReader();
+  reader.readAsDataURL(fileToRead);
+  reader.onloadend = () => {
+    const file: string | ArrayBuffer | null = reader.result;
+    const extension: string = fileToRead.type.split('/')[1];
+    const fechaHoy = Date.now();
+    if (
+      (extension.toLocaleLowerCase() == 'pdf') ||
+      (extension.toLocaleLowerCase() == 'jpge') ||
+      (extension.toLocaleLowerCase() == 'jpg') ||
+      (extension.toLocaleLowerCase() == 'png')
+    ) {
+
+      let fileString = file.toString();
+      let fileEnvio = fileString.split(',')[1]
+      formulario = {
+        numeroSolicitud: this.numeroSolicitud,
+        archivoDigital: item.archivoDigitalId,
+        cartegoriaDigital: item.cartegoriaDigitalId,
+        lineaNegocio: item.lineaNegocioId,
+        extensionArchivo: extension,
+        base64: fileEnvio,
+        tipoTercero: item.tipoTercero
+      }
+      this._stepCreacionService.postDocumentos(formulario).subscribe((resp: any) => {
+        this.llenarSolicitud()
+      })
+    } else {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        html: '<p>Solo se permiten archivos <strong>(PDF, JPEG, JPG, PNG).</strong></p>',
+      })
     }
+
+  };
+}
   }
 
 

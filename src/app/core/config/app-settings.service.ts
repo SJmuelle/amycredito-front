@@ -67,6 +67,8 @@ export class AppSettingsService {
       getStepsInfo: EndPoints.urlBase('form/v1/get-steps-info'),
       getAllCreditos: EndPoints.urlBase('form/v1/get-all-creditos'),
       getAllHistico: EndPoints.urlBase('form/v1/creditos-excel-all'),
+      cardsEstados: EndPoints.urlBase('form/v1/cards-estados'),
+      
     }
   };
 
@@ -122,4 +124,18 @@ export class AppSettingsService {
       clientesMora:EndPoints.urlBase('plan-pago/v1/get-proceso-cuota-mora'),
     }
   };
+
+    /**
+* @description: End-point tasa
+* //
+*/
+public tasaEfectivaAnual = {
+  url: {
+    getTipoFormula: EndPoints.urlBase('tasa-efectiva-anual/v1/get-tipo-formula'),
+    getId: EndPoints.urlBase('wikode/tasa-efectiva-anual/v1/get-id'),
+    getTodas: EndPoints.urlBase('tasa-efectiva-anual/v1/all'),
+    posSave: EndPoints.urlBase('tasa-efectiva-anual/v1/save'),
+    posUpdate: EndPoints.urlBase('tasa-efectiva-anual/v1/update'),
+  }
+};
 }

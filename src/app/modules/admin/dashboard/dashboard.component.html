@@ -2,9 +2,7 @@
 
     <div class="paddintTotalesContainer">
         <div class="flex w-full sm:grid-cols-2 md:grid-cols-5 min-w-0 gap-1 overflow-auto scrollbar-hide relative"
-            id="totalesScroll" [ngClass]="
-                mostrarTotales == false ? 'slide-out-top' : 'tilt-in-top-1'
-            ">
+            id="totalesScroll" >
             <!-- Button next previous  -->
             <div *ngIf="!blockNext" class="sticky  nextBTNContainer">
                 <div class=" h-full w-10 flex justify-center items-center">
@@ -25,33 +23,33 @@
                 </div>
             </div>
             <!-- totales -->
-            <ng-container *ngFor="let item of totales">
-                <div (click)="filter(item.unidad); item.seleccionado=true"
-                    class="flex flex-col flex-auto bg-card rounded-2xl my-3 mx-2 cursor-pointer"
-                    [style]="{'border': item.seleccionado ? '1px solid ' + item.color : ''}">
+            <ng-container *ngFor="let item of totales; let i = index">
+                <div 
+                    class="flex flex-col flex-auto bg-card rounded-2xl my-3 mx-2 cursor-pointer SHIRLEY"
+                   >
                     <div class="flex justify-between p-3 rounded-2xl  w-full"
-                        [style]="'background-color: ' + item.color_2">
+                        [style]="'background-color: ' + color[i].segundario">
                         <div class="flex justify-start items-start flex-col flex-wrap">
                             <div class="font-medium leading-6 rounded-md text-md text-white tracking-tight truncate px-1 mr-2"
-                                [style]="'background-color: ' + item.color">
-                                {{ item.nombre_unidad_negocio }}
+                                [style]="'background-color: ' + color[i].primario">
+                                {{ item.nombre }}
                             </div>
                             <div class="text-6xl sm:text-6xl font-bold tracking-tight leading-none text-white">
                                 {{
-                                item.cantidad_solicitud < 10 ? "0" + item.cantidad_solicitud : item.cantidad_solicitud
+                                item.cantidadCredito < 10 ? "0" + item.cantidadCredito : item.cantidadCredito
                                     }} </div>
                                     <div class="text-md font-medium truncate text-white">
-                                        ${{ item.total_solicitud | number : 0 }}
+                                        ${{ item.totalCredito | number : 0 }}
                                     </div>
                             </div>
                             <div>
                                 <div class=" rounded-md p-1 flex justify-center items-center iconSizeCs">
                                     <!-- <img [src]="item.icono" alt="agendaIcon" /> -->
                                     <div class="col-span-6 flex justify-center items-center">
-                                        <div [matTooltip]="item.nombre_unidad_negocio"
-                                            [style]="'background-color: ' + item.color"
+                                        <div [matTooltip]="item.nombre"
+                                            [style]="'background-color: ' + color[i].primarior"
                                             class="iconMarcaflex icon-size-10 iconMarca text-xs font-semibold font-sans items-center justify-center  rounded-md text-center text-white tracking-widest">
-                                            {{item.inicial_unidad_negocio}}
+                                            {{item.codigo}}
                                         </div>
                                     </div>
                                 </div>

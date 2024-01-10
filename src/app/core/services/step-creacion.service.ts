@@ -53,6 +53,11 @@ export class StepCreacionService {
     return this.saveDatosReferencia.asObservable();
   }
 
+  public get saveDatosDocumento$(): Observable<void> {
+    return this.saveDatosDocumento.asObservable();
+  }
+
+
 
   public get formularioValido$(): Observable<boolean> {
     return this.formularioValido.asObservable();
@@ -60,8 +65,6 @@ export class StepCreacionService {
   public get currentStep$(): Observable<number> {
     return this.currentStep.asObservable();
   }
-
-
 
 
 

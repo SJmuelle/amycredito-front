@@ -14,6 +14,9 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { FuseAlertModule } from '@fuse/components/alert';
 import { SharedModule } from 'app/shared/shared.module';
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatMenuModule } from '@angular/material/menu';
 
 
 @NgModule({
@@ -33,7 +36,9 @@ import { SharedModule } from 'app/shared/shared.module';
     MatSidenavModule,
     MatSlideToggleModule,
     FuseAlertModule,
-    SharedModule
+    SharedModule,
+    MatTabsModule,
+    MatMenuModule,
   ]
 })
 export class ConfiguracionModule { }

@@ -16,22 +16,42 @@ export class DashboardComponent implements OnInit {
 
     private scrollSpeed: number = 280;
     private scrollGap: number = 50;
-    mostrarTotales: boolean = true;
     blockNext: boolean = false;
     blockPrevios: boolean = true;
 
     totales: any[]
 
-    public currentTotalMobil: any;
+  
 
-
+    color = [
+        {
+            principal: "#919AA1",
+            segundario: "#879095"
+        },
+        {
+            principal: "#0E4354",
+            segundario: "#64CCC5"
+        },
+        {
+            principal: "#0E4354",
+            segundario: "#053B50"
+        },
+        {
+            principal: "#265669",
+            segundario: "#053B50"
+        },
+        {
+            principal: "#111",
+            segundario: "#053B50"
+        }
+    ]
 
     filtrer: any = { nombreCompleto: '' };
     data: any;
-    dataMora: any=[];
+    dataMora: any = [];
     private _unsubscribeAll: Subject<any> = new Subject<any>();
     user: User
-    agrupado: any[];
+
 
     public encabezados: IoptionTable[] = [
         // {
@@ -45,7 +65,7 @@ export class DashboardComponent implements OnInit {
         //     iconSGV: 'heroicons_outline:pencil',
         // },
         { name: "numeroSolicitud", text: "Solicitud", typeField: 'text' },
-        { name: "FechaPago", text: "Fecha", typeField: 'text', pipeName:"date" },
+        { name: "FechaPago", text: "Fecha", typeField: 'text', pipeName: "date" },
         { name: "infoCliente.identificacionTitular", text: "Identificación", typeField: 'text', pipeName: "document" },
         { name: "infoCliente.nombreTitular", text: "Cliente", typeField: 'text', pipeName: "titleCase" },
         { name: "infoCliente.celularTitular", text: "Celular", typeField: 'text', pipeName: "titleCase" },
@@ -76,110 +96,110 @@ export class DashboardComponent implements OnInit {
             .pipe(takeUntil(this._unsubscribeAll))
             .subscribe((data) => {
                 // Store the data
-                this.data = data;
-                console.log(data)
+                this.totales = data;
+                debugger
+                // console.log(data)
 
-                const solicitudesCredito = data;
+                // const solicitudesCredito = data;
 
 
-                // Objeto para agrupar las solicitudes por estadoCredito y calcular el total de cantidades y valorSolicitado
-                const gruposPorEstado = {};
+                // // Objeto para agrupar las solicitudes por estadoCredito y calcular el total de cantidades y valorSolicitado
+                // const gruposPorEstado = {};
 
-                // Variable para calcular el total de valorSolicitado de todos los grupos
-                let totalGeneralValorSolicitado = 0;
+                // // Variable para calcular el total de valorSolicitado de todos los grupos
+                // let totalGeneralValorSolicitado = 0;
 
-                for (const solicitud of solicitudesCredito) {
-                    const estadoCredito = solicitud.estadoCredito;
-                    const valorSolicitado = solicitud.valorSolicitado;
+                // for (const solicitud of solicitudesCredito) {
+                //     const estadoCredito = solicitud.estadoCredito;
+                //     const valorSolicitado = solicitud.valorSolicitado;
+                //     if (!gruposPorEstado[estadoCredito]) {
+                //         gruposPorEstado[estadoCredito] = {
+                //             solicitudes: [],
+                //             totalCantidad: 0,
+                //             totalValorSolicitado: 0
+                //         };
+                //     }
 
-                    if (!gruposPorEstado[estadoCredito]) {
-                        gruposPorEstado[estadoCredito] = {
-                            solicitudes: [],
-                            totalCantidad: 0,
-                            totalValorSolicitado: 0
-                        };
-                    }
+                //     gruposPorEstado[estadoCredito].solicitudes.push(solicitud);
+                //     gruposPorEstado[estadoCredito].totalCantidad += 1; // Contamos las solicitudes
+                //     gruposPorEstado[estadoCredito].totalValorSolicitado += valorSolicitado;
 
-                    gruposPorEstado[estadoCredito].solicitudes.push(solicitud);
-                    gruposPorEstado[estadoCredito].totalCantidad += 1; // Contamos las solicitudes
-                    gruposPorEstado[estadoCredito].totalValorSolicitado += valorSolicitado;
+                //     totalGeneralValorSolicitado += valorSolicitado;
+                // }
 
-                    totalGeneralValorSolicitado += valorSolicitado;
-                }
+                // // Crear un nuevo array con índices numéricos a partir del objeto de grupos
+                // this.agrupado = Object.values(gruposPorEstado);
 
-                // Crear un nuevo array con índices numéricos a partir del objeto de grupos
-                this.agrupado = Object.values(gruposPorEstado);
+                // console.log(this.agrupado);
+                // console.log("Total de valorSolicitado de todos los grupos:", totalGeneralValorSolicitado);
 
-                console.log(this.agrupado);
-                console.log("Total de valorSolicitado de todos los grupos:", totalGeneralValorSolicitado);
+                // this.totales = [
+                //     {
+                //         "nombre_unidad_negocio": "Totales",
+                //         "color": "#919AA1",
+                //         "color_2": "#879095",
+                //         "cantidad_solicitud": this.data.length,
+                //         "cantidad_devolucion": 13,
+                //         "total_solicitud": totalGeneralValorSolicitado,
+                //         "total_devolucion": 86362819,
+                //         "orden": 1,
+                //         "unidad": "{32,22,30,1}",
+                //         "seleccionado": true,
+                //         "inicial_unidad_negocio": "T"
+                //     },
+                //     {
+                //         "nombre_unidad_negocio": "En Proceso",
+                //         "color": "#4B9994",
+                //         "color_2": "#64CCC5",
+                //         "cantidad_solicitud": this.agrupado[0]?.totalCantidad,
+                //         "cantidad_devolucion": 2,
+                //         "total_solicitud": this.agrupado[0]?.totalValorSolicitado,
+                //         "total_devolucion": 25000000,
+                //         "orden": 2,
+                //         "unidad": "{32}",
+                //         "seleccionado": false,
+                //         "inicial_unidad_negocio": "EP"
+                //     },
+                //     {
+                //         "nombre_unidad_negocio": "Desembolso",
+                //         "color": "#0E4354",
+                //         "color_2": "#176B87",
+                //         "cantidad_solicitud": this.agrupado[1]?.totalCantidad,
+                //         "cantidad_devolucion": 2,
+                //         "total_solicitud": this.agrupado[1]?.totalValorSolicitado,
+                //         "total_devolucion": 40564819,
+                //         "orden": 3,
+                //         "unidad": "{22}",
+                //         "seleccionado": false,
+                //         "inicial_unidad_negocio": "D"
+                //     },
+                //     {
+                //         "nombre_unidad_negocio": "Pagos",
+                //         "icono": "assets/icons/agendas/microCredito.svg",
+                //         "color": "#265669",
+                //         "color_2": "#053B50",
+                //         "cantidad_solicitud": this.agrupado[2]?.totalCantidad,
+                //         "cantidad_devolucion": 2,
+                //         "total_solicitud": this.agrupado[2]?.totalValorSolicitado,
+                //         "total_devolucion": 20000000,
+                //         "orden": 4,
+                //         "unidad": "{1}",
+                //         "seleccionado": false,
+                //         "inicial_unidad_negocio": "P"
+                //     },
 
-                this.totales = [
-                    {
-                        "nombre_unidad_negocio": "Totales",
-                        "color": "#919AA1",
-                        "color_2": "#879095",
-                        "cantidad_solicitud": this.data.length,
-                        "cantidad_devolucion": 13,
-                        "total_solicitud": totalGeneralValorSolicitado,
-                        "total_devolucion": 86362819,
-                        "orden": 1,
-                        "unidad": "{32,22,30,1}",
-                        "seleccionado": true,
-                        "inicial_unidad_negocio": "T"
-                    },
-                    {
-                        "nombre_unidad_negocio": "En Proceso",
-                        "color": "#4B9994",
-                        "color_2": "#64CCC5",
-                        "cantidad_solicitud": this.agrupado[0].totalCantidad,
-                        "cantidad_devolucion": 2,
-                        "total_solicitud": this.agrupado[0].totalValorSolicitado,
-                        "total_devolucion": 25000000,
-                        "orden": 2,
-                        "unidad": "{32}",
-                        "seleccionado": false,
-                        "inicial_unidad_negocio": "EP"
-                    },
-                    {
-                        "nombre_unidad_negocio": "Desembolso",
-                        "color": "#0E4354",
-                        "color_2": "#176B87",
-                        "cantidad_solicitud": this.agrupado[1].totalCantidad,
-                        "cantidad_devolucion": 2,
-                        "total_solicitud": this.agrupado[1].totalValorSolicitado,
-                        "total_devolucion": 40564819,
-                        "orden": 3,
-                        "unidad": "{22}",
-                        "seleccionado": false,
-                        "inicial_unidad_negocio": "D"
-                    },
-                    {
-                        "nombre_unidad_negocio": "Pagos",
-                        "icono": "assets/icons/agendas/microCredito.svg",
-                        "color": "#265669",
-                        "color_2": "#053B50",
-                        "cantidad_solicitud": this.agrupado[2].totalCantidad,
-                        "cantidad_devolucion": 2,
-                        "total_solicitud": this.agrupado[2].totalValorSolicitado,
-                        "total_devolucion": 20000000,
-                        "orden": 4,
-                        "unidad": "{1}",
-                        "seleccionado": false,
-                        "inicial_unidad_negocio": "P"
-                    },
-
-                ];
+                // ];
 
 
 
 
             });
 
-        //     this._dashboardService.getClienteMora()
-        //     .subscribe((respuesta) => {
-        //         // Store the data
-        //         this.dataMora = respuesta.data;
-        //     });
+        this._dashboardService.getClienteMora()
+            .subscribe((respuesta) => {
+                // Store the data
+                this.dataMora = respuesta.data;
+            });
     }
 
     /**
@@ -226,6 +246,7 @@ export class DashboardComponent implements OnInit {
 
 
     nextTotalesSlider() {
+        debugger
         var slider: HTMLElement = document.getElementById("totalesScroll");
         const currentScroll = slider.scrollLeft
 
@@ -245,6 +266,7 @@ export class DashboardComponent implements OnInit {
     }
 
     previousTotalesSlider() {
+        debugger
         var slider: HTMLElement = document.getElementById("totalesScroll");
         const currentScroll = slider.scrollLeft
 
@@ -263,13 +285,7 @@ export class DashboardComponent implements OnInit {
         if (this.blockNext) this.blockNext = false;
     }
 
-    /**
-   *
-   * @param estado
-   */
-    public cambiarEstado(estado) {
-        this.mostrarTotales = estado;
-    }
+
 
     /**
   *
@@ -277,6 +293,7 @@ export class DashboardComponent implements OnInit {
   */
 
     limitNext(currentScroll: number) {
+        debugger
         var slider: HTMLElement = document.getElementById("totalesScroll");
 
         const width = slider.offsetWidth
@@ -285,31 +302,7 @@ export class DashboardComponent implements OnInit {
         this.blockNext = widthContainer <= (currentScroll + width)
     }
 
-    filter(unidad) {
-        this.quitarHovers();
 
-        //     const arrayUnidades = this.convertirCadenaAArray(unidad) // {}
-
-        //    const datosFiltrados = this.dataTable.filter(item => {
-        //     let guardar: boolean = false
-
-        //     arrayUnidades.forEach(unidadNegocio => {
-        //         if(unidadNegocio === item.unidadNegocioFabrica){
-        //             guardar = true
-        //             return
-        //         }
-        //     });
-        //     return guardar
-        //    })
-
-        //    this.dataFilter.emit(datosFiltrados)
-    }
-
-    quitarHovers() {
-        this.totales.forEach(total => {
-            total.seleccionado = false;
-        })
-    }
 
 
 
@@ -321,6 +314,7 @@ export class DashboardComponent implements OnInit {
     */
 
     checkScrollWidth() {
+        debugger
         var slider: HTMLElement = document.getElementById("totalesScroll");
 
         const width = slider.offsetWidth
@@ -335,18 +329,11 @@ export class DashboardComponent implements OnInit {
 
     }
 
-    changeCurrentTotalMovil(total) {
-        this.filter(total.unidad);
-        total.seleccionado = true;
-        this.currentTotalMobil = total;
-    }
-
+  
     public isMobil() {
         return window.innerWidth < 600;
     }
 
-    estoySelecionado(total) {
-        return total.nombre_unidad_negocio = this.currentTotalMobil.nombre_unidad_negocio
-    }
+  
 
 }

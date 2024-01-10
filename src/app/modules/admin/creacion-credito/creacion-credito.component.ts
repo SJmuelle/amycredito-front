@@ -115,7 +115,6 @@ export class CreacionCreditoComponent implements OnInit {
     if (this.currentStep === this.totalsteps) {
       return;
     }
-
     switch (this.currentStep) {
       case 0:
         this._stepCreacionService.saveDatosBasicos.next();
@@ -139,10 +138,13 @@ export class CreacionCreditoComponent implements OnInit {
         this._stepCreacionService.saveDatosDesembolso.next();
         break;
       case 7:
-        this._stepCreacionService.saveDatosPago.next();
+        this.goToStep(this.currentStep + 1);
         break;
       case 8:
-       
+        this._stepCreacionService.saveDatosPago.next(); 
+        break;
+        case 9:
+          this._stepCreacionService.saveDatosDocumento.next();
         break;
       default:
         break;
