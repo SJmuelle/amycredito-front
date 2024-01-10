@@ -34,15 +34,15 @@ export class DashboardComponent implements OnInit {
         },
         {
             principal: "#0E4354",
-            segundario: "#053B50"
+            segundario: "#176B87"
         },
         {
             principal: "#265669",
-            segundario: "#053B50"
+            segundario: "#04364A"
         },
         {
             principal: "#111",
-            segundario: "#053B50"
+            segundario: "#111"
         }
     ]
 
