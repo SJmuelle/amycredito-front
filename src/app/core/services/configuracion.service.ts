@@ -50,7 +50,10 @@ export class ConfiguracionService {
       }));
   }
 
-  posUpdate(data,id) {
+  posUpdate(tasaEfectivaAnual,id) {
+    let data={
+      "tasaEfectivaAnual": tasaEfectivaAnual
+  }
     return this._utilityService.postQuery(`${this._appSettings.tasaEfectivaAnual.url.posUpdate}/${id}`, data)
       .pipe(map((res: any) => {
         return res;
