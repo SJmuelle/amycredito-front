@@ -141,6 +141,20 @@ export class StepCreacionService {
       }));
   }
 
+  descargarArchivo(item,numeroSolicitud) {
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.descargarArchivo}/${numeroSolicitud}/${item}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
+  anularArchivo(item) {
+    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.anularArchivo}/${item}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
+
 
   simulador(data) {
     return this._utilityService.postQuery(this._appSettings.creacionCredito.url.simulador, data)
