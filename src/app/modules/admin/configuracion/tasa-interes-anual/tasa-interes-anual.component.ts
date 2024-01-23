@@ -91,11 +91,8 @@ export class TasaInteresAnualComponent implements OnInit {
   gestion(data) {
     Swal.fire({
       html: `¿Desea editar la tasa de interes anaul del periodo ${data.periodo}?`,
-      input: "number",
+      input: "text",
       inputValue:data.tasaEfectivaAnual,
-      inputAttributes: {
-        min: "0",
-      },
       showCancelButton: true,
       cancelButtonText: "Cancelar",
       confirmButtonText: "Cambiar",
@@ -118,7 +115,7 @@ export class TasaInteresAnualComponent implements OnInit {
           // return response.json();
         } catch (error) {
           Swal.showValidationMessage(`
-            Request failed: ${error}
+            Request failed: Error, intente nuevamente
           `);
         }
       },
