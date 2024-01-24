@@ -101,12 +101,18 @@ export class FormCargueDocumentosComponent implements OnInit {
   }
   descargarArchivo(item) {
     this._stepCreacionService.descargarArchivo(item.archivoSolicitudId, this.numeroSolicitud).subscribe((resp: any) => {
-      this._documentosService.downloadPdf(resp.data.base64, resp.data.nombreArchivo+resp.data.nombreArchivo.extensionArchivo)
+      this._documentosService.downloadPdf(resp.data.base64, resp.data.nombreArchivo + resp.data.nombreArchivo.extensionArchivo)
     })
   }
   deleteArchivo(item) {
-    this._stepCreacionService.anularArchivo(item.archivoSolicitudId).subscribe((resp: any) => {
-      this._documentosService.downloadPdf(resp.data.base64, resp.data.nombreArchivo+resp.data.nombreArchivo.extensionArchivo)
+    let data = {
+      numeroSolicitud: item.numeroSolicitud,
+      lineaNegocio: item.lineaNegocioId,
+      archivoDigitalId: item.archivoDigitalId,
+      archivoSolicitudId: item.archivoSolicitudId
+    }
+    this._stepCreacionService.anularArchivo(data).subscribe((resp: any) => {
+      this.llenarSolicitud();
     })
   }
 
@@ -155,9 +161,7 @@ export class FormCargueDocumentosComponent implements OnInit {
     }
   }
 
-  delete(){
 
-  }
 
 
 

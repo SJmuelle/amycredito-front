@@ -85,7 +85,7 @@ export interface IoptionTable {
   /**
    * se utiliza en caso de querer formatear el texto
    */
-  pipeName?: 'date' | 'fullday' | 'currency' | 'number' | 'titleCase' | 'percentage' | 'document'
+  pipeName?: 'date' | 'fullday' | 'currency' | 'number' | 'titleCase' | 'percentage' | 'document' 
   /**
    * se llama si se quiere utilizar una funcion y se le envia la datarow
    */

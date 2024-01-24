@@ -148,8 +148,8 @@ export class StepCreacionService {
       }));
   }
 
-  anularArchivo(item) {
-    return this._utilityService.getQuery(`${this._appSettings.creacionCredito.url.anularArchivo}/${item}`)
+  anularArchivo(data) {
+    return this._utilityService.postQuery(`${this._appSettings.creacionCredito.url.anularArchivo}`,data)
       .pipe(map((res: any) => {
         return res;
       }));
