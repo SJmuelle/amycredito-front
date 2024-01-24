@@ -61,12 +61,12 @@ export class FormCodeudorComponent implements OnInit {
       ciudadResidenciaContacto: ['', [Validators.required]],
       barrioResidenciaContacto: ['', [Validators.required]],
       direccionResidenciaContacto: ['', [Validators.required]],
-      actividadEconomica: ['', [Validators.required]],
-      empresa: ['', [Validators.required]],
-      tipoContrato: ['', [Validators.required]],
-      cargo: ['', [Validators.required]],
-      salario: ['', [Validators.required]],
-      descipcionActividadEconomica: ['', [Validators.required]]
+      actividadEconomica: [''],
+      empresa: [''],
+      tipoContrato: [''],
+      cargo: [''],
+      salario: [''],
+      descipcionActividadEconomica: ['']
     });
   }
 
