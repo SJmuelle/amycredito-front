@@ -20,6 +20,7 @@ export class SimuladorComponent implements OnInit {
   cargueInicial: Subscription;
   form: FormGroup;
   tipoFormula: listado[] = [];
+  tipoFormulaMostrado: listado[] = [];
   dataSimalador = [];
   cuotasIguales: boolean;
   public encabezados: IoptionTable[] = [
@@ -60,8 +61,14 @@ export class SimuladorComponent implements OnInit {
     this.CargueInicial()
     this.form.get('lineaNegocio')?.valueChanges.subscribe(id =>
       setTimeout(() => {
-        const objeto = this.lineaNegocio.find(item => item.id === id);
-        this.form.controls['tipoFormula'].setValue(objeto.tipoFormula);
+        if(id==1){
+          this.tipoFormulaMostrado=[this.tipoFormula[0]]
+        }else{
+          this.tipoFormulaMostrado=this.tipoFormula
+        }
+
+        // const objeto = this.lineaNegocio.find(item => item.id === id);
+        // this.form.controls['tipoFormula'].setValue(objeto.tipoFormula);
       
       }, 100)
     );
