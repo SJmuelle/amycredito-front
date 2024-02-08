@@ -65,7 +65,7 @@ export class FormCodeudorComponent implements OnInit {
       empresa: [''],
       tipoContrato: [''],
       cargo: [''],
-      salario: [''],
+      salario: [0],
       descipcionActividadEconomica: ['']
     });
   }
@@ -87,7 +87,7 @@ export class FormCodeudorComponent implements OnInit {
       this._stepCreacionService.getStepsInfo(this.numeroSolicitud).subscribe((resp: response) => {
         if (resp) {
           debugger
-          this.putForm(resp.data.stepDatosBasico);
+          this.putForm(resp.data.stepDatosCodeudor);
         }
       })
     }
@@ -153,28 +153,34 @@ export class FormCodeudorComponent implements OnInit {
   }
 
   private putForm(data: DatosCodeudor) {
-    // this.form.patchValue(data);
-    // if (data.departamentoNacimiento) {
-    //   this.getMunicipios(data.departamentoNacimiento, 'ciudadNacimiento')
-    //   setTimeout(() => {
-    //     this.form.controls['ciudadNacimiento'].setValue(data.ciudadNacimiento);
-    //   }, 1000);
-    // }
-    // if (data.departamentoExpedicion) {
-    //   this.getMunicipios(data.departamentoExpedicion, 'ciudadExpedicion')
-    //   setTimeout(() => {
-    //     this.form.controls['ciudadExpedicion'].setValue(data.ciudadExpedicion);
-    //   }, 1000);
-    // }
+    this.form.patchValue(data);
+    if (data.departamentoNacimiento) {
+      this.getMunicipios(data.departamentoNacimiento, 'ciudadNacimiento')
+      setTimeout(() => {
+        this.form.controls['ciudadNacimiento'].setValue(data.ciudadNacimiento);
+      }, 1000);
+    }
+    if (data.departamentoExpedicion) {
+      this.getMunicipios(data.departamentoExpedicion, 'ciudadExpedicion')
+      setTimeout(() => {
+        this.form.controls['ciudadExpedicion'].setValue(data.ciudadExpedicion);
+      }, 1000);
+    }
+    if (data.departamentoExpedicion) {
+      this.getMunicipios(data.departamentoExpedicion, 'ciudadExpedicion')
+      setTimeout(() => {
+        this.form.controls['ciudadResidenciaContacto'].setValue(data.ciudadExpedicion);
+      }, 1000);
+    }
 
-    // this.form.controls['tipoDocumento'].setValue('CC');
+    this.form.controls['tipoDocumento'].setValue('CC');
 
-    // if (data.departamentoExpedicion) {
-    //   this.form.controls['fechaExpedicion'].setValue(moment(data.fechaExpedicion).format("YYYY-MM-DD"));
-    // }
-    // if (data.departamentoExpedicion) {
-    //   this.form.controls['fechaNacimiento'].setValue(moment(data.fechaNacimiento).format("YYYY-MM-DD"));
-    // }
+    if (data.fechaExpedicion) {
+      this.form.controls['fechaExpedicion'].setValue(moment(data.fechaExpedicion).format("YYYY-MM-DD"));
+    }
+    if (data.fechaNacimiento) {
+      this.form.controls['fechaNacimiento'].setValue(moment(data.fechaNacimiento).format("YYYY-MM-DD"));
+    }
   }
 
   private getMunicipios(departamento: any, selector: string) {

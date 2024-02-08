@@ -30,7 +30,7 @@ export class TasaInteresAnualComponent implements OnInit {
     { name: "anno", text: "Año", typeField: 'text', pipeName: "number" },
     { name: "mes", text: "mes", typeField: 'text', pipeName: "number" },
     { name: "tasaEfectivaAnual", text: "Tasa efectiva anual %", typeField: 'text', pipeName: "percentage" },
-    { name: "tasaPorcentaje", text: "Tasa porcentaje %", typeField: 'text', pipeName: "percentage" },
+    { name: "tasaInteres", text: "Tasa interes %", typeField: 'text', pipeName: "percentage" },
   ]
   seleccionado;
   constructor(

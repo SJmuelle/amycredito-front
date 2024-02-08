@@ -93,7 +93,7 @@ export class StepCreacionService {
 
 
   postDatosCodeudor(data: DatosCodeudor) {
-    return this._utilityService.postQuery(this._appSettings.creacionCredito.url.datosContacto, data)
+    return this._utilityService.postQuery(this._appSettings.creacionCredito.url.datosCodeudor, data)
       .pipe(map((res: any) => {
         return res;
       }));
