@@ -32,38 +32,138 @@
                     <mat-step>
                         <ng-template matStepLabel>Credito</ng-template>
                         <ng-template matStepContent>
-                           
-                            <button mat-button matStepperNext>Siguiente</button>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 ">
+                                <div class="shadow rounded-2xl bg-slate-200 text-center ">
+                                    <h3 class="text-4xl leading-tight mt-3">{{infoCredito.stepDatosCredito.cuotaMensual
+                                        | number: '1.0-0'}}
+                                    </h3>
+                                    <strong>Cuota mora</strong>
+                                </div>
+                                <div class="shadow rounded-2xl bg-slate-200 text-center ">
+                                    <h3 class="text-4xl leading-tight mt-3"> {{infoCredito.stepDatosCredito.monto |
+                                        number: '1.0-0'}}</h3>
+                                    <strong>Monto</strong>
+                                </div>
+                                <div class="shadow rounded-2xl bg-slate-200 text-center ">
+                                    <h3 class="text-4xl leading-tight mt-3"> {{infoCredito.stepDatosCredito.plazo |
+                                        number: '1.0-0'}}</h3>
+                                    <strong>Plazo</strong>
+                                </div>
+                            </div>
+                            <!-- <div class="mt-3 flex justify-end">
+                                <button mat-button matStepperNext>Siguiente</button>
+                            </div> -->
+
                         </ng-template>
                     </mat-step>
                     <mat-step>
                         <ng-template matStepLabel>Cliente</ng-template>
                         <ng-template matStepContent>
-                            <p>This content was also rendered lazily</p>
-                            <button mat-button matStepperPrevious>Back</button>
-                            <button mat-button matStepperNext>Next</button>
+                           
+                            <!-- <button mat-button matStepperPrevious>Back</button>
+                            <button mat-button matStepperNext>Next</button> -->
                         </ng-template>
                     </mat-step>
                     <mat-step>
                         <ng-template matStepLabel>Codeudor</ng-template>
                         <ng-template matStepContent>
                             <p>This content was also rendered lazily</p>
-                            <button mat-button matStepperPrevious>Back</button>
-                            <button mat-button matStepperNext>Next</button>
+                            <!-- <button mat-button matStepperPrevious>Back</button>
+                            <button mat-button matStepperNext>Next</button> -->
                         </ng-template>
                     </mat-step>
                     <mat-step>
                         <ng-template matStepLabel>Referencia</ng-template>
                         <ng-template matStepContent>
-                            <p>This content was also rendered lazily</p>
-                            <button mat-button matStepperPrevious>Back</button>
-                            <button mat-button matStepperNext>Next</button>
+                            
+                            <table class="table-auto w-full">
+                                <thead>
+                                    <tr>
+                                        <th>Tercero</th>
+                                        <th>Tipo</th>
+                                        <th>Nombre Completo</th>
+                                        <th>Celular</th>
+                                        <th>Correo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="text-center" *ngFor="let item of infoCredito.stepDatosReferencia">
+                                        <td>
+                                            <span
+                                                class="inline-flex items-center  text-gray-800 font-bold text-xs px-2.5 py-0.5 rounded-full tracking-wide uppercase"
+                                                [ngClass]="item.tipoReferencia=='PE'?'bg-warn-200':'bg-blue-200'">
+                                                <span class="leading-relaxed whitespace-nowrap">{{item.tipoTercero=='T'?'TITULAR':'CODEUDOR'}}</span>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="inline-flex items-center  text-gray-800 font-bold text-xs px-2.5 py-0.5 rounded-full tracking-wide uppercase"
+                                                [ngClass]="item.colorTipoReferencia">
+                                                <span class="leading-relaxed whitespace-nowrap">{{item.nombreTipoReferencia}}</span>
+                                            </span>
+                                        </td>
+                                        <td>{{item.primerNombre}} {{item.primerApellido}}</td>
+                                        <td>{{item.celular}}</td>
+                                        <td>{{item.correoReferencia}}</td>
+                                    </tr>
+                            
+                                </tbody>
+                            </table>
+                            <!-- <button mat-button matStepperPrevious>Back</button>
+                            <button mat-button matStepperNext>Next</button> -->
                         </ng-template>
                     </mat-step>
                     <mat-step>
                         <ng-template matStepLabel>Documentos</ng-template>
-                        <p>This content was rendered eagerly</p>
-                        <button mat-button matStepperPrevious>Back</button>
+                        <table class="table-auto w-full">
+                            <thead>
+                                <tr>
+                                    <th>Nombre archivo</th>
+                                    <th>Tipo</th>
+                                    <th>Requerido</th>
+                                    <th colspan="2">Opción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of listadoDocumentos;let i=index; ">
+                                    <td>{{item.nombreArchivo}}</td>
+                                    <td class="text-center">
+                                        <span
+                                            class="inline-flex items-center  text-gray-800 font-bold text-xs px-2.5 py-0.5 rounded-full tracking-wide uppercase"
+                                            [ngClass]="item.tipoTercero=='T'?'bg-blue-200':'bg-green-200'">
+                                            <span
+                                                class="leading-relaxed whitespace-nowrap">{{item.tipoTercero=='T'?'TITULAR':'CODEUDOR'}}</span>
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span
+                                            class="inline-flex items-center  text-gray-800 font-bold text-xs px-2.5 py-0.5 rounded-full tracking-wide uppercase"
+                                            [ngClass]="item.requeridoFabrica=='S'?'bg-red-200':'bg-yellow-200'">
+                                            <span class="leading-relaxed whitespace-nowrap">{{item.requeridoFabrica=='S'?'Si':'No'}}</span>
+                                        </span>
+                                    </td>
+                                    <ng-container *ngIf="item.archivoCargado=='N'; else noCargado">
+                                        
+                                    </ng-container>
+                                    <ng-template #noCargado>
+                                        <td>
+                                            <button (click)="descargarArchivo(item)" mat-icon-button color="primary"
+                                                aria-label="Example icon button with a home icon">
+                                                <mat-icon>cloud_download</mat-icon>
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <button (click)="deleteArchivo(item)" mat-icon-button color="warn"
+                                                aria-label="Example icon button with a menu icon">
+                                                <mat-icon>delete</mat-icon>
+                                            </button>
+                                        </td>
+                        
+                                    </ng-template>
+                                </tr>
+                        
+                            </tbody>
+                        </table>
                     </mat-step>
                 </mat-stepper>
 

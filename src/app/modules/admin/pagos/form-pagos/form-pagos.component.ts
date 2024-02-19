@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { response } from 'app/core/models/response.types';
 import { GestionCreditoService } from 'app/core/services/gestion-credito.service';
 import { PagosService } from 'app/core/services/pagos.service';
+import { StepCreacionService } from 'app/core/services/step-creacion.service';
 import { id } from 'date-fns/locale';
 import Swal from 'sweetalert2';
 import * as XLSX from 'xlsx';
@@ -24,8 +25,10 @@ export class FormPagosComponent implements OnInit {
   form: FormGroup;
   cuotasApagar: any = [];
   totalValor: number = 0;
+  listadoDocumentos: any;
   constructor(
     private _GestionCreditoService: GestionCreditoService,
+    private _stepCreacionService: StepCreacionService,
     private _pagosService: PagosService,
     private _route: ActivatedRoute,
     private fb: FormBuilder,
@@ -49,6 +52,11 @@ export class FormPagosComponent implements OnInit {
   buscarInformacionCredito() {
     this._GestionCreditoService.getStepsInfo(this.numeroSolicitud).subscribe((resp: response) => {
       this.infoCredito = resp.data
+    })
+    this._stepCreacionService.getDocuments(this.numeroSolicitud, 1).subscribe((resp: response) => {
+      if (resp) {
+        this.listadoDocumentos = resp.data;
+      }
     })
   }
 
