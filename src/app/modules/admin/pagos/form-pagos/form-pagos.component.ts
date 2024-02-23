@@ -5,6 +5,7 @@ import { response } from 'app/core/models/response.types';
 import { GestionCreditoService } from 'app/core/services/gestion-credito.service';
 import { PagosService } from 'app/core/services/pagos.service';
 import { StepCreacionService } from 'app/core/services/step-creacion.service';
+import { IoptionTable } from 'app/shared/table/table.component';
 import { id } from 'date-fns/locale';
 import Swal from 'sweetalert2';
 import * as XLSX from 'xlsx';
@@ -26,6 +27,13 @@ export class FormPagosComponent implements OnInit {
   cuotasApagar: any = [];
   totalValor: number = 0;
   listadoDocumentos: any;
+  public encabezados: IoptionTable[] = [
+    { name: "FechaPago", text: "Fecha pago", typeField: 'text' , pipeName: "date"},
+    { name: "valorSaldoCuota", text: "Saldo cuota", typeField: 'text', pipeName: 'currency' },
+    { name: "valorAbonoCuota", text: "Abono cuota", typeField: 'text', pipeName: 'currency' },
+    { name: "valorCuota", text: "Cuota", typeField: 'text', pipeName: 'currency' },
+  ]
+  cuotasPagadas=[];
   constructor(
     private _GestionCreditoService: GestionCreditoService,
     private _stepCreacionService: StepCreacionService,
@@ -66,6 +74,9 @@ export class FormPagosComponent implements OnInit {
       this.form.get('numeroPlanPago').setValue(resp.data[0].planPagoId);
 
       this.cuotas = resp.data
+    })
+    this._pagosService.cuotaPagadas("ns", this.numeroSolicitud).subscribe((resp: response) => {
+      this.cuotasPagadas = resp.data
     })
   }
 
