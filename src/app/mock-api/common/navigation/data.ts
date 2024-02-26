@@ -39,13 +39,13 @@ export const compactNavigation: FuseNavigationItem[] = [
         icon : 'heroicons_outline:currency-dollar',
         link : '/pagos'
     },
-    {
-        id   : 'historico',
-        title: 'Historico',
-        type : 'basic',
-        icon : 'heroicons_outline:archive',
-        link : '/historico'
-    },
+    // {
+    //     id   : 'historico',
+    //     title: 'Historico',
+    //     type : 'basic',
+    //     icon : 'heroicons_outline:archive',
+    //     link : '/historico'
+    // },
 
     {
         id   : 'usuario',

@@ -32,6 +32,8 @@ import {MatTableModule} from '@angular/material/table';
 import { FormCodeudorComponent } from './form/form-codeudor/form-codeudor.component';
 import { FormTerminarComponent } from './form/form-terminar/form-terminar.component';
 import { SimuladorComponent } from './simulador/simulador.component';
+import { FormHistoricoComponent } from './form-historico/form-historico.component';
+import { MatStepperModule } from '@angular/material/stepper';
 
 @NgModule({
   declarations: [
@@ -48,7 +50,8 @@ import { SimuladorComponent } from './simulador/simulador.component';
     GridPlanPagoComponent,
     FormCodeudorComponent,
     FormTerminarComponent,
-    SimuladorComponent
+    SimuladorComponent,
+    FormHistoricoComponent
   ],
   imports: [
     CommonModule,
@@ -69,7 +72,7 @@ import { SimuladorComponent } from './simulador/simulador.component';
     MatNativeDateModule,
     NgxMaskModule,
     MatTableModule,
-
+    MatStepperModule
   ]
 })
 export class CreacionCreditoModule { }

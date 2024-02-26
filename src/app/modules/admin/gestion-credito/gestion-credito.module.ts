@@ -19,6 +19,7 @@ import { TranslocoModule } from '@ngneat/transloco';
 import { SharedModule } from 'app/shared/shared.module';
 import { NgApexchartsModule } from 'ng-apexcharts';
 import { FilterPipeModule } from 'ngx-filter-pipe';
+import {MatStepperModule} from '@angular/material/stepper';
 
 
 @NgModule({
@@ -44,6 +45,7 @@ import { FilterPipeModule } from 'ngx-filter-pipe';
     SharedModule,
     FilterPipeModule,
     MatFormFieldModule,
+    MatStepperModule
   ]
 })
 export class GestionCreditoModule { }

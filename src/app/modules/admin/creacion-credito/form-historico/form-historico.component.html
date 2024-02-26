@@ -1,0 +1,180 @@
+<div class="w-full">
+    <div class="flex flex-col flex-auto">
+
+        <div class="flex flex-wrap w-full mx-auto p-6 md:p-8 bg-white z-10">
+
+            <!-- Title and action buttons -->
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center ml-6 gap-4">
+                    <div class="text-3xl font-semibold tracking-tight leading-8">Historico del crédito
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card grid grid-cols-1  w-full md:px-11 sm:px-0 pt-3 ">
+            <mat-vertical-stepper [linear]="false" #stepper class="w-full" >
+                <mat-step [stepControl]="primerForm"  errorMessage="Hay campos obligatorios aun sin llenar">
+                    <form [formGroup]="primerForm">
+                        <ng-template matStepLabel>Datos del cliente</ng-template>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-4">
+                            <mat-form-field class="col-span-2">
+                                <mat-label>Tipo de documento</mat-label>
+                                <mat-select required formControlName="tipoIdentificacion">
+                                    <mat-option *ngFor="let tipoDocumeto of tipoDocumentos"
+                                        [value]="tipoDocumeto.id">{{tipoDocumeto.nombre}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Documento</mat-label>
+                                <input matInput type="text" min="5" mask="separator.0" thousandSeparator="."
+                                    autocomplete="off" required formControlName="identificacion">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Primer nombre</mat-label>
+                                <input matInput type="text" autocomplete="off" required formControlName="primerNombre">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Segundo nombre</mat-label>
+                                <input matInput type="text" autocomplete="off" required formControlName="segundoNombre">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Primer apellido</mat-label>
+                                <input matInput type="text" autocomplete="off" required formControlName="primerApellido">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Segundo apellido</mat-label>
+                                <input matInput type="text" autocomplete="off" required formControlName="segundoApellido">
+                            </mat-form-field>
+                            <div class="col-start-7">
+                                <button mat-flat-button [color]="'primary'" type="button"  matStepperNext>
+                                    Siguiente
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </mat-step>
+                <mat-step [stepControl]="segundoForm" errorMessage="Hay campos obligatorios aun sin llenar">
+                    <form [formGroup]="segundoForm">
+                        <ng-template matStepLabel>Datos de contacto</ng-template>
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-5">
+                            <mat-form-field>
+                                <mat-label>Correo </mat-label>
+                                <input matInput type="text" autocomplete="off" required formControlName="correoContacto">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Celular </mat-label>
+                                <input matInput type="text" autocomplete="off" required formControlName="celularContacto"
+                                    max="10" type="text" prefix="+57 " mask="(000) 000 00 00">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Departamento de residencia</mat-label>
+                                <mat-select required formControlName="departamentoResidenciaContacto">
+                                    <mat-option *ngFor="let departamento of departamentos"
+                                        [value]="departamento.id">{{departamento.nombre}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Ciudad de residencia</mat-label>
+                                <mat-select required formControlName="ciudadResidenciaContacto">
+                                    <mat-option *ngFor="let ciudad of ciudades" [value]="ciudad.id">{{ciudad.nombre}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Dirección</mat-label>
+                                <input matInput type="text" autocomplete="off"
+                                    required formControlName="direccionResidenciaContacto">
+                            </mat-form-field>
+                            <div class="col-start-5">
+                                <button mat-flat-button matStepperPrevious  type="button" >
+                                    Atras
+                                </button>
+                                <button mat-flat-button [color]="'primary'" type="button"  matStepperNext>
+                                    Siguiente
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </mat-step>
+                <mat-step [stepControl]="tercerForm"  [editable]="false">
+                    <form [formGroup]="tercerForm">
+                        <ng-template matStepLabel>Datos de crédito</ng-template>
+                        <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+                            <mat-form-field>
+                                <mat-label>Solicitud excel</mat-label>
+                                <input matInput type="text" autocomplete="off" required formControlName="numeroSolicitudExcel">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Fecha crédito</mat-label>
+                                <input matInput type="date" autocomplete="off" required formControlName="fechaCredito">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Plazo</mat-label>
+                                <input matInput type="text" autocomplete="off" required formControlName="plazo"
+                                    mask="separator.0" thousandSeparator=".">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Monto</mat-label>
+                                <input matInput type="text" autocomplete="off" required formControlName="monto"
+                                    mask="separator.0" thousandSeparator=".">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Tipo de desembolso</mat-label>
+                                <mat-select required formControlName="tipoDesembolso">
+                                    <mat-option *ngFor="let tipo of tipoDesembolsos" [value]="tipo.id">{{tipo.nombre}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Tipo de cuenta</mat-label>
+                                <mat-select required formControlName="tipoCuenta">
+                                    <mat-option *ngFor="let tipo of tipoCuentas" [value]="tipo.id">{{tipo.nombre}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Número de cuenta </mat-label>
+                                <input matInput type="text" autocomplete="off" required formControlName="numeroCuenta">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Dia de pago</mat-label>
+                                <input matInput type="text" required formControlName="diaDePago" autocomplete="off">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Tipo de Formula</mat-label>
+                                <mat-select required formControlName="tipoFormula">
+                                    <mat-option *ngFor="let tipo of tipoFormulas" [value]="tipo.id">{{tipo.nombre}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Periodo</mat-label>
+                                <input matInput type="text" required formControlName="periodo" autocomplete="off">
+                            </mat-form-field>
+                            <mat-form-field>
+                                <mat-label>Entidades bancarias</mat-label>
+                                <mat-select required formControlName="entidadBancaria">
+                                    <mat-option *ngFor="let tipo of entidadesBancarias"
+                                        [value]="tipo.id">{{tipo.entidadBancaria}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div>
+                            <button mat-button matStepperPrevious>Back</button>
+                            <button mat-button (click)="save()">Guardar</button>
+                        </div>
+                    </form>
+                </mat-step>
+
+            </mat-vertical-stepper>
+        </div>
+    </div>
+</div>

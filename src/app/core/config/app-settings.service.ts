@@ -25,6 +25,7 @@ export class AppSettingsService {
       cargueInicial: EndPoints.urlBase('generic/v1/amy-credito/cargue-inicial'),
       ciudades: EndPoints.urlBase('ciudad/v1/departamento/'),
       barrios: EndPoints.urlBase('barrio/v1/ciudad/'),
+      entidadesBancarias: EndPoints.urlBase('entidad-bancaria/v1/all'),
     }
   };
 
@@ -36,6 +37,7 @@ export class AppSettingsService {
     url: {
       getLineaNegocios: EndPoints.urlBase('linea-negocio/v1/all'),
       simulador: EndPoints.urlBase('plan-pago/v1/simulador'),
+      datosHistorico: EndPoints.urlBase('form/v1/datos-credito-go'),
       datosBasicos: EndPoints.urlBase('form/v1/datos-basicos'),
       datosContacto: EndPoints.urlBase('form/v1/datos-contacto'),
       datosLaboral: EndPoints.urlBase('form/v1/datos-laboral'),
