@@ -94,7 +94,7 @@ export class AuthSignInComponent implements OnInit
                     // Reset the form
                     this.signInNgForm.resetForm();
 
-                    // Set the alert
+                    // Set the alert 
                     this.alert = {
                         type   : 'error',
                         message: 'Incorrecto usuario y contraseña'
