@@ -17,12 +17,14 @@ import { SharedModule } from 'app/shared/shared.module';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatMenuModule } from '@angular/material/menu';
+import { AdjuntoCreditoComponent } from './adjunto-credito/adjunto-credito.component';
 
 
 @NgModule({
   declarations: [
     TasaInteresAnualComponent,
-    ConfiguracionComponent
+    ConfiguracionComponent,
+    AdjuntoCreditoComponent
   ],
   imports: [
     CommonModule,

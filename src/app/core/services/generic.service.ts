@@ -26,6 +26,13 @@ export class GenericService {
         return res;
       }));
   }
+
+  getEntidadesBancarias() {
+    return this._utilityService.getQuery(`${this._appSettings.generic.url.entidadesBancarias}`)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
   getBarrio(ciudad) {
     return this._utilityService.getQuery(`${this._appSettings.generic.url.barrios}${ciudad}`)
       .pipe(map((res: any) => {

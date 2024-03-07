@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, Subject, map } from 'rxjs';
 import { AppSettingsService } from '../config/app-settings.service';
 import { UtilityService } from './utility.service';
-import { DatosBasicos, DatosCodeudor, DatosContacto, DatosLaboral, FormaPago, Referencia, desembolso, detalleCredito, step } from '../models/credito.types';
+import { DatosBasicos, DatosCodeudor, DatosContacto, DatosLaboral, FormaPago, Referencia, datosCreditoGo, desembolso, detalleCredito, step } from '../models/credito.types';
 
 @Injectable({
   providedIn: 'root'
@@ -69,6 +69,12 @@ export class StepCreacionService {
 
 
   //POST
+  postDatosHistorico(data: datosCreditoGo) {
+    return this._utilityService.postQuery(this._appSettings.creacionCredito.url.datosHistorico, data)
+      .pipe(map((res: any) => {
+        return res;
+      }));
+  }
 
   postDatosBasicos(data: DatosBasicos) {
     return this._utilityService.postQuery(this._appSettings.creacionCredito.url.datosBasicos, data)

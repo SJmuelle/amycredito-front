@@ -15,113 +15,58 @@
 
 
 
+        <info-credito class="m-6" *ngIf="infoCredito" [infoCredito]="infoCredito"></info-credito>
 
-
-        <mat-accordion class="m-6" *ngIf="infoCredito">
-            <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
-                <mat-expansion-panel-header>
-                    <mat-panel-title>
-                        Nùmero de solicitud: {{infoCredito.numeroSolicitud }}
-                    </mat-panel-title>
-                    <mat-panel-description>
-                        {{infoCredito.stepDatosBasico.primerNombre | titlecase}}
-                        {{infoCredito.stepDatosBasico.primerApellido | titlecase}}
-                    </mat-panel-description>
-                </mat-expansion-panel-header>
-                <mat-stepper>
-                    <mat-step>
-                        <ng-template matStepLabel>Credito</ng-template>
-                        <ng-template matStepContent>
-                           
-                            <button mat-button matStepperNext>Siguiente</button>
-                        </ng-template>
-                    </mat-step>
-                    <mat-step>
-                        <ng-template matStepLabel>Cliente</ng-template>
-                        <ng-template matStepContent>
-                            <p>This content was also rendered lazily</p>
-                            <button mat-button matStepperPrevious>Back</button>
-                            <button mat-button matStepperNext>Next</button>
-                        </ng-template>
-                    </mat-step>
-                    <mat-step>
-                        <ng-template matStepLabel>Codeudor</ng-template>
-                        <ng-template matStepContent>
-                            <p>This content was also rendered lazily</p>
-                            <button mat-button matStepperPrevious>Back</button>
-                            <button mat-button matStepperNext>Next</button>
-                        </ng-template>
-                    </mat-step>
-                    <mat-step>
-                        <ng-template matStepLabel>Referencia</ng-template>
-                        <ng-template matStepContent>
-                            <p>This content was also rendered lazily</p>
-                            <button mat-button matStepperPrevious>Back</button>
-                            <button mat-button matStepperNext>Next</button>
-                        </ng-template>
-                    </mat-step>
-                    <mat-step>
-                        <ng-template matStepLabel>Documentos</ng-template>
-                        <p>This content was rendered eagerly</p>
-                        <button mat-button matStepperPrevious>Back</button>
-                    </mat-step>
-                </mat-stepper>
-
-            </mat-expansion-panel>
-        </mat-accordion>
 
 
         <mat-card class="m-6 overflow-auto h-[50vh]">
+            <mat-tab-group>
+                <mat-tab label="Cuotas por pagar">
+                    <mat-card-content>
+                        <!-- <button mat-raised-button color="primary" (click)="exportToExcel()">
+                            <mat-icon class="mat-icon-sm mat-button-icon-end"></mat-icon>
+                        </button> -->
+                        <table id="cuotasTable" class="p-3 table-auto w-full">
+                            <thead>
+                                <tr>
+                                    <th>Fecha pago
+                                    <th>
+                                    <th>Item plan pago
+                                    <th>
+                                    <th>Valor saldo cuota
+                                    <th>
+                                    <th>Valor abono cuota
+                                    <th>
+                                    <th>Valor Cuota
+                                    <th>
+                                    <th>
+                                    <th>
+                                </tr>
+                            </thead>
+                            <tr *ngFor="let cuota of cuotas">
 
-
-            <mat-card-header>
-                <mat-card-title>Cuotas por pagar</mat-card-title>
-            </mat-card-header>
-            <mat-card-content>
-                <!-- <button mat-raised-button color="primary" (click)="exportToExcel()">
-                    <mat-icon class="mat-icon-sm mat-button-icon-end"></mat-icon>
-                </button> -->
-                <table id="cuotasTable" class="p-3 table-auto w-full">
-                    <thead>
-                        <tr>
-                            <th>Fecha pago
-                            <th>
-                            <th>Item plan pago
-                            <th>
-                            <th>Valor saldo cuota
-                            <th>
-                            <th>Valor abono cuota
-                            <th>
-                            <th>Valor Cuota
-                            <th>
-                            <th>
-                            <th>
-                        </tr>
-                    </thead>
-                    <tr *ngFor="let cuota of cuotas">
-
-                        <td class="text-center">{{cuota.FechaPago | date}}
-                        <td>
-                        <td class="text-center">{{cuota.itemPlanPago}}
-                        <td>
-                        <td class="text-end">${{cuota.valorSaldoCuota | number}}
-                        <td>
-                        <td class="text-end">${{cuota.valorAbonoCuota | number}}
-                        <td>
-                        <td class="text-end">${{cuota.valorCuota | number}}
-                        <td>
-                        <td class="text-center">
-                            <mat-checkbox [(ngModel)]="cuota.seleccionado" name="name{{cuota.itemPlanPago}}"
-                                (change)="onChangeCheckbox($event, cuota)"></mat-checkbox>
-                        <td>
-                    </tr>
-                </table>
-
-
-            </mat-card-content>
-
-
-
+                                <td class="text-center">{{cuota.FechaPago | date}}
+                                <td>
+                                <td class="text-center">{{cuota.itemPlanPago}}
+                                <td>
+                                <td class="text-end">${{cuota.valorSaldoCuota | number}}
+                                <td>
+                                <td class="text-end">${{cuota.valorAbonoCuota | number}}
+                                <td>
+                                <td class="text-end">${{cuota.valorCuota | number}}
+                                <td>
+                                <td class="text-center">
+                                    <mat-checkbox [(ngModel)]="cuota.seleccionado" name="name{{cuota.itemPlanPago}}"
+                                        (change)="onChangeCheckbox($event, cuota)"></mat-checkbox>
+                                <td>
+                            </tr>
+                        </table>
+                    </mat-card-content>
+                </mat-tab>
+                <mat-tab label="Cuotas pagadas">
+                    <app-table [allDataRows]="cuotasPagadas" [dataOptionTable]="encabezados"></app-table>
+                </mat-tab>
+            </mat-tab-group>
         </mat-card>
 
 

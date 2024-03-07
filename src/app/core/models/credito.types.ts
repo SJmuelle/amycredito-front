@@ -1,3 +1,29 @@
+export interface datosCreditoGo {
+    lineaNegocio: string,
+    numeroSolicitudExcel: number,
+    fechaCredito: string,
+    tipoIdentificacion: string,
+    identificacion: string,
+    primerNombre: string,
+    segundoNombre: string,
+    primerApellido: string,
+    segundoApellido: string,
+    nombreCompleto: null,
+    correoContacto: string,
+    celularContacto: string,
+    direccionResidenciaContacto: string,
+    ciudadResidenciaContacto: string,
+    plazo: number,
+    monto: number,
+    tipoDesembolso: string,
+    tipoCuenta: string,
+    numeroCuenta: string,
+    diaDePago: number,
+    tipoFormula: string,
+    periodo: "",
+    entidadBancaria: number
+  }
+  
 export interface DatosBasicos {
     numeroSolicitud: String;
     lineaNegocio: 1,
@@ -14,6 +40,7 @@ export interface DatosBasicos {
     departamentoExpedicion: string,
     ciudadExpedicion: string,
 }
+
 
 export interface DatosContacto {
     numeroSolicitud: string,
