@@ -5,6 +5,7 @@ import { UsuariosService } from 'app/core/services/usuarios.service';
 import Swal from 'sweetalert2';
 
 
+
 @Component({
   selector: 'app-form-usuario',
   templateUrl: './form-usuario.component.html',
@@ -15,6 +16,7 @@ export class FormUsuarioComponent implements OnInit {
   passwordForm: FormGroup;
 
   form: FormGroup;
+  hideConfirmPassword: boolean;
  
   constructor(
     private fb: FormBuilder,
@@ -110,7 +112,7 @@ export class FormUsuarioComponent implements OnInit {
    
     data.avatarUsuario="";
     data.accesToken="";
-    delete data.confirmPassword
+    delete data.confirmPassword;
     console.log(data);
 
     this._usuariosService.GuardarUsuario(data).subscribe((res) => {
@@ -130,7 +132,15 @@ export class FormUsuarioComponent implements OnInit {
   }
   
 
+  toggleConfirmPasswordVisibility() {
+    this.hideConfirmPassword = !this.hideConfirmPassword;
+}
+
+
+
   ngOnInit(): void {
+
+    
   }
 
 }

@@ -1,4 +1,4 @@
 export const environment = {
     production: true,
-    apiUrl:"http://18.213.58.38:8081/wikode/"
+    apiUrl:"https://132.148.76.14:8080/wikode/"
 };

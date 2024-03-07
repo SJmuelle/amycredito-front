@@ -1,91 +1,74 @@
-<div class=" w-screen ">
-    <div class="flex flex-col flex-auto">
+<div class="container mx-auto px-4">
+    <div class="flex flex-col items-center justify-center mt-8">
+        <h1 class="text-3xl font-semibold mb-6">Datos Usuario</h1>
 
+        <form [formGroup]="form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-screen-lg p-8 bg-white rounded-lg shadow-lg">
+            <mat-form-field class="col-span-1">
+                <mat-label>Identificación</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName="identificacion">
+            </mat-form-field>
 
-        <div class="flex flex-wrap w-full mx-auto p-6 md:p-8 bg-white z-10">
+            <mat-form-field class="col-span-2">
+                <mat-label>Nombres</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName="nombreCompleto">
+            </mat-form-field>
 
-            <!-- Title and action buttons -->
-            <div class="flex items-center justify-between w-full">
-                <div class="flex items-center ml-6 gap-4">
-                    <div class="text-3xl font-semibold tracking-tight leading-8">Datos Usuario
+            <mat-form-field class="col-span-1">
+                <mat-label>Tipo Usuario</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName="tipoUsuario">
+            </mat-form-field>
+
+            <mat-form-field class="col-span-1">
+                <mat-label>Usuario</mat-label>
+                <input matInput type="text" autocomplete="off" formControlName="userName">
+            </mat-form-field>
+
+            <mat-form-field class="col-span-1">
+                <mat-label>Password</mat-label>
+                <input matInput type="{{ hidePassword ? 'password' : 'text' }}" autocomplete="off" formControlName="password">
+                <mat-icon matSuffix (click)="togglePasswordVisibility()">
+                    {{ hidePassword ? 'visibility_off' : 'visibility' }}
+                </mat-icon>
+                <mat-error *ngIf="form.get('password').hasError('invalidPassword')">La contraseña debe contener al menos una letra mayúscula, un número y un carácter especial.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="col-span-1">
+                <mat-label>Confirmar Password</mat-label>
+                <input matInput type="{{ hideConfirmPassword ? 'password' : 'text' }}" formControlName="confirmPassword" placeholder="Confirmar contraseña">
+                <mat-icon matSuffix (click)="toggleConfirmPasswordVisibility()">
+                    {{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}
+                </mat-icon>
+                <mat-error *ngIf="form.hasError('mismatch', 'confirmPassword')">Las contraseñas no coinciden</mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="col-span-1">
+                <mat-label>Celular</mat-label>
+                <input matInput type="number" autocomplete="off" formControlName="celular">
+            </mat-form-field>
+
+            <mat-form-field class="col-span-1">
+                <mat-label>Email</mat-label>
+                <input matInput type="email" autocomplete="off" formControlName="email">
+            </mat-form-field>
+
+            <div class="col-span-3 flex justify-end">
+                <button mat-flat-button [color]="'primary'" type="button" (click)="save()">Guardar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="mt-8">
+        <div class="max-w-screen-lg mx-auto">
+            <div class="bg-white rounded-lg shadow-lg overflow-x-auto">
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold mb-4">Usuarios Registrados</h2>
+                    <div class="max-w-full overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                       
+                        </table>
                     </div>
                 </div>
             </div>
         </div>
-
-
-
-
     </div>
-    <form [formGroup]="form" class="grid grid-cols-2 md:grid-cols-3 w-full p-16 gap-5 mt-3 m-auto">
-
-        <mat-form-field>
-            <mat-label>Identificacion </mat-label>
-            <input matInput type="text" autocomplete="off" formControlName="identificacion">
-        </mat-form-field>
-
-        <mat-form-field class="col-span-2 ">
-            <mat-label>Nombres </mat-label>
-            <input matInput type="text" autocomplete="off" formControlName="nombreCompleto">
-        </mat-form-field>
-
-        <mat-form-field>
-            <mat-label>Tipo Usuario</mat-label>
-            <input matInput type="text" autocomplete="off" formControlName="tipoUsuario">
-        </mat-form-field>
-
-        <mat-form-field>
-            <mat-label>Usuario</mat-label>
-            <input matInput type="text" autocomplete="off" formControlName="userName">
-
-        </mat-form-field>
-
-        <mat-form-field>
-            <mat-label>Password</mat-label>
-            <input matInput type="{{ hidePassword ? 'password' : 'text' }}" autocomplete="off"
-                formControlName="password">
-
-            <mat-icon matSuffix (click)="togglePasswordVisibility()">
-                {{ hidePassword ? 'visibility_off' : 'visibility' }}
-            </mat-icon>
-
-            <mat-error *ngIf="form.get('password').hasError('invalidPassword')">La contraseña debe contener al menos una
-                letra mayúscula, un número y un carácter especial.</mat-error>
-        </mat-form-field>
-
-        <mat-form-field>
-            <mat-label>Confirm Password</mat-label>
-
-            <input matInput type="password" formControlName="confirmPassword" placeholder="Confirmar contraseña">
-            <mat-error *ngIf="form.hasError('mismatch', 'confirmPassword')">Las contraseñas no coinciden</mat-error>
-
-        </mat-form-field>
-
-
-
-
-
-        <mat-form-field>
-            <mat-label>Celular</mat-label>
-            <input matInput type="number" autocomplete="off" formControlName="celular">
-        </mat-form-field>
-
-
-        <mat-form-field>
-            <mat-label>Email</mat-label>
-            <input matInput type="email" autocomplete="off" formControlName="email">
-        </mat-form-field>
-
-        <div class="col-span-3 flex justify-end">
-            <button mat-flat-button [color]="'primary'" type="button" (click)="save()">
-                Guardar
-            </button>
-        </div>
-
-
-
-    </form>
-
-
-
 </div>
