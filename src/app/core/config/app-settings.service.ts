@@ -144,4 +144,16 @@ public tasaEfectivaAnual = {
     posUpdate: EndPoints.urlBase('tasa-efectiva-anual/v1/update'),
   }
 };
+
+    /**
+* @description: End-point tasa
+* //
+*/
+public contabilidad = {
+  url: {
+    saveCuentasSiigo: EndPoints.urlBase('siigo/v1/save'),
+    getCuentasSiigo: EndPoints.urlBase('siigo/v1/get-interfaz'),
+    getInfo: EndPoints.urlBase('siigo/v1/get-info-integracion'),
+  }
+};
 }

@@ -1,0 +1,76 @@
+<form [formGroup]="form">
+    <div class="grid grid-cols-1 gap-2">
+
+
+        <div class="block p-6 bg-white  rounded-lg  cau1 w-full">
+            <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900 ">Causación prestamo (dispercion capital)
+            </h5>
+            <div class="grid grid-cols-2 gap-2">
+                <mat-form-field>
+                    <mat-label>Debito</mat-label>
+                    <input matInput type="text" autocomplete="off" formControlName="prestamoCuentaDebito">
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>Crédito</mat-label>
+                    <input matInput type="text" autocomplete="off" formControlName="prestamoCuentaCredito">
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="block p-6 bg-white  rounded-lg  cau2 w-full">
+            <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900 ">Causacion intereses</h5>
+            <div class="grid grid-cols-2 gap-2">
+                <mat-form-field>
+                    <mat-label>Debito</mat-label>
+                    <input matInput type="text" autocomplete="off" formControlName="interesCuentaDebito">
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>Crédito</mat-label>
+                    <input matInput type="text" autocomplete="off" formControlName="interesCuentaCredito">
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="block p-6 bg-white  rounded-lg  cau3 w-full">
+            <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900 ">Causacion prestamo (abono capital)
+            </h5>
+            <div class="grid grid-cols-2 gap-2">
+                <mat-form-field>
+                    <mat-label>Debito</mat-label>
+                    <input matInput type="text" autocomplete="off" formControlName="abonoCapitalDebito">
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>Crédito</mat-label>
+                    <input matInput type="text" autocomplete="off" formControlName="abonoCapitalCredito">
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="block p-6 bg-white  rounded-lg  cau4 w-full">
+            <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900 ">Causacion abono intereses
+            </h5>
+            <div class="grid grid-cols-2 gap-2">
+                <mat-form-field>
+                    <mat-label>Debito</mat-label>
+                    <input matInput type="text" autocomplete="off" formControlName="abonoInteresDebito">
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>Crédito</mat-label>
+                    <input matInput type="text" autocomplete="off" formControlName="abonoInteresCredito">
+                </mat-form-field>
+            </div>
+        </div>
+        
+        <div class="m-auto">
+            <button mat-flat-button [color]="'primary'" type="button" (click)="save()">
+                Guardar
+            </button>
+        </div>
+    </div>
+
+
+</form>

@@ -54,7 +54,13 @@ export const compactNavigation: FuseNavigationItem[] = [
         icon : 'heroicons_outline:user-circle',
         link : '/usuario'
     },
-
+    {
+        id   : 'contable',
+        title: 'Contable',
+        type : 'basic',
+        icon : 'heroicons_outline:clipboard',
+        link : '/contable'
+    },
     
     {
         id   : 'configuracion',

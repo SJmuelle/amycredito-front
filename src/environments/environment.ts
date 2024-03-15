@@ -4,7 +4,7 @@
 
 export const environment = {
     production: false,
-    apiUrl:"http://localhost:8080/wikode/"
+    apiUrl:"http://localhost:8443/wikode/"
     // apiUrl:"http://18.213.58.38:8080/wikode/"
 };
 
