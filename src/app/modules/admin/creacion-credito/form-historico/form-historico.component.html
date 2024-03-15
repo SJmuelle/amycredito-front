@@ -13,8 +13,8 @@
         </div>
 
         <div class="card grid grid-cols-1  w-full md:px-11 sm:px-0 pt-3 ">
-            <mat-vertical-stepper [linear]="false" #stepper class="w-full" >
-                <mat-step [stepControl]="primerForm"  errorMessage="Hay campos obligatorios aun sin llenar">
+            <mat-vertical-stepper [linear]="false" #stepper class="w-full">
+                <mat-step [stepControl]="primerForm" errorMessage="Hay campos obligatorios aun sin llenar">
                     <form [formGroup]="primerForm">
                         <ng-template matStepLabel>Datos del cliente</ng-template>
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-4">
@@ -41,14 +41,16 @@
                             </mat-form-field>
                             <mat-form-field>
                                 <mat-label>Primer apellido</mat-label>
-                                <input matInput type="text" autocomplete="off" required formControlName="primerApellido">
+                                <input matInput type="text" autocomplete="off" required
+                                    formControlName="primerApellido">
                             </mat-form-field>
                             <mat-form-field>
                                 <mat-label>Segundo apellido</mat-label>
-                                <input matInput type="text" autocomplete="off" required formControlName="segundoApellido">
+                                <input matInput type="text" autocomplete="off" required
+                                    formControlName="segundoApellido">
                             </mat-form-field>
                             <div class="col-start-7">
-                                <button mat-flat-button [color]="'primary'" type="button"  matStepperNext>
+                                <button mat-flat-button [color]="'primary'" type="button" matStepperNext>
                                     Siguiente
                                 </button>
                             </div>
@@ -62,12 +64,14 @@
                         <div class="grid grid-cols-1 md:grid-cols-5 gap-5">
                             <mat-form-field>
                                 <mat-label>Correo </mat-label>
-                                <input matInput type="text" autocomplete="off" required formControlName="correoContacto">
+                                <input matInput type="text" autocomplete="off" required
+                                    formControlName="correoContacto">
                             </mat-form-field>
                             <mat-form-field>
                                 <mat-label>Celular </mat-label>
-                                <input matInput type="text" autocomplete="off" required formControlName="celularContacto"
-                                    max="10" type="text" prefix="+57 " mask="(000) 000 00 00">
+                                <input matInput type="text" autocomplete="off" required
+                                    formControlName="celularContacto" max="10" type="text" prefix="+57 "
+                                    mask="(000) 000 00 00">
                             </mat-form-field>
                             <mat-form-field>
                                 <mat-label>Departamento de residencia</mat-label>
@@ -86,14 +90,14 @@
                             </mat-form-field>
                             <mat-form-field>
                                 <mat-label>Dirección</mat-label>
-                                <input matInput type="text" autocomplete="off"
-                                    required formControlName="direccionResidenciaContacto">
+                                <input matInput type="text" autocomplete="off" required
+                                    formControlName="direccionResidenciaContacto">
                             </mat-form-field>
                             <div class="col-start-5">
-                                <button mat-flat-button matStepperPrevious  type="button" >
+                                <button mat-flat-button matStepperPrevious type="button">
                                     Atras
                                 </button>
-                                <button mat-flat-button [color]="'primary'" type="button"  matStepperNext>
+                                <button mat-flat-button [color]="'primary'" type="button" matStepperNext>
                                     Siguiente
                                 </button>
                             </div>
@@ -101,13 +105,14 @@
 
                     </form>
                 </mat-step>
-                <mat-step [stepControl]="tercerForm"  [editable]="false">
+                <mat-step [stepControl]="tercerForm" [editable]="false">
                     <form [formGroup]="tercerForm">
                         <ng-template matStepLabel>Datos de crédito</ng-template>
                         <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
                             <mat-form-field>
                                 <mat-label>Solicitud excel</mat-label>
-                                <input matInput type="text" autocomplete="off" required formControlName="numeroSolicitudExcel">
+                                <input matInput type="text" autocomplete="off" required
+                                    formControlName="numeroSolicitudExcel">
                             </mat-form-field>
                             <mat-form-field>
                                 <mat-label>Fecha crédito</mat-label>
@@ -164,13 +169,19 @@
                                     </mat-option>
                                 </mat-select>
                             </mat-form-field>
+                            <div class="col-start-6">
+                                <button mat-flat-button matStepperPrevious type="button">
+                                    Atras
+                                </button>
+                                <button mat-flat-button [color]="'primary'" (click)="save()" type="button"
+                                    matStepperNext>
+                                    Guardar
+                                </button>
+                            </div>
                         </div>
 
 
-                        <div>
-                            <button mat-button matStepperPrevious>Back</button>
-                            <button mat-button (click)="save()">Guardar</button>
-                        </div>
+
                     </form>
                 </mat-step>
 
