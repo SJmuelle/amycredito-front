@@ -7,6 +7,7 @@ import { listado } from 'app/core/models/generic.type';
 import { GenericService } from 'app/core/services/generic.service';
 import { StepCreacionService } from 'app/core/services/step-creacion.service';
 import { AppState } from 'app/core/store/app.reducer';
+import { IoptionTable } from 'app/shared/table/table.component';
 
 
 @Component({
@@ -21,6 +22,25 @@ import { AppState } from 'app/core/store/app.reducer';
   ],
 })
 export class FormHistoricoComponent implements OnInit {
+  mostrarFormulario: boolean = true;
+  registrosGuardados: boolean = false;
+  public data1: any = [];
+  public encabezados: IoptionTable[] = [
+    { name: "item", text: "Item", typeField: 'text' },
+    { name: "numeroCredito", text: "Numero Credito", typeField: 'text' },
+    { name: "idSimulacion", text: "ID de Simulación", typeField: 'text' },
+    { name: "fechaDePago", text: "Fecha de Pago", typeField: 'text' },
+    { name: "saldoInicial", text: "Saldo Inicial", typeField: 'text', pipeName: 'currency'},
+    { name: "valorInteres", text: "Valor Interes", typeField: 'text', pipeName: 'currency' },
+    { name: "saldoCapital", text: "Saldo Capital", typeField: 'text', pipeName: 'currency' },
+    { name: "cuotaManejo", text: "Cuota Manejo", typeField: 'text' ,  pipeName: 'currency'},
+    { name: "valorSeguro", text: "Valor Seguro", typeField: 'text', pipeName: 'currency' },
+    { name: "valorCuota", text: "Valor Cuota", typeField: 'text' , pipeName: 'currency'},
+    { name: "saldoFinal", text: "Saldo Final", typeField: 'text', pipeName: 'currency' },
+];
+
+
+
   primerForm: FormGroup;
   segundoForm: FormGroup;
   tercerForm: FormGroup;
@@ -31,6 +51,7 @@ export class FormHistoricoComponent implements OnInit {
   tipoDesembolsos: listado[] = [];
   tipoCuentas: listado[] = [];
   tipoFormulas: listado[] = [];
+
   constructor(
     private _fb: FormBuilder,
     private _genericService: GenericService,
@@ -74,6 +95,7 @@ export class FormHistoricoComponent implements OnInit {
 
 
   ngOnInit(): void {
+    
     this.CargueInicial()
   }
 
@@ -104,7 +126,15 @@ export class FormHistoricoComponent implements OnInit {
       })
     }
   }
+
+  volverAFormulario() {
+    this.mostrarFormulario = true;
+    this.registrosGuardados = false;
+  }
+
   save() {
+    this.registrosGuardados = true;
+    this.mostrarFormulario = false;
     if (this.primerForm.invalid || this.segundoForm.invalid || this.tercerForm.invalid) {
       this.primerForm.markAllAsTouched();
       this.segundoForm.markAllAsTouched();
@@ -113,9 +143,10 @@ export class FormHistoricoComponent implements OnInit {
     }
 
     let data: datosCreditoGo = { ...this.primerForm.value, ...this.segundoForm.value, ...this.tercerForm.value }
-    this._stepCreacionService.postDatosHistorico(data).subscribe((resp: Response) => {
+    this._stepCreacionService.postDatosHistorico(data).subscribe((resp:any) => {
       if (resp) {
-        debugger
+      this.data1=resp.data;
+    
       }
 
     })

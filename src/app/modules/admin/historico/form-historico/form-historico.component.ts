@@ -14,7 +14,7 @@ import Swal from 'sweetalert2';
 })
 export class FormHistoricoComponent implements OnInit {
   form: FormGroup;
-  infoCredito;
+  infoCredito: any;
   numeroSolicitud = this._route.snapshot.paramMap.get('numeroSolicitud');
   constructor(
 
