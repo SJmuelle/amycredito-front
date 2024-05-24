@@ -1,6 +1,7 @@
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { datosCreditoGo } from 'app/core/models/credito.types';
 import { listado } from 'app/core/models/generic.type';
@@ -57,6 +58,7 @@ export class FormHistoricoComponent implements OnInit {
     private _genericService: GenericService,
     private _stepCreacionService: StepCreacionService,
     private store: Store<AppState>,
+    private router: Router
   ) {
 
     this.primerForm = this._fb.group({
@@ -95,7 +97,7 @@ export class FormHistoricoComponent implements OnInit {
 
 
   ngOnInit(): void {
-    
+
     this.CargueInicial()
   }
 
@@ -128,6 +130,7 @@ export class FormHistoricoComponent implements OnInit {
   }
 
   volverAFormulario() {
+    this.router.navigateByUrl('/gestion-credito');
     this.mostrarFormulario = true;
     this.registrosGuardados = false;
   }
@@ -146,7 +149,7 @@ export class FormHistoricoComponent implements OnInit {
     this._stepCreacionService.postDatosHistorico(data).subscribe((resp:any) => {
       if (resp) {
       this.data1=resp.data;
-    
+
       }
 
     })

@@ -25,10 +25,11 @@ import { NgxMaskModule, IConfig } from 'ngx-mask';
 const maskConfig: Partial<IConfig> = {
     validation: true,
   };
-  
+
 const routerConfig: ExtraOptions = {
     preloadingStrategy: PreloadAllModules,
-    scrollPositionRestoration: 'enabled'
+    scrollPositionRestoration: 'enabled',
+    useHash: true
 };
 
 @NgModule({
@@ -39,7 +40,7 @@ const routerConfig: ExtraOptions = {
         BrowserModule,
         BrowserAnimationsModule,
         RouterModule.forRoot(appRoutes, routerConfig),
-       
+
         // Fuse, FuseConfig & FuseMockAPI
         FuseModule,
         FuseConfigModule.forRoot(appConfig),
@@ -55,7 +56,7 @@ const routerConfig: ExtraOptions = {
         MarkdownModule.forRoot({}),
 
     StoreModule.forRoot(appReducers),
-  
+
     StoreDevtoolsModule.instrument({
       maxAge: 25, // Retains last 25 states
       logOnly: environment.production, // Restrict extension to log-only mode

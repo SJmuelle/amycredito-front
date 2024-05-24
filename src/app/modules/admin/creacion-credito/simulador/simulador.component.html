@@ -33,7 +33,7 @@
 
                     <mat-form-field>
                         <mat-label>Plazo</mat-label>
-                        <input matInput type="text" autocomplete="off" formControlName="plazo" mask="separator.0"
+                        <input matInput type="number" autocomplete="off" formControlName="plazo" mask="separator.0"
                             thousandSeparator=".">
                     </mat-form-field>
 
@@ -76,14 +76,14 @@
 
                         <div class="grid-cols-1 grid gap-4">
                             <button class="mt-5" mat-flat-button type="button" (click)="irCredito()">
-                                Seguir con el crédito 
+                                Seguir con el crédito
                             </button>
-    
+
                             <button class="text-white underline "  type="button"  (click)="scrollDown()">
                                 Ver amortización
                             </button>
                         </div>
-                       
+
                     </div>
                 </div>
             </ng-template>

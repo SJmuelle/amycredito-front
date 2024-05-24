@@ -69,7 +69,7 @@ export class SimuladorComponent implements OnInit {
 
         // const objeto = this.lineaNegocio.find(item => item.id === id);
         // this.form.controls['tipoFormula'].setValue(objeto.tipoFormula);
-      
+
       }, 100)
     );
   }
@@ -102,7 +102,7 @@ export class SimuladorComponent implements OnInit {
         // Store the data
         this.lineaNegocio = respuesta.data;
       });
-  } 
+  }
 
   scrollDown() {
     window.scrollTo(0, document.body.scrollHeight);

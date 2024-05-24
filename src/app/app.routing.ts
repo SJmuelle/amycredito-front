@@ -84,6 +84,7 @@ export const appRoutes: Route[] = [
             {path: 'usuario', loadChildren: () => import('app/modules/admin/usuarios/usuarios.module').then(m => m.UsuariosModule)},
             {path: 'configuracion', loadChildren: () => import('app/modules/admin/configuracion/configuracion.module').then(m => m.ConfiguracionModule)},
             {path: 'contable', loadChildren: () => import('app/modules/admin/contabilidad/contabilidad.module').then(m => m.ContabilidadModule)},
+            {path: 'tercero', loadChildren: () => import('app/modules/admin/terceros/terceros.module').then(m => m.TercerosModule)},
         ]
     }
 ];

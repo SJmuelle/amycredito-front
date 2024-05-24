@@ -39,6 +39,13 @@ export const compactNavigation: FuseNavigationItem[] = [
         icon : 'heroicons_outline:currency-dollar',
         link : '/pagos'
     },
+    {
+        id   : 'terceros',
+        title: 'Terceros',
+        type : 'basic',
+        icon : 'heroicons_outline:users',
+        link : '/tercero'
+    },
     // {
     //     id   : 'historico',
     //     title: 'Historico',
@@ -61,7 +68,7 @@ export const compactNavigation: FuseNavigationItem[] = [
         icon : 'heroicons_outline:clipboard',
         link : '/contable'
     },
-    
+
     {
         id   : 'configuracion',
         title: 'Configuración',

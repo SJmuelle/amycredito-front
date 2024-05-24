@@ -146,7 +146,7 @@ export class FormCodeudorComponent implements OnInit {
     data.numeroSolicitud = this.numeroSolicitud;
     this._stepCreacionService.postDatosCodeudor(data).subscribe((resp: response) => {
       if (resp) {
-      
+
         this._stepCreacionService.formularioValido.next(true)
       }
     })

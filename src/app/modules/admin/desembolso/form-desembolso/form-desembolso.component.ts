@@ -83,7 +83,6 @@ export class FormDesembolsoComponent implements OnInit {
   buscarInformacionCredito() {
     this._gestionCreditoService.getStepsInfo(Number(this.numeroSolicitud)).subscribe((resp: response) => {
       this.infoCredito = resp.data
-      debugger
       this.form.get('identificacion').setValue(this.infoCredito.stepDatosBasico.identificacion);
       this.form.get('nombreCompleto').setValue(this.infoCredito.stepDatosBasico.primerNombre + "" + this.infoCredito.stepDatosBasico.segundoNombre + "" + this.infoCredito.stepDatosBasico.primerApellido + "" + this.infoCredito.stepDatosBasico.segundoApellido);
       this.form.get('tipoDesembolso').setValue(this.infoCredito.stepDatosDesembolso.tipoDesembolso);
