@@ -21,7 +21,7 @@ export class DashboardComponent implements OnInit {
 
     totales: any[]
 
-  
+
 
     color = [
         {
@@ -97,7 +97,6 @@ export class DashboardComponent implements OnInit {
             .subscribe((data) => {
                 // Store the data
                 this.totales = data;
-                debugger
                 // console.log(data)
 
                 // const solicitudesCredito = data;
@@ -246,7 +245,6 @@ export class DashboardComponent implements OnInit {
 
 
     nextTotalesSlider() {
-        debugger
         var slider: HTMLElement = document.getElementById("totalesScroll");
         const currentScroll = slider.scrollLeft
 
@@ -266,7 +264,6 @@ export class DashboardComponent implements OnInit {
     }
 
     previousTotalesSlider() {
-        debugger
         var slider: HTMLElement = document.getElementById("totalesScroll");
         const currentScroll = slider.scrollLeft
 
@@ -293,7 +290,6 @@ export class DashboardComponent implements OnInit {
   */
 
     limitNext(currentScroll: number) {
-        debugger
         var slider: HTMLElement = document.getElementById("totalesScroll");
 
         const width = slider.offsetWidth
@@ -314,7 +310,6 @@ export class DashboardComponent implements OnInit {
     */
 
     checkScrollWidth() {
-        debugger
         var slider: HTMLElement = document.getElementById("totalesScroll");
 
         const width = slider.offsetWidth
@@ -329,11 +324,11 @@ export class DashboardComponent implements OnInit {
 
     }
 
-  
+
     public isMobil() {
         return window.innerWidth < 600;
     }
 
-  
+
 
 }
